@@ -74,13 +74,14 @@ button, summary { cursor: pointer; }
 .nav-dropdown-wide[open] ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .15rem; }
 .site-header nav > ul > li:where(:nth-last-child(-n+4)) .nav-dropdown ul { left: auto; right: -.7rem; }
 .site-header .nav-dropdown ul a { padding: .55rem .75rem; border-radius: .4rem; font-size: .9rem; }
-.site-header .nav-dropdown ul a.button {
+.site-header .nav-dropdown ul .button {
   display: inline-flex;
   margin: .4rem .5rem .55rem;
   padding-inline: 1rem;
   border-radius: var(--button-radius);
   text-decoration: none;
 }
+.site-header .nav-dropdown ul .button:disabled { cursor: default; }
 .nav-dropdown ul a:hover, .nav-dropdown ul a:focus-visible { background: var(--soft); }
 h1, h2, h3, p { margin: 0 0 .65em; }
 h1, h2, h3 { line-height: 1.15; }

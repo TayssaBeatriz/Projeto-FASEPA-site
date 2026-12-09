@@ -486,7 +486,7 @@ const menuGroups = [
     ['Formulários', transparent],
     ['Portarias', transparent + 'atos-administrativos/'],
     ['Legislação e Normas', transparent + 'legislacao-e-atos-normativos/'],
-    ['Webmail', 'https://mail.pa.gov.br/', 'button']
+    ['Webmail', null, 'button']
   ]],
   ['Concursos e PSS', '', [
     ['Editais em andamento', concursos],
@@ -505,7 +505,7 @@ const menuGroups = [
     ['Perguntas Frequentes (FAQ)', faq]
   ]]
 ];
-const dropdown = ([title,key,items], slug) => `<li><details class="nav-dropdown${items.length > 6 ? ' nav-dropdown-wide' : ''}"><summary${key===slug?' class="nav-current"':''}>${esc(title)}</summary><ul>${items.map(([label,href,style])=>`<li>${href===page(slug) ? navLink(label,slug,slug) : link(label,href,style)}</li>`).join('')}</ul></details></li>`;
+const dropdown = ([title,key,items], slug) => `<li><details class="nav-dropdown${items.length > 6 ? ' nav-dropdown-wide' : ''}"><summary${key===slug?' class="nav-current"':''}>${esc(title)}</summary><ul>${items.map(([label,href,style])=>`<li>${!href ? `<button class="${style}" type="button" disabled>${esc(label)}</button>` : href===page(slug) ? navLink(label,slug,slug) : link(label,href,style)}</li>`).join('')}</ul></details></li>`;
 const header = slug => `<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="FASEPA, início"><img src="assets/fasepa.png" alt="FASEPA"></a>
 <button class="button mobile-menu-toggle" type="button" aria-controls="menu-lateral" aria-expanded="false" hidden><span class="mobile-menu-icon" aria-hidden="true"></span>Menu</button>
 <div class="mobile-menu-backdrop" aria-hidden="true"></div>
