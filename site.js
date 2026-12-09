@@ -1,43 +1,53 @@
 const dropdowns = document.querySelectorAll('.nav-dropdown');
 const drawer = document.querySelector('#menu-lateral');
 const drawerToggle = document.querySelector('.mobile-menu-toggle');
-if (drawer && drawerToggle && typeof drawer.showModal === 'function') {
-  const primaryNav = document.querySelector('.primary-nav');
-  const mobileLayout = window.matchMedia('(max-width: 880px)');
-  const updateDrawerLayout = () => {
-    if (mobileLayout.matches) {
-      drawer.append(primaryNav);
-    } else {
-      if (drawer.open) drawer.close();
-      drawer.before(primaryNav);
-    }
-    for (const dropdown of dropdowns) dropdown.open = false;
-  };
-  drawerToggle.closest('.site-header').classList.add('has-drawer');
-  drawerToggle.addEventListener('click', () => {
-    drawer.showModal();
-    drawerToggle.setAttribute('aria-expanded', 'true');
-    document.documentElement.classList.add('drawer-open');
-  });
-  drawer.querySelector('.mobile-menu-close').addEventListener('click', () => drawer.close());
-  drawer.addEventListener('close', () => {
+if (drawer && drawerToggle) {
+  const header = drawerToggle.closest('.site-header');
+  const closeButton = drawer.querySelector('.mobile-menu-close');
+  const isOpen = () => header.classList.contains('menu-is-open');
+  const closeDrawer = (restoreFocus = true) => {
+    header.classList.remove('menu-is-open');
+    drawer.removeAttribute('role');
+    drawer.removeAttribute('aria-modal');
+    drawer.removeAttribute('aria-labelledby');
     drawerToggle.setAttribute('aria-expanded', 'false');
     document.documentElement.classList.remove('drawer-open');
-    if (mobileLayout.matches) drawerToggle.focus({preventScroll: true});
     for (const dropdown of dropdowns) dropdown.open = false;
+    if (restoreFocus) drawerToggle.focus({preventScroll: true});
+  };
+  drawerToggle.addEventListener('click', () => {
+    header.classList.add('menu-is-open');
+    drawerToggle.setAttribute('aria-expanded', 'true');
+    drawer.setAttribute('role', 'dialog');
+    drawer.setAttribute('aria-modal', 'true');
+    drawer.setAttribute('aria-labelledby', 'titulo-menu-lateral');
+    document.documentElement.classList.add('drawer-open');
+    closeButton.focus({preventScroll: true});
   });
+  closeButton.addEventListener('click', () => closeDrawer());
+  header.querySelector('.mobile-menu-backdrop').addEventListener('click', () => closeDrawer());
   drawer.addEventListener('click', event => {
-    if (event.target.closest('a')) {
-      drawer.close();
-      return;
-    }
-    if (event.target !== drawer) return;
-    const bounds = drawer.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) drawer.close();
+    if (isOpen() && event.target.closest('a')) closeDrawer();
   });
-  mobileLayout.addEventListener('change', updateDrawerLayout);
-  updateDrawerLayout();
+  drawer.addEventListener('keydown', event => {
+    if (!isOpen()) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      closeDrawer();
+    } else if (event.key === 'Tab') {
+      const focusable = [...drawer.querySelectorAll('button, summary, a[href]')].filter(item => item.getClientRects().length);
+      const first = focusable[0], last = focusable.at(-1);
+      if (event.shiftKey ? document.activeElement === first : document.activeElement === last) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
+  });
+  window.addEventListener('resize', () => {
+    if (isOpen() && !drawerToggle.getClientRects().length) closeDrawer(false);
+  });
+  header.classList.add('has-drawer');
 }
 const suggestionList = document.querySelector('#sugestoes-pesquisa');
 if (suggestionList?.options.length > 1) {
@@ -128,12 +138,12 @@ if (SpeechRecognition) {
 for (const dropdown of dropdowns) {
   let closeTimer;
   dropdown.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse' || drawer?.open) return;
+    if (event.pointerType !== 'mouse' || drawer?.hasAttribute('aria-modal')) return;
     window.clearTimeout(closeTimer);
     dropdown.open = true;
   });
   dropdown.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse' || drawer?.open) return;
+    if (event.pointerType !== 'mouse' || drawer?.hasAttribute('aria-modal')) return;
     window.clearTimeout(closeTimer);
     closeTimer = window.setTimeout(() => {
       if (!dropdown.contains(document.activeElement)) dropdown.open = false;

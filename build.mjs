@@ -503,13 +503,14 @@ const menuGroups = [
 const dropdown = ([title,key,items], slug) => `<li><details class="nav-dropdown${items.length > 6 ? ' nav-dropdown-wide' : ''}"><summary${key===slug?' class="nav-current"':''}>${esc(title)}</summary><ul>${items.map(([label,href,style])=>`<li>${href===page(slug) ? navLink(label,slug,slug) : link(label,href,style)}</li>`).join('')}</ul></details></li>`;
 const header = slug => `<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="FASEPA, início"><img src="assets/fasepa.png" alt="FASEPA"></a>
 <button class="button mobile-menu-toggle" type="button" aria-controls="menu-lateral" aria-expanded="false"><span class="mobile-menu-icon" aria-hidden="true"></span>Menu</button>
+<div class="mobile-menu-backdrop" aria-hidden="true"></div>
+<div class="mobile-drawer" id="menu-lateral">
+  <div class="mobile-drawer-top"><strong id="titulo-menu-lateral">Menu</strong><button class="button mobile-menu-close" type="button" aria-label="Fechar menu">×</button></div>
 <nav class="primary-nav" aria-label="Menu principal"><ul>
 <li>${navLink('Início','index',slug)}</li>
 ${menuGroups.map(group=>dropdown(group,slug)).join('')}
 <li>${navLink('Fale Conosco','fale-conosco',slug)}</li>
-</ul></nav><dialog class="mobile-drawer" id="menu-lateral" aria-labelledby="titulo-menu-lateral">
-  <div class="mobile-drawer-top"><strong id="titulo-menu-lateral">Menu</strong><button class="button mobile-menu-close" type="button" autofocus aria-label="Fechar menu">×</button></div>
-</dialog></div><div class="floating-search${slug==='index'||slug==='pesquisa'?'':' is-visible'}"${slug==='index'||slug==='pesquisa'?' inert':''}><div class="wrap">${searchForm('consulta-fixa')}</div></div></header>`;
+</ul></nav></div></div><div class="floating-search${slug==='index'||slug==='pesquisa'?'':' is-visible'}"${slug==='index'||slug==='pesquisa'?' inert':''}><div class="wrap">${searchForm('consulta-fixa')}</div></div></header>`;
 function navLink(title, key, slug) {
   return `<a href="${page(key)}"${key===slug?' aria-current="page"':''}>${esc(title)}</a>`;
 }
