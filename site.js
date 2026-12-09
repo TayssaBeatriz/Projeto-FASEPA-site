@@ -4,6 +4,7 @@ const drawerToggle = document.querySelector('.mobile-menu-toggle');
 if (drawer && drawerToggle) {
   const header = drawerToggle.closest('.site-header');
   const closeButton = drawer.querySelector('.mobile-menu-close');
+  const mobileLayout = window.matchMedia('(max-width: 880px)');
   const isOpen = () => header.classList.contains('menu-is-open');
   const closeDrawer = (restoreFocus = true) => {
     header.classList.remove('menu-is-open');
@@ -16,6 +17,7 @@ if (drawer && drawerToggle) {
     if (restoreFocus) drawerToggle.focus({preventScroll: true});
   };
   drawerToggle.addEventListener('click', () => {
+    if (!mobileLayout.matches) return;
     header.classList.add('menu-is-open');
     drawerToggle.setAttribute('aria-expanded', 'true');
     drawer.setAttribute('role', 'dialog');
@@ -44,9 +46,12 @@ if (drawer && drawerToggle) {
       }
     }
   });
-  window.addEventListener('resize', () => {
-    if (isOpen() && !drawerToggle.getClientRects().length) closeDrawer(false);
-  });
+  const updateMenuMode = () => {
+    drawerToggle.hidden = !mobileLayout.matches;
+    if (!mobileLayout.matches && isOpen()) closeDrawer(false);
+  };
+  window.addEventListener('resize', updateMenuMode);
+  updateMenuMode();
   header.classList.add('has-drawer');
 }
 const suggestionList = document.querySelector('#sugestoes-pesquisa');

@@ -1,4 +1,9 @@
-import { writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const versioned = file => `${file}?v=${createHash('sha256').update(readFileSync(new URL(file,import.meta.url))).digest('hex').slice(0,10)}`;
+const stylesheet = versioned('styles.css');
+const siteScript = versioned('site.js');
 
 const official = 'https://fasepa.pa.gov.br';
 const pae = 'https://pae-consulta-publica.sistemas.pa.gov.br/';
@@ -502,7 +507,7 @@ const menuGroups = [
 ];
 const dropdown = ([title,key,items], slug) => `<li><details class="nav-dropdown${items.length > 6 ? ' nav-dropdown-wide' : ''}"><summary${key===slug?' class="nav-current"':''}>${esc(title)}</summary><ul>${items.map(([label,href,style])=>`<li>${href===page(slug) ? navLink(label,slug,slug) : link(label,href,style)}</li>`).join('')}</ul></details></li>`;
 const header = slug => `<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="FASEPA, início"><img src="assets/fasepa.png" alt="FASEPA"></a>
-<button class="button mobile-menu-toggle" type="button" aria-controls="menu-lateral" aria-expanded="false"><span class="mobile-menu-icon" aria-hidden="true"></span>Menu</button>
+<button class="button mobile-menu-toggle" type="button" aria-controls="menu-lateral" aria-expanded="false" hidden><span class="mobile-menu-icon" aria-hidden="true"></span>Menu</button>
 <div class="mobile-menu-backdrop" aria-hidden="true"></div>
 <div class="mobile-drawer" id="menu-lateral">
   <div class="mobile-drawer-top"><strong id="titulo-menu-lateral">Menu</strong><button class="button mobile-menu-close" type="button" aria-label="Fechar menu">×</button></div>
@@ -518,7 +523,7 @@ const footer = `<footer class="site-footer"><div class="wrap"><a href="index.htm
 const index = [];
 for (const [slug,[title,content]] of Object.entries(contents)) {
   const html = `<!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | FASEPA</title><link rel="stylesheet" href="styles.css"><script src="search-index.js" defer></script><script src="site.js" defer></script></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | FASEPA</title><link rel="stylesheet" href="${stylesheet}"><script src="search-index.js" defer></script><script src="${siteScript}" defer></script></head>
 <body class="${slug==='index'?'home':slug==='pesquisa'?'internal':'internal has-header-search'}${slug==='protocolo'?' protocol-page':''}"><a class="skip" href="#conteudo">Ir para o conteúdo</a>${header(slug)}<main id="conteudo">${content}</main>${footer}${searchOptions}</body></html>`;
   writeFileSync(new URL(page(slug),import.meta.url),html);
   if(slug!=='pesquisa')index.push({title,url:page(slug),content:content.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()});
