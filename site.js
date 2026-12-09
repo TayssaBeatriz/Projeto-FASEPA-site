@@ -1,4 +1,44 @@
 const dropdowns = document.querySelectorAll('.nav-dropdown');
+const drawer = document.querySelector('#menu-lateral');
+const drawerToggle = document.querySelector('.mobile-menu-toggle');
+if (drawer && drawerToggle && typeof drawer.showModal === 'function') {
+  const primaryNav = document.querySelector('.primary-nav');
+  const mobileLayout = window.matchMedia('(max-width: 880px)');
+  const updateDrawerLayout = () => {
+    if (mobileLayout.matches) {
+      drawer.append(primaryNav);
+    } else {
+      if (drawer.open) drawer.close();
+      drawer.before(primaryNav);
+    }
+    for (const dropdown of dropdowns) dropdown.open = false;
+  };
+  drawerToggle.closest('.site-header').classList.add('has-drawer');
+  drawerToggle.addEventListener('click', () => {
+    drawer.showModal();
+    drawerToggle.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('drawer-open');
+  });
+  drawer.querySelector('.mobile-menu-close').addEventListener('click', () => drawer.close());
+  drawer.addEventListener('close', () => {
+    drawerToggle.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('drawer-open');
+    if (mobileLayout.matches) drawerToggle.focus({preventScroll: true});
+    for (const dropdown of dropdowns) dropdown.open = false;
+  });
+  drawer.addEventListener('click', event => {
+    if (event.target.closest('a')) {
+      drawer.close();
+      return;
+    }
+    if (event.target !== drawer) return;
+    const bounds = drawer.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) drawer.close();
+  });
+  mobileLayout.addEventListener('change', updateDrawerLayout);
+  updateDrawerLayout();
+}
 const suggestionList = document.querySelector('#sugestoes-pesquisa');
 if (suggestionList?.options.length > 1) {
   const searchInputs = document.querySelectorAll('input[list="sugestoes-pesquisa"]');
@@ -88,12 +128,12 @@ if (SpeechRecognition) {
 for (const dropdown of dropdowns) {
   let closeTimer;
   dropdown.addEventListener('pointerenter', event => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse' || drawer?.open) return;
     window.clearTimeout(closeTimer);
     dropdown.open = true;
   });
   dropdown.addEventListener('pointerleave', event => {
-    if (event.pointerType !== 'mouse') return;
+    if (event.pointerType !== 'mouse' || drawer?.open) return;
     window.clearTimeout(closeTimer);
     closeTimer = window.setTimeout(() => {
       if (!dropdown.contains(document.activeElement)) dropdown.open = false;

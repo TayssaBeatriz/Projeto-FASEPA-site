@@ -124,7 +124,8 @@ const newsDesk = `<div class="news-portal">
     <section id="servidores-socioeducacao"><h2>Servidores e socioeducação</h2>${[0,2,4].map(i=>editorialStory(i)).join('')}</section>
   </div>
 </div>`;
-const partnershipReport = official + '/wp-content/uploads/2026/03/Relatorio-de-Gestao-2025-Versao-Atualizada-1.pdf#page=139';
+const managementReport = official + '/wp-content/uploads/2026/03/Relatorio-de-Gestao-2025-Versao-Atualizada-1.pdf';
+const partnershipReport = managementReport + '#page=139';
 const meritNews = newsLink('fasepa-promove-solenidade-de-honra-ao-merito-para-servidores-e-parceiros-da-socioeducacao');
 const partnerSlides = [
   ['Escola de Governança Pública do Estado do Pará', newsLink('esepa-inicia-primeira-turma-de-formacao-em-seguranca-socioeducativa')],
@@ -376,12 +377,41 @@ const contents = {
   unidade: ['Página de uma UASE',intro('Unidade socioeducativa','Informações de atendimento e contato de uma Unidade de Atendimento Socioeducativo.',link('Voltar para a rede de unidades',page('unidades'),'button secondary')) +
     section('Informações da unidade',grid([['Modalidade','Consulte a ficha da unidade na rede oficial.'],['Município','Localize a unidade no mapa oficial.',structure],['Contato e horário','Confirme as informações com a unidade responsável.',structure]])) +
     section('Opções úteis',grid([['Guia da família e do visitante','Orientações de visita e atendimento.',page('unidades')+'#familias'],['Ações e atividades','Veja publicações sobre o atendimento.',page('noticias')],['Ouvidoria','Consulte os canais de manifestação.',page('ouvidoria')]]),{soft:true}) + newsSection + contactSection],
-  esepa: ['Escola da Socioeducação',intro('Escola Estadual da Socioeducação','A ESEPA promove a formação continuada e a produção de conhecimento sobre socioeducação no Pará.') +
+  esepa: ['Escola da Socioeducação',intro('Escola Estadual da Socioeducação – ESEPA','Formação, pesquisa e memória para profissionais da socioeducação no Pará.') +
     `<nav class="section-nav wrap" aria-label="Seções da ESEPA">${[['Sobre a ESEPA','#escola'],['Formação e cursos','#formacao'],['Pesquisas e estágios','#pesquisa'],['Acervo e memória','#acervo']].map(([t,h])=>link(t,h)).join('')}</nav>` +
-    section('Sobre a ESEPA e Governança',grid([['Quem somos','Conheça o perfil e os objetivos pedagógicos da Escola.',official+'/termos-escola-socioeducacao/'],['Regimento interno','Consulte o documento institucional.',official+'/wp-content/uploads/2026/02/Regimento-Interno-Escola-da-Socioeducacao.pdf'],['Comitê Gestor','Consulte as informações institucionais da Escola.',school]]),{id:'escola',soft:true}) +
-    section('Formação continuada e cursos',body('Consulte o portal da Escola para acompanhar a oferta de formações.')+grid([['Diagnóstico de necessidades formativas','Informações sobre o formulário de diagnóstico.',school],['Cursos e inscrições','Consulte a agenda de capacitações e a divulgação de inscrições.',school],['Materiais e certificados','Saiba onde buscar materiais didáticos e documentos de certificação.',school],['Facilitadores e formadores','Consulte as orientações para atuar nas formações.',school]]),{id:'formacao'}) +
-    section('Pesquisas científicas e estágios',grid([['Autorização de pesquisa','Consulte as orientações da Escola para requerimentos de pesquisa.',school],['Estágio curricular obrigatório','Consulte o canal da Escola para orientações a instituições de ensino superior.',school]],2),{id:'pesquisa',soft:true}) +
-    section('Acervo e memória da socioeducação',grid([['Biblioteca e publicações','Conheça os materiais e referências sobre socioeducação.',school],['Documentos históricos','Consulte os recursos institucionais da Escola.',school]],2),{id:'acervo'}) + newsSection + contactSection],
+    section('Sobre a ESEPA e Governança',grid([
+      ['Missão','Formar profissionais da rede socioeducativa estadual e municipal e promover a produção de conhecimento sobre o atendimento em meio aberto e fechado.'],
+      ['Visão','Fortalecer a formação continuada e a qualidade do atendimento socioeducativo na Amazônia paraense.'],
+      ['Papel no SINASE','A Escola atua em consonância com as diretrizes do CONANDA e com os referenciais da ENDICA.',official+'/termos-escola-socioeducacao/'],
+      ['Decreto Estadual nº 4.421/2025','Consulte o ato de criação da ESEPA e as disposições sobre o Comitê Gestor.','https://bancodeleis.alepa.pa.gov.br/arquivos/lei4421_2025_39685.pdf'],
+      ['Regimento Interno','Consulte a estrutura, as atribuições e a organização da Escola.',official+'/wp-content/uploads/2026/02/Regimento-Interno-Escola-da-Socioeducacao.pdf'],
+      ['Comitê Gestor Interinstitucional','O Comitê acompanha e avalia as propostas de formação. Solicite a composição atual e a portaria de nomeação ao atendimento institucional.','#contatos-esepa']
+    ])+`<div class="card" id="contatos-esepa"><h3>Sede Administrativa da FASEPA</h3><address>Rua dos Tamoios, nº 1592, Batista Campos, Belém – PA, CEP 66030-373<br>${link('(91) 3110-1100','tel:+559131101100')} · ${link('protocolo@fasepa.pa.gov.br','mailto:protocolo@fasepa.pa.gov.br')}</address></div>`,{id:'escola',soft:true}) +
+    section('Formação Continuada e Cursos',body('Núcleo de Formação e Diversidade (NUFOP)')+
+      `<div class="card esepa-highlight"><h3>Diagnóstico de necessidades formativas</h3><p>O diagnóstico ajuda a identificar temas prioritários para as próximas formações. O link do formulário ainda precisa ser confirmado.</p>${link('Consultar disponibilidade do formulário','#contatos-esepa','button secondary')}</div>`+
+      grid([
+        ['Agenda e inscrições','Acompanhe a divulgação oficial de cursos e consulte o formulário eletrônico de cada turma quando as inscrições estiverem abertas.',school],
+        ['Materiais didáticos e apostilas','Consulte a Escola sobre os materiais disponíveis para sua formação.','#contatos-esepa'],
+        ['Emissão e validação de certificados','Consulte a Escola com o nome do curso e a turma para identificar o canal de certificação.','#contatos-esepa'],
+        ['Cadastro de facilitadores e formadores','Servidores interessados podem consultar a Escola sobre a disponibilidade de cadastro.','#contatos-esepa']
+      ],2),{id:'formacao'}) +
+    section('Pesquisas Científicas e Estágios',body('Núcleo de Estudos, Pesquisas e Estágios (NPE)')+
+      `<h3>Como solicitar autorização de pesquisa</h3><p>Veja a sequência de orientação e confirme os requisitos com o NPE antes de enviar a solicitação.</p>${processFlow([
+        ['Consulte o NPE','Confirme a portaria aplicável e a lista de documentos.'],
+        ['Prepare a solicitação','Organize o projeto e os documentos conforme a orientação recebida.'],
+        ['Protocole o requerimento','Use o canal indicado para encaminhar a solicitação à FASEPA.'],
+        ['Aguarde a autorização','Confirme a decisão antes de iniciar atividades de pesquisa na instituição.']
+      ])}` + grid([
+        ['Portaria orientadora e requerimento de pesquisa','Solicite as versões oficiais da portaria e do formulário ao atendimento institucional.','#contatos-esepa'],
+        ['Estágio curricular obrigatório','Para estágio não remunerado, a instituição de ensino deve consultar o NPE sobre diretrizes, documentação e portaria de regulamentação.','#contatos-esepa']
+      ],2),{id:'pesquisa',soft:true}) +
+    section('Acervo e Memória da Socioeducação',body('Núcleo de Publicação, Documentação e Memória')+
+      grid([
+        ['Artigos científicos e publicações','Consulte a Escola sobre a disponibilidade de produções científicas sobre socioeducação no Pará.','#contatos-esepa'],
+        ['Relatórios e documentos históricos','Consulte o relatório de gestão da Fundação e os registros institucionais disponíveis.',managementReport]
+      ],2)+`<h3>Links úteis</h3><ul class="esepa-resources">
+        ${[['Escola Nacional da Socioeducação (ENS)','https://ens.cursos.endica.unb.br/'],['CONANDA','https://www.gov.br/mdh/pt-br/acesso-a-informacao/participacao-social/conselho-nacional-dos-direitos-da-crianca-e-do-adolescente-conanda/conanda'],['ENAP','https://www.gov.br/pt-br/orgaos/fundacao-escola-nacional-de-administracao-publica'],['EGPA','https://www.egpa.pa.gov.br/'],['TJ-PA','https://www.tjpa.jus.br/']].map(([title,href])=>`<li>${link(title,href)}</li>`).join('')}
+      </ul>`,{id:'acervo'}) + newsSection + contactSection],
   noticias: ['Notícias',newsDesk +
     section('Assessoria de Comunicação',link('Fale com a Assessoria de Comunicação',ascom,'button'),{id:'assessoria-comunicacao'}) + contactSection],
   servidor: ['Servidor',intro('Servidor','Serviços, orientações e documentos para servidores da FASEPA.') +
@@ -471,11 +501,15 @@ const menuGroups = [
   ]]
 ];
 const dropdown = ([title,key,items], slug) => `<li><details class="nav-dropdown${items.length > 6 ? ' nav-dropdown-wide' : ''}"><summary${key===slug?' class="nav-current"':''}>${esc(title)}</summary><ul>${items.map(([label,href,style])=>`<li>${href===page(slug) ? navLink(label,slug,slug) : link(label,href,style)}</li>`).join('')}</ul></details></li>`;
-const header = slug => `<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="FASEPA, início"><img src="assets/fasepa.png" alt="FASEPA"></a><nav aria-label="Menu principal"><ul>
+const header = slug => `<header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html" aria-label="FASEPA, início"><img src="assets/fasepa.png" alt="FASEPA"></a>
+<button class="button mobile-menu-toggle" type="button" aria-controls="menu-lateral" aria-expanded="false"><span class="mobile-menu-icon" aria-hidden="true"></span>Menu</button>
+<nav class="primary-nav" aria-label="Menu principal"><ul>
 <li>${navLink('Início','index',slug)}</li>
 ${menuGroups.map(group=>dropdown(group,slug)).join('')}
 <li>${navLink('Fale Conosco','fale-conosco',slug)}</li>
-</ul></nav></div><div class="floating-search${slug==='index'||slug==='pesquisa'?'':' is-visible'}"${slug==='index'||slug==='pesquisa'?' inert':''}><div class="wrap">${searchForm('consulta-fixa')}</div></div></header>`;
+</ul></nav><dialog class="mobile-drawer" id="menu-lateral" aria-labelledby="titulo-menu-lateral">
+  <div class="mobile-drawer-top"><strong id="titulo-menu-lateral">Menu</strong><button class="button mobile-menu-close" type="button" autofocus aria-label="Fechar menu">×</button></div>
+</dialog></div><div class="floating-search${slug==='index'||slug==='pesquisa'?'':' is-visible'}"${slug==='index'||slug==='pesquisa'?' inert':''}><div class="wrap">${searchForm('consulta-fixa')}</div></div></header>`;
 function navLink(title, key, slug) {
   return `<a href="${page(key)}"${key===slug?' aria-current="page"':''}>${esc(title)}</a>`;
 }
