@@ -145,8 +145,7 @@ const partnerSlides = [
   ['Ministério Público do Estado do Pará', meritNews, partnerLogo('assets/parceiro-mppa.svg')],
   ['Secretaria de Estado de Educação do Pará', newsLink('aula-magna-esepa-2'), partnerLogo('assets/parceiro-seduc.png')]
 ].map(([name, href, logo]) => `<article class="slide partner-slide">
-  <div class="partner-logo" aria-hidden="true">${logo ? `<img src="${esc(logo)}" alt="" loading="lazy" decoding="async">` : ''}</div>
-  <h3>${link(name, href)}</h3>
+  <a class="partner-logo" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${logo ? `<img src="${esc(logo)}" alt="${esc(name)}" loading="lazy" decoding="async">` : `<span>${esc(name)}</span>`}</a>
 </article>`);
 const partnerSection = section('Nossos Parceiros',
   body('Conheça órgãos e instituições que atuam em cooperação com a FASEPA.') +
@@ -659,15 +658,15 @@ const menuGroups = [
     ['Indicadores e Experiências', page('indicadores-experiencias')],
     ['Legislação Socioeducativa', page('fundacao') + '#legislacao-socioeducativa']
   ]],
-  ['Servidor', 'servidor', [
-    ['Portal do Servidor', page('servidor')],
-    ['Rotina do Servidor', page('servidor') + '#rotina-servidor'],
-    ['Formulários', page('documentos-servidor') + '#formularios'],
-    ['Portarias', page('documentos-servidor') + '#portarias'],
-    ['Legislação e Normas', page('documentos-servidor') + '#legislacao-normas'],
-    ['Webmail', null, 'button']
+  ['Servidor', 'servidor'],
+  ['Serviços', 'carta-de-servicos', [
+    ['Carta de Serviços ao Usuário', page('carta-de-servicos')],
+    ['Apoio às Atividades Acadêmicas', page('esepa') + '#servicos-esepa'],
+    ['Guia da Família e do Visitante', page('unidades') + '#familias'],
+    ['Concursos Públicos e Processos Seletivos', page('concursos-pss')],
+    ['Protocolo e Envio de Documentos', page('protocolo')],
+    ['Ouvidoria e Acesso à Informação', page('ouvidoria')]
   ]],
-  ['Serviços', 'carta-de-servicos'],
   ['Escola da Socioeducação', 'esepa'],
   ['Transparência Pública', 'transparencia', [
     ['Receitas, Despesas e Orçamento', page('transparencia') + '#orcamento'],

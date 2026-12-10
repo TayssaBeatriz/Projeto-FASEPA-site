@@ -562,3 +562,10 @@ address { font-style: normal; }
   .drawer-utility-links .button { width: 100%; padding: .55rem .5rem; border: 1.5px solid #242424; border-radius: 999px; background: #f4f4f4; color: #171717; font-size: .9rem; }
   .drawer-utility-links .button:hover { background: #e8e8e8; }
 }
+/* Nossos Parceiros no celular: carrossel com setas abaixo do texto */
+@media (max-width: 570px) {
+  .partner-strip .carousel-controls:not([hidden]) { position: static; justify-content: flex-end; margin-bottom: .6rem; }
+  .partner-strip .slide.partner-slide { flex-basis: 100%; }
+  .partner-logo { height: 6rem; }
+  .partner-logo img { max-width: 100%; max-height: 5.5rem; }
+}
