@@ -281,6 +281,7 @@ p, address { max-width: 75ch; }
 .partner-logo { display: grid; place-items: center; width: 100%; height: 5.5rem; }
 .partner-logo img { max-width: 84%; max-height: 4.5rem; width: auto; height: auto; object-fit: contain; }
 .partner-slide h3 { margin: 0; font-size: .95rem; line-height: 1.35; }
+.partner-strip .slides { justify-content: safe center; }
 .news-strip h2 { display: flex; align-items: center; gap: .65rem; padding-right: 6rem; }
 .news-strip h2::before { content: ""; width: 1.35rem; height: .15rem; background: #262626; }
 .news-strip h2::after { content: ""; height: 1px; background: #d9d9d9; flex: 1; }
