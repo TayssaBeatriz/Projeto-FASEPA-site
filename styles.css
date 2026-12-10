@@ -237,6 +237,7 @@ p, address { max-width: 75ch; }
 .process { display: flex; align-items: start; gap: 1rem 2rem; justify-content: space-between; flex-wrap: wrap; }
 #consulte-seu-processo { text-align: center; }
 #assessoria-comunicacao { text-align: center; }
+:is(#comunicados-oficiais, #assessoria-comunicacao) { scroll-margin-top: 10rem; }
 #consulte-seu-processo .process { flex-direction: column; align-items: center; }
 #consulte-seu-processo .process p { margin-bottom: 0; }
 .protocol-page main { --soft: #f2f2f2; --muted: #505050; --line: #d6d6d6; color: #242424; }
@@ -372,9 +373,18 @@ p, address { max-width: 75ch; }
 }
 .section-nav { display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1rem; font-weight: 600; }
 .resource-section { scroll-margin-top: 10rem; }
-:is(#escola, #contatos-esepa, #formacao, #pesquisa) { scroll-margin-top: 10rem; }
-.card.esepa-highlight { margin-block: 1.1rem; border: 2px solid #242424; background: white; }
-.esepa-resources { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; list-style: none; padding: 0; }
+:is(#escola, #formacao, #pesquisa, .section[id$="-esepa"], .esepa-flow[id]) { scroll-margin-top: 10rem; }
+.esepa-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.button.esepa-pending { cursor: default; color: #494949; background: #e8e8e8; box-shadow: none; }
+.esepa-flow + .esepa-flow { margin-top: 1rem; }
+.esepa-flow h4, .esepa-document h4 { margin: 0 0 .5rem; }
+.esepa-document { display: flex; flex-direction: column; align-items: flex-start; gap: .35rem; }
+.esepa-document :is(.button, .esepa-status) { margin-top: auto; }
+.esepa-status { color: var(--muted); font-weight: 600; }
+.esepa-subheading { margin-top: 1.6rem; }
+@media (min-width: 761px) {
+  .esepa-flow .process-flow:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
 .glossary { display: grid; grid-template-columns: max-content 1fr; gap: .55rem 1.25rem; }
 .glossary dt { font-weight: 700; }
 .glossary dd { margin: 0; }

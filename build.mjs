@@ -360,6 +360,18 @@ const departmentDirectory = `<p>Selecione um setor para consultar a ficha do ges
   </div>
   <span class="sr-only" role="status" data-panel-status></span>
 </div>`;
+const esepaActions = [
+  'Inscrever-se em Curso', 'Submeter Pesquisa Científica', 'Solicitar Estágio Curricular ou Extensão', 'Cadastrar-se como Facilitador'
+];
+const esepaPending = label => `<button class="button esepa-pending" type="button" disabled>${esc(label)} — Em breve</button>`;
+const esepaFlow = ([id, title, description, instructions, steps, action]) => `<article class="card esepa-flow" id="${id}">
+  <h3>${esc(title)}</h3>${body(description)}<h4>${esc(instructions)}</h4>${processFlow(steps)}${esepaPending(action)}
+</article>`;
+const esepaDocuments = items => `<div class="cards cols-2">${items.map(([title, description, href, action]) => `<article class="card esepa-document">
+  <h4>${esc(title)}</h4>${description ? body(description) : ''}
+  ${href ? link(action, href, 'button secondary') : '<span class="esepa-status">Em breve</span>'}
+</article>`).join('')}</div>`;
+
 const contents = {
   index: ['Início', `<section class="hero"><div class="wrap hero-inner"><h1><img src="assets/fasepa.png" alt="FASEPA — Fundação de Atendimento Socioeducativo do Pará"></h1>${searchForm()}</div></section>` +
     section('Sobre a FASEPA', `<div class="split"><div>${body('A FASEPA coordena as ações de socioeducação no Pará, promovendo direitos, escolarização e acompanhamento para adolescentes, jovens e suas famílias. Saiba como atuamos, conheça nossa equipe gestora e veja como funciona a rede de atendimento no estado.')}${link('Conhecer a Fundação', page('fundacao'), 'button secondary')}</div><div class="emblem" aria-hidden="true"></div></div>`) +
@@ -393,41 +405,100 @@ const contents = {
   unidade: ['Página de uma UASE',intro('Unidade socioeducativa','Informações de atendimento e contato de uma Unidade de Atendimento Socioeducativo.',link('Voltar para a rede de unidades',page('unidades'),'button secondary')) +
     section('Informações da unidade',grid([['Modalidade','Consulte a ficha da unidade na rede oficial.'],['Município','Localize a unidade no mapa oficial.',structure],['Contato e horário','Confirme as informações com a unidade responsável.',structure]])) +
     section('Opções úteis',grid([['Guia da família e do visitante','Orientações de visita e atendimento.',page('unidades')+'#familias'],['Ações e atividades','Veja publicações sobre o atendimento.',page('noticias')],['Ouvidoria','Consulte os canais de manifestação.',page('ouvidoria')]]),{soft:true}) + newsSection + contactSection],
-  esepa: ['Escola da Socioeducação',intro('Escola Estadual da Socioeducação – ESEPA','Formação, pesquisa e memória para profissionais da socioeducação no Pará.') +
-    `<nav class="section-nav wrap" aria-label="Seções da ESEPA">${[['Sobre a ESEPA','#escola'],['Formação e cursos','#formacao'],['Pesquisas e estágios','#pesquisa'],['Acervo e memória','#acervo']].map(([t,h])=>link(t,h)).join('')}</nav>` +
-    section('Sobre a ESEPA e Governança',grid([
-      ['Missão','Formar profissionais da rede socioeducativa estadual e municipal e promover a produção de conhecimento sobre o atendimento em meio aberto e fechado.'],
-      ['Visão','Fortalecer a formação continuada e a qualidade do atendimento socioeducativo na Amazônia paraense.'],
-      ['Papel no SINASE','A Escola atua em consonância com as diretrizes do CONANDA e com os referenciais da ENDICA.',official+'/termos-escola-socioeducacao/'],
-      ['Decreto Estadual nº 4.421/2025','Consulte o ato de criação da ESEPA e as disposições sobre o Comitê Gestor.','https://bancodeleis.alepa.pa.gov.br/arquivos/lei4421_2025_39685.pdf'],
-      ['Regimento Interno','Consulte a estrutura, as atribuições e a organização da Escola.',official+'/wp-content/uploads/2026/02/Regimento-Interno-Escola-da-Socioeducacao.pdf'],
-      ['Comitê Gestor Interinstitucional','O Comitê acompanha e avalia as propostas de formação. Solicite a composição atual e a portaria de nomeação ao atendimento institucional.','#contatos-esepa']
-    ])+`<div class="card" id="contatos-esepa"><h3>Sede Administrativa da FASEPA</h3><address>Rua dos Tamoios, nº 1592, Batista Campos, Belém – PA, CEP 66030-373<br>${link('(91) 3110-1100','tel:+559131101100')} · ${link('protocolo@fasepa.pa.gov.br','mailto:protocolo@fasepa.pa.gov.br')}</address></div>`,{id:'escola',soft:true}) +
-    section('Formação Continuada e Cursos',body('Núcleo de Formação e Diversidade (NUFOP)')+
-      `<div class="card esepa-highlight"><h3>Diagnóstico de necessidades formativas</h3><p>O diagnóstico ajuda a identificar temas prioritários para as próximas formações. O link do formulário ainda precisa ser confirmado.</p>${link('Consultar disponibilidade do formulário','#contatos-esepa','button secondary')}</div>`+
-      grid([
-        ['Agenda e inscrições','Acompanhe a divulgação oficial de cursos e consulte o formulário eletrônico de cada turma quando as inscrições estiverem abertas.',school],
-        ['Materiais didáticos e apostilas','Consulte a Escola sobre os materiais disponíveis para sua formação.','#contatos-esepa'],
-        ['Emissão e validação de certificados','Consulte a Escola com o nome do curso e a turma para identificar o canal de certificação.','#contatos-esepa'],
-        ['Cadastro de facilitadores e formadores','Servidores interessados podem consultar a Escola sobre a disponibilidade de cadastro.','#contatos-esepa']
-      ],2),{id:'formacao'}) +
-    section('Pesquisas Científicas e Estágios',body('Núcleo de Estudos, Pesquisas e Estágios (NPE)')+
-      `<h3>Como solicitar autorização de pesquisa</h3><p>Veja a sequência de orientação e confirme os requisitos com o NPE antes de enviar a solicitação.</p>${processFlow([
-        ['Consulte o NPE','Confirme a portaria aplicável e a lista de documentos.'],
-        ['Prepare a solicitação','Organize o projeto e os documentos conforme a orientação recebida.'],
-        ['Protocole o requerimento','Use o canal indicado para encaminhar a solicitação à FASEPA.'],
-        ['Aguarde a autorização','Confirme a decisão antes de iniciar atividades de pesquisa na instituição.']
-      ])}` + grid([
-        ['Portaria orientadora e requerimento de pesquisa','Solicite as versões oficiais da portaria e do formulário ao atendimento institucional.','#contatos-esepa'],
-        ['Estágio curricular obrigatório','Para estágio não remunerado, a instituição de ensino deve consultar o NPE sobre diretrizes, documentação e portaria de regulamentação.','#contatos-esepa']
-      ],2),{id:'pesquisa',soft:true}) +
-    section('Acervo e Memória da Socioeducação',body('Núcleo de Publicação, Documentação e Memória')+
-      grid([
-        ['Artigos científicos e publicações','Consulte a Escola sobre a disponibilidade de produções científicas sobre socioeducação no Pará.','#contatos-esepa'],
-        ['Relatórios e documentos históricos','Consulte o relatório de gestão da Fundação e os registros institucionais disponíveis.',managementReport]
-      ],2)+`<h3>Links úteis</h3><ul class="esepa-resources">
-        ${[['Escola Nacional da Socioeducação (ENS)','https://ens.cursos.endica.unb.br/'],['CONANDA','https://www.gov.br/mdh/pt-br/acesso-a-informacao/participacao-social/conselho-nacional-dos-direitos-da-crianca-e-do-adolescente-conanda/conanda'],['ENAP','https://www.gov.br/pt-br/orgaos/fundacao-escola-nacional-de-administracao-publica'],['EGPA','https://www.egpa.pa.gov.br/'],['TJ-PA','https://www.tjpa.jus.br/']].map(([title,href])=>`<li>${link(title,href)}</li>`).join('')}
-      </ul>`,{id:'acervo'}) + newsSection + contactSection],
+  esepa: ['Escola da Socioeducação', intro(
+    'ESEPA — Escola Estadual da Socioeducação do Estado do Pará',
+    'A ESEPA realiza a formação continuada de trabalhadores do atendimento socioeducativo, coordena pesquisas científicas e estágios e preserva a memória e o acervo da socioeducação no Pará, em consonância com o SINASE, o CONANDA e a ENDICA.',
+    `<div class="esepa-actions">${esepaActions.map(esepaPending).join('')}</div>`
+  ) + sectionLinks('Seções da ESEPA', [
+    ['Quem Somos', 'escola'], ['Serviços e Fluxos', 'servicos-esepa'], ['Estrutura Técnico-Operativa', 'nucleos-esepa'],
+    ['Oportunidades', 'oportunidades-esepa'], ['Legislação', 'legislacao-esepa'], ['Requerimentos', 'requerimentos-esepa'],
+    ['Normas de Referência', 'normas-esepa'], ['Acervo', 'acervo'], ['Plataformas', 'plataformas-esepa'], ['Contatos', 'contatos-esepa']
+  ]) +
+    section('Quem Somos',
+      body('A Escola Estadual da Socioeducação do Estado do Pará (ESEPA) tem como atividade-fim a qualificação permanente de servidores, gestores e parceiros que atuam na socioeducação paraense, nas modalidades presencial, semipresencial, on-line e a distância.') +
+      body('Nossa atuação é guiada pelos direitos humanos, pela proteção integral, pela abordagem interseccional e intercultural voltada às especificidades da Amazônia paraense e pelo respeito à Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018).') +
+      body('Além da sede em Belém, o Regimento Interno prevê a futura descentralização da escola, com a implantação progressiva de Subdireções Regionais e Núcleos Regionais Estratégicos (NREs) nas regiões de integração Guajará, Carajás e Baixo Amazonas.') +
+      '<p><em>Em fase de planejamento e implantação gradual pela FASEPA.</em></p>',
+      {id:'escola',soft:true}) +
+    section('Serviços e Fluxos', [
+      ['formacao', 'Formação Continuada (NUFOP)', 'Planeja e oferta cursos, oficinas, seminários, fóruns e trilhas de formação inicial e continuada para os operadores do sistema socioeducativo.', 'Como participar', [
+        ['Escolha o curso', 'Veja as turmas abertas, as datas e quem pode participar.'],
+        ['Faça sua inscrição', 'Preencha o formulário on-line dentro do prazo.'],
+        ['Conclua e receba seu certificado', 'Após cumprir a frequência e as atividades, sua participação é validada pela ESEPA para emissão do certificado e registro funcional.']
+      ], esepaActions[0]],
+      ['pesquisa', 'Pesquisa Científica (NPE)', 'Acompanha e orienta pesquisas sobre medidas socioeducativas em meio fechado e meio aberto, incluindo articulação com o SUAS, em diálogo com universidades e instituições de ensino e pesquisa.', 'Como solicitar autorização de pesquisa', [
+        ['Separe os documentos', 'Reúna o projeto de pesquisa, o formulário de requisição, o documento pessoal, o comprovante de residência e a declaração da instituição de ensino. Se a pesquisa envolver adolescentes ou dados sigilosos, inclua a carta dirigida ao juiz da comarca.'],
+        ['Envie o pedido', 'Confirme com a ESEPA o canal de envio da documentação para análise técnica e autorização judicial, quando necessária.'],
+        ['Realize a pesquisa', 'Após a aprovação, você recebe a carta de apresentação para iniciar o estudo na unidade ou no serviço indicado.'],
+        ['Entregue o resultado', 'Ao concluir, envie uma cópia do trabalho para o acervo da escola e agende a devolutiva institucional.']
+      ], 'Solicitar Autorização'],
+      ['estagio-esepa', 'Estágio Curricular e Extensão (NPE)', 'Gerencia o ingresso, o acompanhamento e as visitas de estagiários, bolsistas e estudantes de extensão em articulação com instituições de ensino, convênios ou termos de cooperação.', 'Como solicitar estágio ou extensão', [
+        ['Formalize o vínculo', 'A instituição de ensino e a ESEPA alinham o plano de atividades, os requisitos legais e o Termo de Compromisso, com autorização judicial quando houver convivência com adolescentes.'],
+        ['Agende a ida à unidade', 'Combine com antecedência o dia e o horário das visitas e atividades, de acordo com a rotina do serviço.'],
+        ['Cumpra o acompanhamento', 'Realize as atividades com acompanhamento técnico e respeito às regras de proteção de adolescentes.']
+      ], 'Solicitar Estágio'],
+      ['facilitadores-esepa', 'Banco de Talentos / Facilitadores (NUFOP)', 'Espaço para mapeamento de servidores e profissionais qualificados interessados em atuar como facilitadores, docentes ou instrutores nas formações da ESEPA.', 'Como funciona o cadastro de facilitadores', [
+        ['Manifeste seu interesse', 'Preencha o cadastro informando sua área de atuação, experiência e formação.'],
+        ['Envie seus comprovantes', 'Apresente a documentação exigida, como Currículo Lattes, ORCID e diplomas.'],
+        ['Aguarde a validação', 'O NUFOP avalia o perfil conforme os critérios da escola, as regras de parcerias e convênios e eventuais exigências de credenciamento.']
+      ], esepaActions[3]]
+    ].map(esepaFlow).join(''), {id:'servicos-esepa'}) +
+    section('Estrutura Técnico-Operativa', body('Núcleos e Secretaria responsáveis pela gestão pedagógica, científica, documental e administrativa.') + grid([
+      ['NUFOP — Núcleo de Formação e Pluridiversidade', 'Organiza e executa a formação continuada, os planos de curso, a seleção e o banco de docentes e a avaliação das ações formativas. Atua com o GAEP nas temáticas de sexo, raça, credo, anticapacitismo e identidade de gênero na socioeducação amazônica.'],
+      ['NPE — Núcleo de Estudos, Pesquisa e Estágios', 'Coordena a autorização e o acompanhamento de pesquisas, estágios e extensão. Apoia a articulação editorial e a proposição de Comitê de Ética em Pesquisa (CEP/CONEP).'],
+      ['NUPDAM — Núcleo de Publicação, Documentação, Acervos e Memória', 'Cuida de publicações conforme as normas ABNT, do acervo, da hemeroteca digital e da memória institucional. Atua com a SECAD na certificação, nos históricos e na validação de comprovantes de capacitação.'],
+      ['SECAD — Secretaria Administrativa', 'Presta apoio técnico, operacional e logístico, organiza o atendimento, controla documentos e processos internos, recebe requerimentos e acompanha a certificação e a diplomação com o NUPDAM.']
+    ], 2), {id:'nucleos-esepa',soft:true}) +
+    section('Oportunidades e Destaques Institucionais',
+      '<h3>Seja Nosso Parceiro</h3>' +
+      body('Universidades, escolas de governo, centros de pesquisa, órgãos do Sistema de Garantia de Direitos e organizações da sociedade civil podem propor termos de cooperação técnica, convênios, cursos e pesquisas conjuntas com a ESEPA.') +
+      link('Entrar em contato', '#contatos-esepa', 'button') +
+      '<h3 class="esepa-subheading">Documentos Estratégicos</h3>' + esepaDocuments([
+        ['Projeto Político-Pedagógico (PPP)', 'Construção coletiva com participação dos setores e da comunidade socioeducativa.'],
+        ['Cooperação Técnica com o TJPA', 'Articulação formativa voltada a práticas restaurativas e à resolução pacífica de conflitos. Consulte o extrato do Acordo nº 057/2024-TJPA.', 'https://www.ioepa.com.br/arquivos/2024/2024.10.04.DOE.pdf#page=112', 'Ver extrato em PDF']
+      ]), {id:'oportunidades-esepa'}) +
+    section('Legislação e Regimento Interno', body('Consulte e baixe os marcos normativos que fundamentam a ESEPA.') + esepaDocuments([
+      ['Regimento Interno da ESEPA (Resolução nº 001/2026)', 'Organização interna, competências dos núcleos e funcionamento da escola.', official+'/wp-content/uploads/2026/02/Regimento-Interno-Escola-da-Socioeducacao.pdf', 'Baixar PDF'],
+      ['Decreto Estadual nº 4.421/2025', 'Institui a ESEPA no âmbito da FASEPA.', 'https://bancodeleis.alepa.pa.gov.br/arquivos/lei4421_2025_39685.pdf', 'Baixar PDF'],
+      ['Decreto do Comitê Gestor da ESEPA', 'Consulte o ato de nomeação dos integrantes do Comitê Gestor no Diário Oficial.', 'https://www.ioepa.com.br/pages/2025/2025.03.18.DOE.pdf#page=4', 'Baixar PDF']
+    ]), {id:'legislacao-esepa',soft:true}) +
+    section('Modelos de Requerimentos em PDF para Protocolo',
+      '<h3>Requerimentos e solicitações do público externo e servidores</h3>' + esepaDocuments([
+        ['Requerimento de Autorização de Pesquisa Científica (NPE)', 'Modelo para solicitar autorização de pesquisa em meio fechado ou aberto, reunindo dados do pesquisador, do projeto e da instituição de ensino.'],
+        ['Modelo de Carta ao Juiz da Comarca (NPE)', 'Minuta para pesquisas com adolescentes como público-alvo ou que envolvam acesso a dados sigilosos.'],
+        ['Requerimento de Estágio Curricular ou Extensão / Termo de Compromisso (NPE)', 'Base documental para formalizar parcerias acadêmicas, alinhar o plano de atividades e combinar visitas técnicas.'],
+        ['Requerimento de Certificação, Declaração, Histórico ou Validação de Capacitação (SECAD)', 'Modelo para solicitar comprovantes e históricos ou submeter certificados externos para análise e validação.'],
+        ['Requerimento Geral à Secretaria Administrativa / Direção (SECAD)', 'Modelo para encaminhar solicitações, documentos ou processos administrativos à ESEPA.']
+      ]) +
+      '<h3 class="esepa-subheading">Modelos de apoio a parcerias, cursos e docentes/facilitadores</h3>' + esepaDocuments([
+        ['Proposta de Parceria ou Cooperação Técnica', 'Roteiro inicial para instituições apresentarem propostas de cooperação com a ESEPA.'],
+        ['Ficha de Cadastro Docente ou Facilitador (NUFOP)', 'Registro de dados de perfil e comprovações, como Currículo Lattes, ORCID e diplomas.']
+      ]) +
+      '<h3 class="esepa-subheading">Entrega de resultado e devolutiva de pesquisa</h3>' + esepaDocuments([
+        ['Termo de Entrega de Pesquisa e Devolutiva (NPE / SECAD / NUPDAM)', 'Registro para enviar a versão final do estudo ao acervo e agendar a devolutiva institucional.']
+      ]), {id:'requerimentos-esepa'}) +
+    section('Normas de Referência do Sistema Socioeducativo', esepaDocuments([
+      ['Resolução do CONANDA (nº 244/2024)', '', 'https://www.in.gov.br/en/web/dou/-/resolucao-n-244-de-26-de-fevereiro-de-2024-546835277', 'Ver texto oficial'],
+      ['Resolução do CONANDA (nº 119/2006)', '', 'https://portal.angra.rj.gov.br/downloads/SAS/sinase/resolucao_conanda_n119_2006_sinase.pdf', 'Ver texto oficial'],
+      ['Portaria nº 549/2023', ''],
+      ['Decreto nº 3.186/2023', ''],
+      ['Lei do SINASE (Lei nº 12.594/2012)', '', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12594.htm', 'Ver texto oficial']
+    ]), {id:'normas-esepa',soft:true}) +
+    section('Acervo Digital e Memória',
+      body('Espaço destinado a estudos, artigos científicos, relatórios de pesquisas concluídas e registros da memória da socioeducação no Pará.') +
+      body('Acervo em organização pelo NUPDAM.') + esepaPending('Acessar acervo'), {id:'acervo'}) +
+    section('Plataformas Externas', body('Atalhos para ambientes formativos e normativos de referência. Os links abrem em uma nova aba.') + grid([
+      ['Plataforma Indica / ENDICA', '', 'https://mooc.endica.unb.br/'],
+      ['Escola Nacional de Socioeducação (ENS)', '', 'https://ens.cursos.endica.unb.br/'],
+      ['Escola Nacional de Administração Pública (ENAP)', '', 'https://www.enap.gov.br/'],
+      ['Escola Virtual de Governo (EV.G)', '', 'https://www.escolavirtual.gov.br/'],
+      ['Conselho Nacional dos Direitos da Criança e do Adolescente (CONANDA)', '', 'https://www.gov.br/mdh/pt-br/acesso-a-informacao/participacao-social/conselho-nacional-dos-direitos-da-crianca-e-do-adolescente-conanda/conanda'],
+      ['Ministério dos Direitos Humanos e da Cidadania (MDHC)', '', 'https://www.gov.br/mdh/pt-br']
+    ], 3), {id:'plataformas-esepa',soft:true}) +
+    section('Contatos e Localização',
+      body('A ESEPA funciona na Sede Administrativa da FASEPA.') +
+      `<address>Rua dos Tamoios, nº 1592, Batista Campos, CEP 66030-373, Belém/PA<br>E-mail institucional ESEPA: ${link('esepa@fasepa.pa.gov.br', 'mailto:esepa@fasepa.pa.gov.br')}</address>`,
+      {id:'contatos-esepa'}) + newsSection + contactSection],
   'municipios-regioes': ['Municípios e Regiões',
     intro('Municípios e Regiões','Conheça o apoio da FASEPA à rede municipal e encontre informações sobre o atendimento socioeducativo no Pará.') +
     resourceSection('apoio-municipal','Apoio aos municípios',[
@@ -512,7 +583,11 @@ const contents = {
       ['Formação e pesquisa','Consulte os serviços e orientações da Escola da Socioeducação.',page('esepa')]
     ],true) + contactSection],
   noticias: ['Notícias',newsDesk +
-    section('Assessoria de Comunicação',link('Fale com a Assessoria de Comunicação',ascom,'button'),{id:'assessoria-comunicacao'}) + contactSection],
+    section('Comunicados oficiais', body('Consulte os canais de publicação de atos e orientações da FASEPA.') + grid([
+      ['Atos administrativos', 'Consulte portarias e outros atos publicados pela Fundação.', transparent+'atos-administrativos/'],
+      ['Comunicados do servidor', 'Consulte as publicações e orientações do Portal do Servidor.', staff]
+    ],2), {id:'comunicados-oficiais',soft:true}) +
+    section('Sala de imprensa',link('Fale com a Assessoria de Comunicação',ascom,'button'),{id:'assessoria-comunicacao'}) + contactSection],
   servidor: ['Servidor',intro('Servidor','Serviços, orientações e documentos para servidores da FASEPA.') +
     section('Serviços ao servidor',grid([
       ['Contracheque e Cédula C','Consulte seus comprovantes de rendimentos.'],
@@ -580,14 +655,7 @@ const menuGroups = [
     ['Legislação e Normas', page('documentos-servidor') + '#legislacao-normas'],
     ['Webmail', null, 'button']
   ]],
-  ['Serviços', '', [
-    ['Carta de Serviços ao Usuário', page('carta-de-servicos')],
-    ['Apoio às Atividades Acadêmicas', page('esepa') + '#pesquisa'],
-    ['Guia da Família e do Visitante', page('unidades') + '#familias'],
-    ['Concursos Públicos e Processos Seletivos', page('concursos-pss')],
-    ['Protocolo e Envio de Documentos', page('protocolo')],
-    ['Ouvidoria e Acesso à Informação', page('ouvidoria')]
-  ]],
+  ['Serviços', 'carta-de-servicos'],
   ['Escola da Socioeducação', 'esepa'],
   ['Transparência Pública', 'transparencia', [
     ['Receitas, Despesas e Orçamento', page('transparencia') + '#orcamento'],
@@ -596,14 +664,17 @@ const menuGroups = [
     ['Lei de Acesso à Informação (LAI)', page('transparencia') + '#acesso-informacao'],
     ['Histórico de Concursos e PSS', page('concursos-pss') + '#resultados']
   ]],
-  ['Notícias e imprensa', 'noticias']
+  ['Notícias e imprensa', 'noticias', [
+    ['Notícias', page('noticias')],
+    ['Comunicados oficiais', page('noticias') + '#comunicados-oficiais'],
+    ['Sala de imprensa', page('noticias') + '#assessoria-comunicacao']
+  ]]
 ];
 const dropdown = ([title,key,items], slug) => `<li><details class="nav-dropdown"><summary${key===slug?' class="nav-current"':''}>${esc(title)}</summary><ul>${items.map(([label,href,style])=>`<li>${!href ? `<button class="${style}" type="button" disabled>${esc(label)}</button>` : href===page(slug) ? navLink(label,slug,slug) : link(label,href,style)}</li>`).join('')}</ul></details></li>`;
 const utilityBar = slug => `<div class="utility-bar"><div class="wrap utility-inner">
   <div class="floating-search${slug==='index'||slug==='pesquisa'?'':' is-visible'}"${slug==='index'||slug==='pesquisa'?' inert':''}><div class="wrap">${searchForm('consulta-fixa')}</div></div>
   <div class="utility-actions">
     ${link('SIC.PA', official + '/sic/', 'button')}
-    ${link('SIGO', page('ouvidoria') + '#passo-a-passo-ouvidoria', 'button')}
     ${link('E-mail', 'mailto:protocolo@fasepa.pa.gov.br', 'button')}
     ${link('Ouvidoria', page('ouvidoria'), 'button')}
     ${link('GDAS', page('servidor') + '#rotina-servidor', 'button')}
