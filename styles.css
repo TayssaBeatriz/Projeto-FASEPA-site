@@ -122,6 +122,9 @@ p, address { max-width: 75ch; }
 .search input { flex: 1; min-width: 0; padding: .55rem clamp(.85rem,3vw,1.65rem); border: 0; border-radius: 999px 0 0 999px; background: transparent; color: inherit; font-weight: 600; }
 .search input::placeholder { color: rgb(255 255 255 / 90%); opacity: 1; }
 .search:focus-within input::placeholder { color: #737373; }
+.search input:focus, .search input:focus-visible { outline: none; }
+.search input::-webkit-calendar-picker-indicator { display: none !important; opacity: 0; }
+.search:focus-within { box-shadow: 0 0 0 3px rgb(115 115 115 / 35%); }
 .search-actions { display: flex; align-items: stretch; border-radius: 0 999px 999px 0; background: rgb(255 255 255 / 12%); padding-right: .45rem; }
 .search:focus-within .search-actions { background: #f3f3f3; }
 .search-actions button { display: grid; place-items: center; width: clamp(2.4rem, 5vw, 3.25rem); padding: 0; background: none; color: inherit; border: 0; }
@@ -529,3 +532,19 @@ address { font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   .floating-search { transition: none; }
 }
+
+/* Página inicial — versão 2 (index-v2.html) */
+.home-v2 .hero { position: relative; z-index: 0; background: linear-gradient(135deg, #3b3e46 0%, #56595f 100%); }
+.hero-v2-inner { display: grid; justify-items: center; gap: .9rem; padding-block: clamp(2.2rem, 5vw, 3.4rem) clamp(4.5rem, 8vw, 5.5rem); text-align: center; width: min(100% - 2rem, 50rem); }
+.hero-v2 h1 { width: auto; margin: 0; font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -.01em; }
+.hero-v2-inner > p:not(.quick-searches) { margin: 0; max-width: 40rem; color: rgb(255 255 255 / 85%); font-size: clamp(.95rem, 2vw, 1.08rem); }
+.hero-v2 .search { width: 100%; margin-top: .6rem; min-height: 3.6rem; font-size: 1.08rem; background-color: rgb(255 255 255 / 14%); box-shadow: 0 10px 28px rgb(0 0 0 / 22%); }
+.hero-v2 .search:focus-within { box-shadow: 0 0 0 3px rgb(115 115 115 / 35%), 0 10px 28px rgb(0 0 0 / 22%); }
+.hero .quick-searches { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .45rem; margin: .2rem 0 0; max-width: none; font-size: .85rem; }
+.quick-searches span { color: rgb(255 255 255 / 80%); margin-right: .2rem; }
+.quick-searches a { padding: .2rem .75rem; border: 1px solid rgb(255 255 255 / 45%); border-radius: 999px; color: white; text-decoration: none; }
+.quick-searches a:hover { background: rgb(255 255 255 / 14%); }
+.home-v2 main > .quick-access { padding-top: 0; background: transparent; }
+.quick-access .wrap { position: relative; margin-top: clamp(-3.2rem, -6vw, -2.4rem); padding: clamp(1.2rem, 3vw, 2rem); border-radius: var(--card-radius); background: white; }
+.quick-access h2 { margin-top: 0; text-align: center; }
+.hero-inner .quick-searches { margin-top: -.7rem; }
