@@ -54,42 +54,36 @@ if (drawer && drawerToggle) {
   updateMenuMode();
   header.classList.add('has-drawer');
 }
-const suggestionList = document.querySelector('#sugestoes-pesquisa');
-if (suggestionList?.options.length > 1) {
-  const searchInputs = document.querySelectorAll('input[list="sugestoes-pesquisa"]');
-  let suggestionIndex = 0;
-  window.setInterval(() => {
-    if (document.hidden) return;
-    suggestionIndex = (suggestionIndex + 1) % suggestionList.options.length;
-    const example = suggestionList.options[suggestionIndex].value;
-    for (const input of searchInputs) {
-      if (input !== document.activeElement && !input.value) input.placeholder = `Buscar: ${example}`;
-    }
-  }, 3000);
-}
-
 const floatingSearch = document.querySelector('.floating-search');
 const originalSearch = document.querySelector('main .search');
-if (floatingSearch && originalSearch) {
+if (floatingSearch) {
   const header = document.querySelector('.site-header');
+  const wideHeader = window.matchMedia('(min-width: 881px)');
   const overlappingContent = document.querySelector('.home .hero + .section');
-  const originalInput = originalSearch.querySelector('input');
+  const originalInput = originalSearch?.querySelector('input');
   const fixedInput = floatingSearch.querySelector('input');
   const updateSearchVisibility = () => {
-    const searchBottom = originalSearch.getBoundingClientRect().bottom;
-    const originalAboveMenu = searchBottom <= header.getBoundingClientRect().bottom;
-    const originalCovered = Boolean(overlappingContent && overlappingContent.getBoundingClientRect().top <= searchBottom);
-    const needsFixedSearch = originalAboveMenu || originalCovered;
-    const visible = needsFixedSearch || floatingSearch.contains(document.activeElement);
+    const searchBounds = originalSearch?.getBoundingClientRect();
+    const originalAboveMenu = (searchBounds?.bottom ?? Infinity) <= header.getBoundingClientRect().bottom;
+    const originalCovered = searchBounds && overlappingContent && overlappingContent.getBoundingClientRect().top <= searchBounds.top;
+    const needsFixedSearch = originalAboveMenu || Boolean(originalCovered);
+    const fixedFocused = floatingSearch.contains(document.activeElement);
+    const originalWasFocused = originalSearch?.contains(document.activeElement);
+    const visible = overlappingContent
+      ? window.scrollY > 0 && needsFixedSearch
+      : fixedFocused || (wideHeader.matches ? window.scrollY > 0 || needsFixedSearch : !originalSearch || needsFixedSearch);
+    if (originalSearch) originalSearch.inert = needsFixedSearch && visible;
+    if (!visible && fixedFocused) originalInput?.focus({preventScroll: true});
     floatingSearch.classList.toggle('is-visible', visible);
     floatingSearch.inert = !visible;
-    if (needsFixedSearch && originalSearch.contains(document.activeElement)) {
+    if (needsFixedSearch && visible && originalWasFocused) {
       fixedInput.focus({preventScroll: true});
     }
-    originalSearch.inert = needsFixedSearch;
   };
-  originalInput.addEventListener('input', () => { fixedInput.value = originalInput.value; });
-  fixedInput.addEventListener('input', () => { originalInput.value = fixedInput.value; });
+  if (originalInput) {
+    originalInput.addEventListener('input', () => { fixedInput.value = originalInput.value; });
+    fixedInput.addEventListener('input', () => { originalInput.value = fixedInput.value; });
+  }
   floatingSearch.addEventListener('focusout', () => requestAnimationFrame(updateSearchVisibility));
   window.addEventListener('scroll', updateSearchVisibility, {passive: true});
   window.addEventListener('resize', updateSearchVisibility);

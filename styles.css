@@ -20,6 +20,20 @@ button, summary { cursor: pointer; }
 .sr-only, .skip:not(:focus) { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 .skip { position: fixed; z-index: 10; padding: .7rem 1rem; background: white; top: 1rem; left: 1rem; }
 .site-header { position: sticky; top: 0; z-index: 2; background: #3b3e46; color: white; }
+.utility-bar { background: #484b53; color: inherit; }
+.utility-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .55rem 1rem; padding-block: .65rem; }
+.utility-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .4rem; }
+.utility-bar .utility-actions .button {
+  padding: .3rem .55rem;
+  font-size: .8rem;
+  color: white;
+  background: rgb(255 255 255 / 8%);
+  border: 2px solid rgb(255 255 255 / 65%);
+  backdrop-filter: blur(4px);
+  box-shadow: none;
+}
+.utility-bar .utility-actions .button:hover { background: rgb(255 255 255 / 16%); }
+.utility-bar .utility-actions .button:focus-visible { outline-color: white; }
 .floating-search {
   position: absolute;
   z-index: -1;
@@ -34,6 +48,16 @@ button, summary { cursor: pointer; }
 .floating-search.is-visible { opacity: 1; visibility: visible; transform: translateY(0); }
 .floating-search .search { --search-height: 3rem; margin-inline: auto; box-shadow: 0 .25rem .75rem #171f2d24; }
 .floating-search.is-visible .search { pointer-events: auto; }
+.floating-search .search:not(:focus-within),
+.floating-search .search:not(:focus-within) .search-actions { background: transparent; }
+@media (min-width: 881px) {
+  .utility-inner { flex-wrap: nowrap; }
+  .utility-inner .floating-search { position: static; z-index: auto; flex: 1; min-width: 0; padding: 0; }
+  .utility-inner .floating-search > .wrap { width: 100%; }
+  .utility-inner .floating-search .search { --search-height: 2rem; width: min(100%, 26rem); margin: 0; box-shadow: none; }
+  .utility-inner .floating-search input { padding-block: .25rem; font-size: .875rem; }
+  .utility-inner .floating-search svg { width: 1rem; height: 1rem; }
+}
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 3rem; min-height: 5.4rem; }
 .brand { flex: 0 0 7.6rem; }
 .site-header .mobile-menu-toggle, .mobile-drawer-top, .mobile-menu-backdrop { display: none; }
@@ -70,8 +94,6 @@ button, summary { cursor: pointer; }
   border-radius: .75rem;
   box-shadow: 0 .5rem 1.5rem #131b3330;
 }
-.site-header .nav-dropdown-wide ul { width: min(34rem, calc(100vw - 2rem)); }
-.nav-dropdown-wide[open] ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .15rem; }
 .site-header nav > ul > li:where(:nth-last-child(-n+4)) .nav-dropdown ul { left: auto; right: -.7rem; }
 .site-header .nav-dropdown ul a { padding: .55rem .75rem; border-radius: .4rem; font-size: .9rem; }
 .site-header .nav-dropdown ul .button {
@@ -171,6 +193,7 @@ p, address { max-width: 75ch; }
 .unit-card, .family-card { position: relative; }
 .unit-card { padding: 0; }
 .unit-card .unit-card-link { display: block; height: 100%; padding: clamp(1rem,2.5vw,1.65rem); border-radius: inherit; text-decoration: none; }
+.unit-card-link .button { margin-top: 1rem; }
 .unit-card:hover, .unit-card:focus-within,
 .family-card:hover, .family-card:focus-within { z-index: 1; box-shadow: 0 .6rem 1.4rem #171f2d26; }
 .unit-card-link:hover h3, .unit-card-link:focus-visible h3 { text-decoration: underline; text-underline-offset: .18em; }
@@ -196,6 +219,14 @@ p, address { max-width: 75ch; }
   background: linear-gradient(0deg, #10131bea, #10131b00 85%), #30343b url("assets/guia-familia-banner.jpg") center / cover no-repeat;
 }
 .family-card p { color: white; }
+.family-card-note { color: #ff7777; text-shadow: 0 1px 4px #000; }
+.family-help { margin-top: clamp(2rem, 4vw, 3rem); }
+.family-help > h3 { text-align: center; }
+.family-help .cards { margin-bottom: 0; }
+.family-help-option { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.family-help-option h4 { margin: 0; }
+.family-help-option .button { margin-top: auto; }
+.family-card .button { align-self: flex-start; margin-top: .85rem; }
 .family-card a { text-decoration-color: currentColor; }
 .family-card a:focus-visible { outline-color: white; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -340,6 +371,7 @@ p, address { max-width: 75ch; }
   .story-spotlight .editorial-photo { aspect-ratio: 4 / 3; }
 }
 .section-nav { display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding-block: 1rem; font-weight: 600; }
+.resource-section { scroll-margin-top: 10rem; }
 :is(#escola, #contatos-esepa, #formacao, #pesquisa) { scroll-margin-top: 10rem; }
 .card.esepa-highlight { margin-block: 1.1rem; border: 2px solid #242424; background: white; }
 .esepa-resources { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; list-style: none; padding: 0; }
@@ -455,7 +487,6 @@ address { font-style: normal; }
   .has-drawer .mobile-drawer .primary-nav > ul > li > a, .has-drawer .mobile-drawer .nav-dropdown summary { min-height: 2.85rem; padding: .7rem .3rem; }
   .has-drawer .mobile-drawer .nav-dropdown summary { justify-content: space-between; padding-right: .8rem; }
   .has-drawer .mobile-drawer .nav-dropdown ul { position: static; width: auto; max-height: none; margin-bottom: .55rem; background: #f4f4f4; border: 0; box-shadow: none; }
-  .has-drawer .mobile-drawer .nav-dropdown-wide[open] ul { display: block; }
   .site-header nav { position: relative; }
   .site-header .nav-dropdown { position: static; }
   .site-header nav > ul > li .nav-dropdown ul { left: 0; right: 0; width: min(100%, 32rem); }
@@ -468,7 +499,6 @@ address { font-style: normal; }
   .wrap { width: calc(100% - 2rem); }
   .site-header nav > ul { gap: .05rem .9rem; }
   .site-header nav a, .nav-dropdown summary { font-size: .9rem; }
-  .nav-dropdown-wide[open] ul { grid-template-columns: 1fr; }
   .split, .cards { grid-template-columns: 1fr; }
   .hero-inner { min-height: 23rem; }
   .search input { padding-left: .55rem; }
