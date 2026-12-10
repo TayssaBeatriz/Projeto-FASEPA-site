@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const versioned = file => `${file}?v=${createHash('sha256').update(readFileSync(new URL(file,import.meta.url))).digest('hex').slice(0,10)}`;
@@ -137,15 +137,12 @@ const newsDesk = `<div class="news-portal">
   </div>
 </div>`;
 const managementReport = official + '/wp-content/uploads/2026/03/Relatorio-de-Gestao-2025-Versao-Atualizada-1.pdf';
-const partnershipReport = managementReport + '#page=139';
 const meritNews = newsLink('fasepa-promove-solenidade-de-honra-ao-merito-para-servidores-e-parceiros-da-socioeducacao');
+const partnerLogo = file => existsSync(new URL(file, import.meta.url)) ? file : '';
 const partnerSlides = [
-  ['Escola de Governança Pública do Estado do Pará', newsLink('esepa-inicia-primeira-turma-de-formacao-em-seguranca-socioeducativa')],
-  ['Instituto Federal do Pará', newsLink('curso-de-informatica-fortalece-qualificacao-profissional-de-socioeducandos-da-fasepa')],
-  ['Secretaria de Estado de Ciência, Tecnologia e Educação Profissional e Tecnológica', partnershipReport],
-  ['Secretaria de Estado de Educação do Pará', newsLink('aula-magna-esepa-2')],
-  ['Tribunal de Justiça do Estado do Pará', meritNews],
-  ['Ministério Público do Estado do Pará', meritNews]
+  ['Tribunal de Justiça do Estado do Pará', meritNews, partnerLogo('assets/parceiro-tjpa.png')],
+  ['Ministério Público do Estado do Pará', meritNews, partnerLogo('assets/parceiro-mppa.svg')],
+  ['Secretaria de Estado de Educação do Pará', newsLink('aula-magna-esepa-2'), partnerLogo('assets/parceiro-seduc.png')]
 ].map(([name, href, logo]) => `<article class="slide partner-slide">
   <div class="partner-logo" aria-hidden="true">${logo ? `<img src="${esc(logo)}" alt="" loading="lazy" decoding="async">` : ''}</div>
   <h3>${link(name, href)}</h3>
