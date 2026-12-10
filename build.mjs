@@ -399,7 +399,7 @@ const quickAccess = `<section class="section quick-access" aria-labelledby="aces
 const contents = {
   index: ['Início', `<section class="hero"><div class="wrap hero-inner"><h1><img src="assets/fasepa.png" alt="FASEPA — Fundação de Atendimento Socioeducativo do Pará"></h1>${searchForm()}${quickSearchRow}</div></section>` +
     homeAbout +
-    section('Atalhos', grid(homeShortcuts,3)) + homeFamily + newsSection + partnerSection + contactSection],
+    section('Atalhos', grid(homeShortcuts,3)) + homeFamily + newsSection + partnerSection + contactSection + `<a class="button version-switch" href="${page('index-v2')}">Ver versão 2 da página inicial</a>`],
   'index-v2': ['Início (versão 2)', heroV2 + quickAccess + homeAbout + homeFamily + newsSection + partnerSection + contactSection],
   fundacao: ['A Fundação', intro('A Fundação', 'Conheça a Fundação de Atendimento Socioeducativo do Pará e os serviços que ela oferece.',link('Estrutura organizacional',page('estrutura'),'button')) +
     section('Sobre a FASEPA', `<div class="split"><div>${body('A Fundação atua no atendimento socioeducativo e na articulação de políticas públicas em todo o Pará.')}${link('Informações institucionais',official+'/a-fasepa/','button secondary')}</div><div class="emblem" aria-hidden="true"></div></div>`) +
