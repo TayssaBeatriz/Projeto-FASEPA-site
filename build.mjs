@@ -214,8 +214,8 @@ const ombudsmanFaq = serviceFaq('faq-ouvidoria', 'O que é competência da Ouvid
 ], ['Consultar canais da Ouvidoria', '#passo-a-passo-ouvidoria']);
 const newsSection = section('Notícias', newsCarousel + `<p class="section-end">${link('Ver todas as notícias', page('noticias'), 'button secondary')}</p>`,{className:'news-strip',id:'destaques-noticias'});
 const contactSection = section('Fale conosco', grid([
-  ...contactLinks,
-  ['Contatos', 'Encontre telefones, e-mails e canais diretos dos setores da Fundação.', page('estrutura') + '#setores-gestores', 'phone']
+  ['Contatos', 'Encontre telefones, e-mails e canais diretos dos setores da Fundação.', page('estrutura') + '#setores-gestores', 'phone'],
+  ...contactLinks
 ], 4), {soft:true});
 const orgBranches = [
   ['Gabinete e apoio à Presidência', [
