@@ -683,16 +683,17 @@ const menuGroups = [
   ]]
 ];
 const dropdown = ([title,key,items], slug) => `<li><details class="nav-dropdown"><summary${key===slug?' class="nav-current"':''}>${esc(title)}</summary><ul>${items.map(([label,href,style])=>`<li>${!href ? `<button class="${style}" type="button" disabled>${esc(label)}</button>` : href===page(slug) ? navLink(label,slug,slug) : link(label,href,style)}</li>`).join('')}</ul></details></li>`;
-const utilityBar = slug => `<div class="utility-bar"><div class="wrap utility-inner">
-  <div class="floating-search${isHome(slug)||slug==='pesquisa'?'':' is-visible'}"${isHome(slug)||slug==='pesquisa'?' inert':''}><div class="wrap">${searchForm('consulta-fixa')}</div></div>
-  <div class="utility-actions">
+const utilityLinks = `
     ${link('SIC.PA', official + '/sic/', 'button')}
     ${link('E-mail', 'mailto:protocolo@fasepa.pa.gov.br', 'button')}
     ${link('Ouvidoria', page('ouvidoria'), 'button')}
     ${link('GDAS', page('servidor') + '#rotina-servidor', 'button')}
     ${link('Contatos', page('fale-conosco'), 'button')}
     ${link('PAE', pae, 'button')}
-  </div>
+`;
+const utilityBar = slug => `<div class="utility-bar"><div class="wrap utility-inner">
+  <div class="floating-search${isHome(slug)||slug==='pesquisa'?'':' is-visible'}"${isHome(slug)||slug==='pesquisa'?' inert':''}><div class="wrap">${searchForm('consulta-fixa')}</div></div>
+  <div class="utility-actions">${utilityLinks}</div>
 </div></div>`;
 const header = slug => `<header class="site-header">${utilityBar(slug)}<div class="wrap header-inner"><a class="brand" href="index.html" aria-label="FASEPA, início"><img src="assets/fasepa.png" alt="FASEPA"></a>
 <button class="button mobile-menu-toggle" type="button" aria-controls="menu-lateral" aria-expanded="false" hidden><span class="mobile-menu-icon" aria-hidden="true"></span>Menu</button>
@@ -701,7 +702,7 @@ const header = slug => `<header class="site-header">${utilityBar(slug)}<div clas
   <div class="mobile-drawer-top"><strong id="titulo-menu-lateral">Menu</strong><button class="button mobile-menu-close" type="button" aria-label="Fechar menu">×</button></div>
 <nav class="primary-nav" aria-label="Menu principal"><ul>
 ${menuGroups.map(([title,key,items])=>items ? dropdown([title,key,items],slug) : `<li>${navLink(title,key,slug)}</li>`).join('')}
-</ul></nav></div></div></header>`;
+</ul></nav><div class="drawer-utility" aria-label="Acesso rápido" role="group"><strong>Acesso rápido</strong><div class="drawer-utility-links">${utilityLinks}</div></div></div></div></header>`;
 function navLink(title, key, slug) {
   return `<a href="${page(key)}"${key===slug?' aria-current="page"':''}>${esc(title)}</a>`;
 }

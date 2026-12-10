@@ -548,6 +548,17 @@ address { font-style: normal; }
 .quick-access .wrap { position: relative; margin-top: clamp(-3.2rem, -6vw, -2.4rem); padding: clamp(1.2rem, 3vw, 2rem); border-radius: var(--card-radius); background: white; }
 .quick-access h2 { margin-top: 0; text-align: center; }
 .hero-inner .quick-searches { margin-top: -.7rem; }
-.version-switch { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 5; padding: .65rem 1.1rem; border: 2px solid #242424; border-radius: 999px; background: #fff; color: #171717; font-weight: 700; text-decoration: none; box-shadow: 3px 4px 0 #242424; }
+.version-switch { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1; padding: .65rem 1.1rem; border: 2px solid #242424; border-radius: 999px; background: #fff; color: #171717; font-weight: 700; text-decoration: none; box-shadow: 3px 4px 0 #242424; }
 .version-switch:hover { background: #e8e8e8; }
 @media (max-width: 570px) { .version-switch { right: .75rem; bottom: .75rem; font-size: .85rem; } }
+/* Botões do topo dentro do menu lateral (celular) */
+.drawer-utility { display: none; }
+@media (max-width: 880px) {
+  .has-drawer .utility-actions { display: none; }
+  .has-drawer .utility-inner { padding-block: 0; }
+  .has-drawer .drawer-utility { display: block; padding-top: 1rem; }
+  .drawer-utility > strong { display: block; margin-bottom: .6rem; font-size: .95rem; }
+  .drawer-utility-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .drawer-utility-links .button { width: 100%; padding: .55rem .5rem; border: 1.5px solid #242424; border-radius: 999px; background: #f4f4f4; color: #171717; font-size: .9rem; }
+  .drawer-utility-links .button:hover { background: #e8e8e8; }
+}
