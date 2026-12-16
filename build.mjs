@@ -751,7 +751,8 @@ const menuGroups = [
     ['Política Socioeducativa', page('unidades') + '#como-funciona-atendimento'],
     ['Acervo Técnico', page('esepa') + '#acervo'],
     ['Indicadores e Experiências', page('indicadores-experiencias')],
-    ['Legislação Socioeducativa', page('fundacao') + '#legislacao-socioeducativa']
+    ['Legislação Socioeducativa', page('fundacao') + '#legislacao-socioeducativa'],
+    ['Dicionário de siglas', page('fundacao') + '#siglas']
   ]],
   ['Servidor', 'servidor', [
     ['Portal do Servidor', page('servidor')],
