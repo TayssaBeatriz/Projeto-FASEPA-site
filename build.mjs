@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
 const versioned = file => `${file}?v=${createHash('sha256').update(readFileSync(new URL(file,import.meta.url))).digest('hex').slice(0,10)}`;
@@ -17,7 +17,6 @@ const carta = official + '/wp-content/uploads/2023/09/Carta-FASEPA.pdf';
 const newsPortal = official + '/c/noticias/';
 const ascom = structure + 'diretoria/';
 const page = slug => slug + '.html';
-const isHome = slug => slug === 'index' || slug === 'index-v2';
 const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const link = (label, href, className = '', newTab = false) =>
   `<a${className ? ` class="${className}"` : ''} href="${esc(href)}"${newTab || href.startsWith('https:') ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(label)}</a>`;
@@ -138,14 +137,18 @@ const newsDesk = `<div class="news-portal">
   </div>
 </div>`;
 const managementReport = official + '/wp-content/uploads/2026/03/Relatorio-de-Gestao-2025-Versao-Atualizada-1.pdf';
+const partnershipReport = managementReport + '#page=139';
 const meritNews = newsLink('fasepa-promove-solenidade-de-honra-ao-merito-para-servidores-e-parceiros-da-socioeducacao');
-const partnerLogo = file => existsSync(new URL(file, import.meta.url)) ? file : '';
 const partnerSlides = [
-  ['Tribunal de Justiça do Estado do Pará', meritNews, partnerLogo('assets/parceiro-tjpa.png')],
-  ['Ministério Público do Estado do Pará', meritNews, partnerLogo('assets/parceiro-mppa.svg')],
-  ['Secretaria de Estado de Educação do Pará', newsLink('aula-magna-esepa-2'), partnerLogo('assets/parceiro-seduc.png')]
+  ['Escola de Governança Pública do Estado do Pará', newsLink('esepa-inicia-primeira-turma-de-formacao-em-seguranca-socioeducativa')],
+  ['Instituto Federal do Pará', newsLink('curso-de-informatica-fortalece-qualificacao-profissional-de-socioeducandos-da-fasepa')],
+  ['Secretaria de Estado de Ciência, Tecnologia e Educação Profissional e Tecnológica', partnershipReport],
+  ['Secretaria de Estado de Educação do Pará', newsLink('aula-magna-esepa-2')],
+  ['Tribunal de Justiça do Estado do Pará', meritNews],
+  ['Ministério Público do Estado do Pará', meritNews]
 ].map(([name, href, logo]) => `<article class="slide partner-slide">
-  <a class="partner-logo" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${logo ? `<img src="${esc(logo)}" alt="${esc(name)}" loading="lazy" decoding="async">` : `<span>${esc(name)}</span>`}</a>
+  <div class="partner-logo" aria-hidden="true">${logo ? `<img src="${esc(logo)}" alt="" loading="lazy" decoding="async">` : ''}</div>
+  <h3>${link(name, href)}</h3>
 </article>`);
 const partnerSection = section('Nossos Parceiros',
   body('Conheça órgãos e instituições que atuam em cooperação com a FASEPA.') +
@@ -369,8 +372,10 @@ const esepaDocuments = items => `<div class="cards cols-2">${items.map(([title, 
   ${href ? link(action, href, 'button secondary') : '<span class="esepa-status">Em breve</span>'}
 </article>`).join('')}</div>`;
 
-const homeAbout = section('Sobre a FASEPA', `<div class="split"><div>${body('A FASEPA coordena as ações de socioeducação no Pará, promovendo direitos, escolarização e acompanhamento para adolescentes, jovens e suas famílias. Saiba como atuamos, conheça nossa equipe gestora e veja como funciona a rede de atendimento no estado.')}${link('Conhecer a Fundação', page('fundacao'), 'button secondary')}</div><div class="emblem" aria-hidden="true"></div></div>`);
-const homeShortcuts = [
+const contents = {
+  index: ['Início', `<section class="hero"><div class="wrap hero-inner"><p class="hero-prototype">Protótipo para validação</p><h1><img src="assets/fasepa.png" alt="FASEPA — Fundação de Atendimento Socioeducativo do Pará"></h1>${searchForm()}</div></section>` +
+    section('Sobre a FASEPA', `<div class="split"><div>${body('A FASEPA coordena as ações de socioeducação no Pará, promovendo direitos, escolarização e acompanhamento para adolescentes, jovens e suas famílias. Saiba como atuamos, conheça nossa equipe gestora e veja como funciona a rede de atendimento no estado.')}${link('Conhecer a Fundação', page('fundacao'), 'button secondary')}</div><div class="emblem" aria-hidden="true"></div></div>`) +
+    section('Atalhos', grid([
       ['Servidor','Acesse contracheque, sistemas, normas e rotinas de trabalho.',page('servidor'),'user'],
       ['Contato','Encontre telefones, e-mails e canais diretos de setores e unidades.',page('fale-conosco'),'phone'],
       ['Formulários e Modelos de Documentos','Acesse formulários e modelos de papel timbrado institucional.',transparent,'forms'],
@@ -380,26 +385,10 @@ const homeShortcuts = [
       ['SIC (Informação ao Cidadão)','Peça informações públicas pela Lei de Acesso à Informação.',transparent,'info'],
       ['Protocolo e Processos','Veja orientações, fluxos e checklists para registrar e acompanhar.',page('protocolo'),'protocol'],
       ['Consulte seu processo','Acompanhe o andamento pelo número do protocolo (abre em nova aba)',page('protocolo')+'#consulta-protocolo','protocol',null,null,null,{newTab:true}]
-    ];
-const homeFamily = section('Para famílias e visitantes', body('Encontre informações gerais para familiares e visitantes e conheça como funciona o trabalho das unidades socioeducativas no Pará.') + grid([
+    ],3)) + section('Para famílias e visitantes', body('Encontre informações gerais para familiares e visitantes e conheça como funciona o trabalho das unidades socioeducativas no Pará.') + grid([
       ['Guia da família e do visitante','Consulte informações gerais sobre o funcionamento da socioeducação, regras gerais de convivência e orientações institucionais para familiares e visitantes.',page('unidades')+'#familias',null,null,'Consultar orientações para familiares','(sujeito à validação da Diretoria)'],
       ['Unidades Socioeducativas (UASEs)','Conheça informações institucionais sobre as Unidades da FASEPA no Pará e sua organização.',page('unidades'),null,unitGallery,'Ver informações das unidades']
-    ],2) + familyHelp,{id:'familias-visitantes'});
-const quickSearches = ['Contracheque', 'Concursos e PSS', 'Visitas às unidades', 'Ouvidoria', 'Protocolo'];
-const quickSearchRow = `<p class="quick-searches"><span>Mais procurados:</span> ${quickSearches.map(term => `<a href="pesquisa.html?q=${encodeURIComponent(term)}">${esc(term)}</a>`).join('')}</p>`;
-const heroV2 = `<section class="hero hero-v2"><div class="wrap hero-v2-inner">
-  <h1>Como podemos ajudar?</h1>
-  <p>Serviços, informações e canais de atendimento da Fundação de Atendimento Socioeducativo do Pará.</p>
-  ${searchForm()}
-  ${quickSearchRow}
-</div></section>`;
-const quickAccess = `<section class="section quick-access" aria-labelledby="acesso-rapido"><div class="wrap"><h2 id="acesso-rapido">Acesso rápido</h2>${grid(homeShortcuts,3)}</div></section>`;
-
-const contents = {
-  index: ['Início', `<section class="hero"><div class="wrap hero-inner"><h1><img src="assets/fasepa.png" alt="FASEPA — Fundação de Atendimento Socioeducativo do Pará"></h1>${searchForm()}${quickSearchRow}</div></section>` +
-    homeAbout +
-    section('Atalhos', grid(homeShortcuts,3)) + homeFamily + newsSection + partnerSection + contactSection + `<a class="button version-switch" href="${page('index-v2')}">Ver versão 2 da página inicial</a>`],
-  'index-v2': ['Início (versão 2)', heroV2 + quickAccess + homeAbout + homeFamily + newsSection + partnerSection + contactSection],
+    ],2) + familyHelp,{id:'familias-visitantes'}) + newsSection + partnerSection + contactSection],
   fundacao: ['A Fundação', intro('A Fundação', 'Conheça a Fundação de Atendimento Socioeducativo do Pará e os serviços que ela oferece.',link('Estrutura organizacional',page('estrutura'),'button')) +
     section('Sobre a FASEPA', `<div class="split"><div>${body('A Fundação atua no atendimento socioeducativo e na articulação de políticas públicas em todo o Pará.')}${link('Informações institucionais',official+'/a-fasepa/','button secondary')}</div><div class="emblem" aria-hidden="true"></div></div>`) +
     section('Legislação e referências',grid([['ECA','Estatuto da Criança e do Adolescente',transparent+'legislacao-e-atos-normativos/'],['SINASE','Sistema Nacional de Atendimento Socioeducativo',transparent+'legislacao-e-atos-normativos/'],['Memória da socioeducação','Publicações e recursos da escola.',page('esepa')+'#acervo']]),{id:'legislacao-socioeducativa',soft:true}) +
@@ -658,15 +647,15 @@ const menuGroups = [
     ['Indicadores e Experiências', page('indicadores-experiencias')],
     ['Legislação Socioeducativa', page('fundacao') + '#legislacao-socioeducativa']
   ]],
-  ['Servidor', 'servidor'],
-  ['Serviços', 'carta-de-servicos', [
-    ['Carta de Serviços ao Usuário', page('carta-de-servicos')],
-    ['Apoio às Atividades Acadêmicas', page('esepa') + '#servicos-esepa'],
-    ['Guia da Família e do Visitante', page('unidades') + '#familias'],
-    ['Concursos Públicos e Processos Seletivos', page('concursos-pss')],
-    ['Protocolo e Envio de Documentos', page('protocolo')],
-    ['Ouvidoria e Acesso à Informação', page('ouvidoria')]
+  ['Servidor', 'servidor', [
+    ['Portal do Servidor', page('servidor')],
+    ['Rotina do Servidor', page('servidor') + '#rotina-servidor'],
+    ['Formulários', page('documentos-servidor') + '#formularios'],
+    ['Portarias', page('documentos-servidor') + '#portarias'],
+    ['Legislação e Normas', page('documentos-servidor') + '#legislacao-normas'],
+    ['Webmail', null, 'button']
   ]],
+  ['Serviços', 'carta-de-servicos'],
   ['Escola da Socioeducação', 'esepa'],
   ['Transparência Pública', 'transparencia', [
     ['Receitas, Despesas e Orçamento', page('transparencia') + '#orcamento'],
@@ -682,17 +671,16 @@ const menuGroups = [
   ]]
 ];
 const dropdown = ([title,key,items], slug) => `<li><details class="nav-dropdown"><summary${key===slug?' class="nav-current"':''}>${esc(title)}</summary><ul>${items.map(([label,href,style])=>`<li>${!href ? `<button class="${style}" type="button" disabled>${esc(label)}</button>` : href===page(slug) ? navLink(label,slug,slug) : link(label,href,style)}</li>`).join('')}</ul></details></li>`;
-const utilityLinks = `
+const utilityBar = slug => `<div class="utility-bar"><div class="wrap utility-inner">
+  <div class="floating-search${slug==='index'||slug==='pesquisa'?'':' is-visible'}"${slug==='index'||slug==='pesquisa'?' inert':''}><div class="wrap">${searchForm('consulta-fixa')}</div></div>
+  <div class="utility-actions">
     ${link('SIC.PA', official + '/sic/', 'button')}
     ${link('E-mail', 'mailto:protocolo@fasepa.pa.gov.br', 'button')}
     ${link('Ouvidoria', page('ouvidoria'), 'button')}
     ${link('GDAS', page('servidor') + '#rotina-servidor', 'button')}
     ${link('Contatos', page('fale-conosco'), 'button')}
     ${link('PAE', pae, 'button')}
-`;
-const utilityBar = slug => `<div class="utility-bar"><div class="wrap utility-inner">
-  <div class="floating-search${isHome(slug)||slug==='pesquisa'?'':' is-visible'}"${isHome(slug)||slug==='pesquisa'?' inert':''}><div class="wrap">${searchForm('consulta-fixa')}</div></div>
-  <div class="utility-actions">${utilityLinks}</div>
+  </div>
 </div></div>`;
 const header = slug => `<header class="site-header">${utilityBar(slug)}<div class="wrap header-inner"><a class="brand" href="index.html" aria-label="FASEPA, início"><img src="assets/fasepa.png" alt="FASEPA"></a>
 <button class="button mobile-menu-toggle" type="button" aria-controls="menu-lateral" aria-expanded="false" hidden><span class="mobile-menu-icon" aria-hidden="true"></span>Menu</button>
@@ -701,7 +689,7 @@ const header = slug => `<header class="site-header">${utilityBar(slug)}<div clas
   <div class="mobile-drawer-top"><strong id="titulo-menu-lateral">Menu</strong><button class="button mobile-menu-close" type="button" aria-label="Fechar menu">×</button></div>
 <nav class="primary-nav" aria-label="Menu principal"><ul>
 ${menuGroups.map(([title,key,items])=>items ? dropdown([title,key,items],slug) : `<li>${navLink(title,key,slug)}</li>`).join('')}
-</ul></nav><div class="drawer-utility" aria-label="Acesso rápido" role="group"><strong>Acesso rápido</strong><div class="drawer-utility-links">${utilityLinks}</div></div></div></div></header>`;
+</ul></nav></div></div></header>`;
 function navLink(title, key, slug) {
   return `<a href="${page(key)}"${key===slug?' aria-current="page"':''}>${esc(title)}</a>`;
 }
@@ -710,8 +698,8 @@ const index = [];
 for (const [slug,[title,content]] of Object.entries(contents)) {
   const html = `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | FASEPA</title><link rel="stylesheet" href="${stylesheet}"><script src="search-index.js" defer></script><script src="${siteScript}" defer></script></head>
-<body class="${slug==='index'?'home':slug==='index-v2'?'home home-v2':slug==='pesquisa'?'internal':'internal has-header-search'}${slug==='protocolo'?' protocol-page':''}"><a class="skip" href="#conteudo">Ir para o conteúdo</a>${header(slug)}<main id="conteudo">${content}</main>${footer}${searchOptions}</body></html>`;
+<body class="${slug==='index'?'home':slug==='pesquisa'?'internal':'internal has-header-search'}${slug==='protocolo'?' protocol-page':''}"><a class="skip" href="#conteudo">Ir para o conteúdo</a>${header(slug)}<main id="conteudo">${content}</main>${footer}${searchOptions}</body></html>`;
   writeFileSync(new URL(page(slug),import.meta.url),html);
-  if(slug!=='pesquisa'&&slug!=='index-v2')index.push({title,url:page(slug),content:content.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()});
+  if(slug!=='pesquisa')index.push({title,url:page(slug),content:content.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()});
 }
 writeFileSync(new URL('search-index.js',import.meta.url),`window.portalPages = ${JSON.stringify(index)};\n`);
