@@ -317,11 +317,10 @@ const departmentContacts = [
   { id: 'gestor-fasepa', name: 'A Fasepa', phone: '(91) 3110-1100', email: 'protocolo@fasepa.pa.gov.br', overview: true },
   { id: 'gestor-presidencia', name: 'Presidência', manager: 'Carlos Alberto de Andrade Rodrigues Junior', role: 'Presidente' },
   { id: 'gestor-daf', name: 'Diretoria Administrativa e Financeira', manager: 'Nicolas Augustus André Nazareth', role: 'Diretor administrativo e financeiro' },
-  { id: 'gestor-atendimento', name: 'Diretoria de Atendimento Socioeducativo', manager: 'Andrei Miranda da Silva', role: 'Diretor de atendimento socioeducativo' },
   gabineteContact,
   { id: 'gestor-ascom', name: 'Assessoria de Comunicação', phone: '(91) 98121-3493', email: 'ascom.fasepa@gmail.com' },
   { id: 'gestor-protocolo', name: 'Protocolo', email: 'protocolo@fasepa.pa.gov.br' },
-  { id: 'gestor-ddps', name: 'Diretoria de Desenvolvimento da Política Socioeducativa (DDPS)' },
+  { id: 'gestor-ddps', name: 'Diretoria de Desenvolvimento da Política Socioeducativa (DDPS)', manager: 'Andrei Miranda da Silva', role: 'Diretor de Desenvolvimento da Política Socioeducativa' },
   { id: 'setor-assessoria-presidencia', name: 'Assessoria da Presidência' },
   { id: 'setor-secretaria-gabinete', name: 'Secretaria do Gabinete' },
   { id: 'setor-ouvidoria', name: 'Ouvidoria' },
@@ -351,7 +350,7 @@ const departmentGroups = [
   ['Diretoria Administrativa e Financeira – DAF', [
     ['gestor-daf', 'Diretor'], 'setor-assessoria-daf', 'setor-secretaria-daf', ...dafAcronyms.map(name => 'setor-' + name.toLowerCase())
   ]],
-  ['Unidade de Atendimento Socioeducativo – UASE', ['uase-semiliberdade', 'uase-internacao-provisoria', 'uase-internacao', 'gestor-atendimento']]
+  ['Unidade de Atendimento Socioeducativo – UASE', ['uase-semiliberdade', 'uase-internacao-provisoria', 'uase-internacao']]
 ];
 const departmentOption = item => {
   const [id, label] = Array.isArray(item) ? item : [item];
