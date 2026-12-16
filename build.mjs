@@ -220,7 +220,7 @@ const contactSection = section('Fale conosco', grid([
 const orgBranches = [
   ['Gabinete e apoio à Presidência', [
     ['Chefia de Gabinete', ascom],
-    ['Assessoria de Comunicação e Imprensa', ascom],
+    ['Assessoria de Comunicação', ascom],
     ['Ouvidoria', page('ouvidoria')],
     ['Gerência de Protocolo', page('protocolo')]
   ]],
@@ -230,7 +230,7 @@ const orgBranches = [
     ['Coordenadoria de Orçamento'],
     ['Coordenadoria de Gestão de Pessoas']
   ]],
-  ['Desenvolvimento da Política Socioeducativa', [
+  ['Diretoria de Desenvolvimento da Política Socioeducativa', [
     ['Coordenadoria de Apoio aos Municípios'],
     ['Coordenadoria de Atendimento Socioeducativo'],
     ['Gerência Central de Vagas'],
@@ -311,8 +311,8 @@ const departmentContacts = [
   { id: 'gestor-presidencia', name: 'Presidência', manager: 'Carlos Alberto de Andrade Rodrigues Junior', role: 'Presidente' },
   { id: 'gestor-daf', name: 'Diretoria Administrativa e Financeira', manager: 'Darley Antônio Martins Barros', role: 'Diretor administrativo e financeiro' },
   { id: 'gestor-atendimento', name: 'Diretoria de Atendimento Socioeducativo', manager: 'Andrei Miranda da Silva', role: 'Diretor de atendimento socioeducativo' },
-  { id: 'gestor-gabinete', name: 'Chefia de Gabinete', manager: 'Suelen Patrícia Rocha Corrêa', role: 'Chefe de Gabinete', phone: '(91) 3210-3308', email: 'protocolofasepa@hotmail.com' },
-  { id: 'gestor-ascom', name: 'Assessoria de Comunicação e Imprensa', phone: '(91) 98121-3493', email: 'ascom.fasepa@gmail.com' },
+  { id: 'gestor-gabinete', name: 'Chefia de Gabinete', manager: 'Danielle Silva de Andrade Lima Guerra', role: 'Chefe de Gabinete', phone: '(91) 3210-3308', email: 'gabinete@fasepa.pa.gov.pr' },
+  { id: 'gestor-ascom', name: 'Assessoria de Comunicação', phone: '(91) 98121-3493', email: 'ascom.fasepa@gmail.com' },
   { id: 'gestor-protocolo', name: 'Protocolo', email: 'protocolo@fasepa.pa.gov.br' },
   { id: 'gestor-ddps', name: 'Diretoria de Desenvolvimento da Política Socioeducativa (DDPS)' },
   { id: 'uase-semiliberdade', name: 'Semiliberdade', overview: true },
@@ -353,6 +353,7 @@ const departmentDirectory = `<p>Selecione um setor para consultar a ficha do ges
             <div><dt>Telefone</dt><dd>${phone ? link(phone, 'tel:+55' + phone.replace(/\D/g, '')) : 'Não informado'}</dd></div>
             <div><dt>E-mail</dt><dd>${email ? link(email, 'mailto:' + email) : 'Não informado'}</dd></div>
           </dl>
+          ${id === 'gestor-gabinete' ? `<p class="department-general">${link('Conhecer o Gabinete', ascom, 'button')}</p>` : ''}
           ${id.startsWith('uase-') ? `<p class="department-general">${link('Consultar unidades de atendimento', page('unidades'))}</p>` : phone || email ? '' : `<p class="department-general">${link('Contato geral da FASEPA', page('fale-conosco'))}</p>`}
         </div>
       </div>
