@@ -448,8 +448,7 @@ const contents = {
     section('Indicadores do atendimento socioeducativo',
       body('O painel reunirá dados sobre escolarização, cursos de qualificação profissional e oportunidades de estágio. As informações serão divulgadas de forma agrupada e sem identificação individual dos adolescentes, respeitando a proteção de dados e o sigilo.') +
       body('Painel em preparação.'), {soft:true}) +
-    section('Fale com a FASEPA', body('Para dúvidas, solicitações e outras demandas, consulte os canais oficiais da Fundação.') +
-      `<div class="section-nav">${link('Fale Conosco', page('fale-conosco'), 'button')}${link('Consulte os contatos institucionais', page('estrutura') + '#setores-gestores', 'button secondary')}</div>`)],
+    contactSection],
   unidades: ['Unidades de Atendimento Socioeducativo', intro('Unidades de Atendimento Socioeducativo','Conheça a rede estadual de atendimento e encontre informações para famílias e visitantes.') +
     section('O que é uma UASE?',body('As Unidades de Atendimento Socioeducativo integram a rede estadual de atendimento socioeducativo no Pará.')+`<p>${link('Consultar o mapa oficial das unidades',structure,'button')}</p>`) +
     section('Como funciona o atendimento',uaseOrganogram,{id:'como-funciona-atendimento',soft:true}) +
