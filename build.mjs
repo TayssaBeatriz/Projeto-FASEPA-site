@@ -450,7 +450,10 @@ const contents = {
       ${card(['Memória da socioeducação','Publicações e recursos da escola.',page('esepa')+'#acervo'])}
     </div>`, {id:'legislacao-socioeducativa',soft:true}) +
     section('Unidades de Atendimento',grid([['Rede de unidades','Consulte as modalidades e a rede no Pará.',page('unidades')],['Estrutura organizacional','Conheça as áreas e setores da Fundação.',page('estrutura')]],2)) +
-    section('Dicionário de siglas',`<dl class="glossary"><dt>FASEPA</dt><dd>Fundação de Atendimento Socioeducativo do Pará</dd><dt>ESEPA</dt><dd>Escola Estadual da Socioeducação</dd><dt>UASE</dt><dd>Unidade de Atendimento Socioeducativo</dd><dt>SINASE</dt><dd>Sistema Nacional de Atendimento Socioeducativo</dd><dt>PSS</dt><dd>Processo Seletivo Simplificado</dd><dt>SIC</dt><dd>Serviço de Informação ao Cidadão</dd></dl>`,{id:'siglas',soft:true}) + newsSection],
+    `<section class="section soft" id="siglas"><div class="wrap"><div class="card">
+      <h2>Dicionário de siglas</h2>
+      <p>siglas usadas pela Fundação e pela rede de atendimento socioeducativo.</p>
+    </div></div></section>` + newsSection],
   estrutura: ['Estrutura organizacional', intro('Estrutura organizacional','Conheça as áreas, diretorias e setores da FASEPA.',link('Setores e contatos','#setores-gestores','button secondary')) +
     section('Organograma', organogram, {id:'organograma'}) +
     section('Setores, gestores e contatos', departmentDirectory, {id:'setores-gestores',soft:true}) + contactSection],
