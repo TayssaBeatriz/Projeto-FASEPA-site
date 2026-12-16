@@ -324,7 +324,6 @@ const departmentContacts = [
   { id: 'uase-internacao', name: 'Internação', overview: true }
 ];
 const departmentGroups = [
-  ['A Fasepa', ['gestor-fasepa']],
   ['Presidência', ['gestor-presidencia', 'gestor-gabinete', 'gestor-ascom', 'gestor-protocolo']],
   ['Diretoria Administrativa e Financeira – DAF', ['gestor-daf']],
   ['Diretoria de Desenvolvimento da Política Socioeducativa – DDPS', ['gestor-ddps']],
@@ -337,8 +336,10 @@ const departmentOption = id => {
 const departmentDirectory = `<p>Selecione um setor para consultar a ficha do gestor e os canais de atendimento.</p>
 <div class="department-directory" data-panel-switcher>
   <nav class="department-menu" aria-label="Setores da FASEPA">
-    <ul class="department-groups">${departmentGroups.map(([title, ids], index) => `<li>
-      <details class="department-group" name="setores-fasepa"${index === 0 ? ' open' : ''}>
+    <ul class="department-groups"><li class="department-direct">
+      <a class="button" href="#gestor-fasepa" data-panel-choice="gestor-fasepa">A Fasepa</a>
+    </li>${departmentGroups.map(([title, ids]) => `<li>
+      <details class="department-group" name="setores-fasepa">
         <summary class="button">${esc(title)}</summary>
         <ul>${ids.map(departmentOption).join('')}</ul>
       </details>

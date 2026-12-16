@@ -436,8 +436,8 @@ p, address { max-width: 75ch; }
 .department-menu { grid-column: 2; grid-row: 1; padding: 1rem; border: 1px solid #d9d9d9; border-radius: var(--card-radius); background: white; }
 .department-menu ul { list-style: none; margin: 0; padding: 0; }
 .department-groups { display: grid; gap: .7rem; }
-.department-group { padding: 0 3px 3px 0; }
-.department-group summary { padding: .73rem .85rem; list-style: none; font-size: .9rem; line-height: 1.35; font-weight: 650; display: flex; gap: .65rem; align-items: baseline; justify-content: flex-start; }
+.department-group, .department-direct { padding: 0 3px 3px 0; }
+.department-group summary, .department-direct .button { padding: .73rem .85rem; list-style: none; font-size: .9rem; line-height: 1.35; font-weight: 650; display: flex; gap: .65rem; align-items: baseline; justify-content: flex-start; }
 .department-group summary::-webkit-details-marker { display: none; }
 .department-group summary::before { content: ""; flex: 0 0 .34rem; height: .34rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 .department-group[open] ul { margin-top: .45rem; border: 1px solid #d9d9d9; border-radius: .65rem; }
