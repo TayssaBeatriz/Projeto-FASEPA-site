@@ -425,12 +425,18 @@ const contents = {
     ],2) + familyHelp,{id:'familias-visitantes'}) + newsSection + partnerSection + contactSection],
   fundacao: ['A Fundação', intro('A Fundação', 'Conheça a Fundação de Atendimento Socioeducativo do Pará e os serviços que ela oferece.',link('Estrutura organizacional',page('estrutura'),'button')) +
     section('Sobre a FASEPA', `<div class="split"><div>${body('A Fundação atua no atendimento socioeducativo e na articulação de políticas públicas em todo o Pará.')}${link('Informações institucionais',official+'/a-fasepa/','button secondary')}</div><div class="emblem" aria-hidden="true"></div></div>`) +
-    section('Legislação e referências', `<div class="cards cols-3">
+    section('Legislação e referências', `<div class="cards cols-4">
       <article class="card">
         <h3>ECA</h3>
         <p>Estatuto da Criança e do Adolescente</p>
         <div class="section-nav">
           ${link('ECA', 'https://www.planalto.gov.br/ccivil_03/leis/l8069.htm', 'button')}
+        </div>
+      </article>
+      <article class="card">
+        <h3>ECA Digital</h3>
+        <p>Estatuto Digital da Criança e do Adolescente</p>
+        <div class="section-nav">
           ${link('ECA Digital', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm', 'button')}
         </div>
       </article>
