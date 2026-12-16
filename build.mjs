@@ -61,7 +61,7 @@ const resourceSection = (id, title, items, soft = false) => section(title, grid(
 const sectionLinks = (label, items) => `<nav class="section-nav wrap" aria-label="${esc(label)}">${items.map(([title,id])=>link(title,'#'+id)).join('')}</nav>`;
 const contactLinks = [
   ['Ouvidoria', 'Registre elogios, sugestões, reclamações ou denúncias sobre serviços da FASEPA.', page('ouvidoria'), 'speech'],
-  ['SIC – Acesso à informação', 'Solicite informações públicas e acompanhe pedidos pela Lei de Acesso à Informação.', transparent, 'info'],
+  ['SIC – Acesso à informação', 'Solicite informações públicas e acompanhe pedidos pela Lei de Acesso à Informação.', official + '/sic/', 'info'],
   ['Protocolo', 'Veja orientações, fluxos e passos para enviar documentos e acompanhar processos.', page('protocolo'), 'protocol']
 ];
 const news = [
@@ -422,7 +422,7 @@ const contents = {
     ],3)) + section('Para famílias e visitantes', body('Encontre informações gerais para familiares e visitantes e conheça como funciona o trabalho das unidades socioeducativas no Pará.') + grid([
       ['Guia da família e do visitante','Consulte informações gerais sobre o funcionamento da socioeducação, regras gerais de convivência e orientações institucionais para familiares e visitantes.',page('unidades')+'#familias',null,null,'Consultar orientações para familiares','(sujeito à validação da Diretoria)'],
       ['Unidades Socioeducativas (UASEs)','Conheça informações institucionais sobre as Unidades da FASEPA no Pará e sua organização.',page('unidades'),null,unitGallery,'Ver informações das unidades']
-    ],2) + familyHelp,{id:'familias-visitantes'}) + newsSection + partnerSection + contactSection],
+    ],2) + familyHelp,{id:'familias-visitantes'}) + newsSection + partnerSection],
   fundacao: ['A Fundação', intro('A Fundação', 'Conheça a Fundação de Atendimento Socioeducativo do Pará e os serviços que ela oferece.',link('Estrutura organizacional',page('estrutura'),'button')) +
     section('Sobre a FASEPA', `<div class="split"><div>${body('A Fundação atua no atendimento socioeducativo e na articulação de políticas públicas em todo o Pará.')}${link('Informações institucionais',official+'/a-fasepa/','button secondary')}</div><div class="emblem" aria-hidden="true"></div></div>`) +
     section('Legislação e referências', `<div class="cards cols-4">
@@ -456,7 +456,7 @@ const contents = {
     </div></div></section>` + newsSection],
   estrutura: ['Estrutura organizacional', intro('Estrutura organizacional','Conheça as áreas, diretorias e setores da FASEPA.',link('Setores e contatos','#setores-gestores','button secondary')) +
     section('Organograma', organogram, {id:'organograma'}) +
-    section('Setores, gestores e contatos', departmentDirectory, {id:'setores-gestores',soft:true}) + contactSection],
+    section('Setores, gestores e contatos', departmentDirectory, {id:'setores-gestores',soft:true})],
   gabinete: ['Gabinete da Presidência',
     intro('Gabinete da Presidência', 'Conheça a atuação do Gabinete, as atividades de articulação institucional e os documentos relacionados à política socioeducativa.',
       link('Voltar à Estrutura Organizacional', page('estrutura') + '#' + gabineteContact.id, 'button secondary')) +
@@ -501,8 +501,7 @@ const contents = {
       link('Acompanhar notícias e ações da FASEPA', page('noticias'), 'button')) +
     section('Indicadores do atendimento socioeducativo',
       body('O painel reunirá dados sobre escolarização, cursos de qualificação profissional e oportunidades de estágio. As informações serão divulgadas de forma agrupada e sem identificação individual dos adolescentes, respeitando a proteção de dados e o sigilo.') +
-      body('Painel em preparação.'), {soft:true}) +
-    contactSection],
+      body('Painel em preparação.'), {soft:true})],
   unidades: ['Unidades de Atendimento Socioeducativo', intro('Unidades de Atendimento Socioeducativo','Conheça a rede estadual de atendimento e encontre informações para famílias e visitantes.') +
     section('O que é uma UASE?',body('As Unidades de Atendimento Socioeducativo integram a rede estadual de atendimento socioeducativo no Pará.')+`<p>${link('Consultar o mapa oficial das unidades',structure,'button')}</p>`) +
     section('Como funciona o atendimento',uaseOrganogram,{id:'como-funciona-atendimento',soft:true}) +
@@ -510,7 +509,7 @@ const contents = {
     section('Documentos e orientações',grid([['Legislação e atos normativos','Consulte as portarias e orientações institucionais.',transparent+'legislacao-e-atos-normativos/'],['Fale conosco','Tire dúvidas com a Fundação.',page('fale-conosco')]],2),{soft:true})+newsSection],
   unidade: ['Página de uma UASE',intro('Unidade socioeducativa','Informações de atendimento e contato de uma Unidade de Atendimento Socioeducativo.',link('Voltar para a rede de unidades',page('unidades'),'button secondary')) +
     section('Informações da unidade',grid([['Modalidade','Consulte a ficha da unidade na rede oficial.'],['Município','Localize a unidade no mapa oficial.',structure],['Contato e horário','Confirme as informações com a unidade responsável.',structure]])) +
-    section('Opções úteis',grid([['Guia da família e do visitante','Orientações de visita e atendimento.',page('unidades')+'#familias'],['Ações e atividades','Veja publicações sobre o atendimento.',page('noticias')],['Ouvidoria','Consulte os canais de manifestação.',page('ouvidoria')]]),{soft:true}) + newsSection + contactSection],
+    section('Opções úteis',grid([['Guia da família e do visitante','Orientações de visita e atendimento.',page('unidades')+'#familias'],['Ações e atividades','Veja publicações sobre o atendimento.',page('noticias')],['Ouvidoria','Consulte os canais de manifestação.',page('ouvidoria')]]),{soft:true}) + newsSection],
   esepa: ['Escola da Socioeducação', intro(
     'ESEPA — Escola Estadual da Socioeducação do Estado do Pará',
     'A ESEPA realiza a formação continuada de trabalhadores do atendimento socioeducativo, coordena pesquisas científicas e estágios e preserva a memória e o acervo da socioeducação no Pará, em consonância com o SINASE, o CONANDA e a ENDICA.',
@@ -604,7 +603,7 @@ const contents = {
     section('Contatos e Localização',
       body('A ESEPA funciona na Sede Administrativa da FASEPA.') +
       `<address>Rua dos Tamoios, nº 1592, Batista Campos, CEP 66030-373, Belém/PA<br>E-mail institucional ESEPA: ${link('esepa@fasepa.pa.gov.br', 'mailto:esepa@fasepa.pa.gov.br')}</address>`,
-      {id:'contatos-esepa'}) + newsSection + contactSection],
+      {id:'contatos-esepa'}) + newsSection],
   'municipios-regioes': ['Municípios e Regiões',
     intro('Municípios e Regiões','Conheça o apoio da FASEPA à rede municipal e encontre informações sobre o atendimento socioeducativo no Pará.') +
     resourceSection('apoio-municipal','Apoio aos municípios',[
@@ -616,7 +615,7 @@ const contents = {
       ['Unidades e modalidades','Conheça as modalidades e as orientações para famílias e visitantes.',page('unidades')],
       ['Mapa e relação de unidades','Consulte a distribuição das unidades por município.',official+'/unidades-de-atendimento-socioeducativo-no-para/'],
       ['Atendimento pós-medida','Conheça o programa de acompanhamento nos municípios.',newsLink('programa-pos-medida')]
-    ]) + contactSection],
+    ])],
   'producoes-tecnicas': ['Artigos, Pesquisas e Produções Técnicas',
     intro('Artigos, Pesquisas e Produções Técnicas','Encontre publicações institucionais e caminhos para pesquisa em socioeducação.') +
     resourceSection('publicacoes-tecnicas','Publicações e referências',[
@@ -687,13 +686,13 @@ const contents = {
       ['Acesso à informação','Consulte as orientações do Serviço de Informação ao Cidadão.',official+'/sic/'],
       ['Atendimento socioeducativo','Encontre informações sobre unidades, modalidades e visitas.',page('unidades')],
       ['Formação e pesquisa','Consulte os serviços e orientações da Escola da Socioeducação.',page('esepa')]
-    ],true) + contactSection],
+    ],true)],
   noticias: ['Notícias',newsDesk +
     section('Comunicados oficiais', body('Consulte os canais de publicação de atos e orientações da FASEPA.') + grid([
       ['Atos administrativos', 'Consulte portarias e outros atos publicados pela Fundação.', transparent+'atos-administrativos/'],
       ['Comunicados do servidor', 'Consulte as publicações e orientações do Portal do Servidor.', staff]
     ],2), {id:'comunicados-oficiais',soft:true}) +
-    section('Sala de imprensa',link('Fale com a Assessoria de Comunicação',ascom,'button'),{id:'assessoria-comunicacao'}) + contactSection],
+    section('Sala de imprensa',link('Fale com a Assessoria de Comunicação',ascom,'button'),{id:'assessoria-comunicacao'})],
   servidor: ['Servidor',intro('Servidor','Serviços, orientações e documentos para servidores da FASEPA.') +
     section('Serviços ao servidor',grid([
       ['Contracheque e Cédula C','Consulte seus comprovantes de rendimentos.'],
@@ -709,7 +708,7 @@ const contents = {
       ['Saúde e Telessaúde IASEP','Encontre canais de atendimento em saúde.']
     ].map(([title,description])=>[title,description,staff]),4)) +
     section('Rotina do servidor',grid([['GDAS','Consulte as regras e os processos de avaliação.',staff],['Diárias e passagens','Veja as orientações de trabalho.',staff],['Plantões','Consulte as informações das unidades.',staff]]),{id:'rotina-servidor',soft:true}) +
-    section('Documentos e normas',grid([['Documentos e normas','Consulte as publicações e orientações de trabalho.',staff],['Políticas e apoio','Acesse os recursos institucionais de apoio ao servidor.',staff]],2)) +contactSection],
+    section('Documentos e normas',grid([['Documentos e normas','Consulte as publicações e orientações de trabalho.',staff],['Políticas e apoio','Acesse os recursos institucionais de apoio ao servidor.',staff]],2))],
   transparencia: ['Portal da Transparência',intro('Portal da Transparência','Consulte os dados públicos sobre governança, orçamento, contratações e gestão de pessoas.') +
     section('Prestação de contas, gestão e governança',grid([
       ['Relatório de desempenho de gestão','Consulte os relatórios institucionais.',transparent],['Prestação de contas','Prestações anuais e auditorias externas.',transparent+'prestacao-de-contas-anuais-e-auditorias-externas/'],['Balanço geral','Demonstrações contábeis.',transparent],['Estrutura organizacional','Áreas e setores da Fundação.',page('estrutura')],['Gestão de pessoas','Informações sobre pessoal.',transparent]
@@ -726,11 +725,11 @@ const contents = {
       ['Plano Anual de Contratações','Veja o planejamento de compras e serviços.'],
       ['Patrimônio','Consulte as informações sobre bens públicos.']
     ].map(([title,description,href=transparent])=>[title,description,href]),4),{id:'orcamento',soft:true}) +
-    section('Acesso à informação',grid([['Perguntas frequentes','Entenda como consultar dados públicos.',faq],['SIC','Conheça os canais para solicitar informações.',transparent]],2),{id:'acesso-informacao'}) +contactSection],
+    section('Acesso à informação',grid([['Perguntas frequentes','Entenda como consultar dados públicos.',faq],['SIC','Conheça os canais para solicitar informações.',transparent]],2),{id:'acesso-informacao'})],
   ouvidoria: ['Ouvidoria',intro('Ouvidoria','Envie manifestações sobre os serviços da FASEPA ou consulte os canais de atendimento.') +
     section('Como podemos ajudar?',grid([['Reclamação, denúncia, elogio ou sugestão','Consulte o canal de manifestação do Estado.',staff],['Informação pública','Solicite acesso a informações públicas da Fundação.',transparent],['Contatos da FASEPA','Encontre os canais institucionais.',page('fale-conosco')]])) +
     section('Passo a passo', ombudsmanFlow + link('Acessar orientações sobre o SIGO',staff,'button'), {id:'passo-a-passo-ouvidoria',soft:true}) +
-    section('Requerimentos e documentos',grid([['Perguntas frequentes','Consulte dúvidas sobre manifestações e atendimento.','#faq-ouvidoria'],['Protocolo','Veja como encaminhar uma solicitação administrativa.',page('protocolo')]],2)) + ombudsmanFaq + contactSection],
+    section('Requerimentos e documentos',grid([['Perguntas frequentes','Consulte dúvidas sobre manifestações e atendimento.','#faq-ouvidoria'],['Protocolo','Veja como encaminhar uma solicitação administrativa.',page('protocolo')]],2)) + ombudsmanFaq],
   protocolo: ['Protocolo',intro('Protocolo','Veja como protocolar uma solicitação e quais documentos reunir.') +
     section('Consulte seu processo',protocolLookup,{id:'consulta-protocolo',className:'protocol-lookup-section'}) +
     section('Como abrir um processo',protocolFlow,{id:'como-abrir-um-processo'}) +
@@ -805,7 +804,7 @@ const index = [];
 for (const [slug,[title,content]] of Object.entries(contents)) {
   const html = `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | FASEPA</title><link rel="stylesheet" href="${stylesheet}"><script src="search-index.js" defer></script><script src="${siteScript}" defer></script></head>
-<body class="${slug==='index'?'home':slug==='pesquisa'?'internal':'internal has-header-search'}${slug==='protocolo'?' protocol-page':''}"><a class="skip" href="#conteudo">Ir para o conteúdo</a>${header(slug)}<main id="conteudo">${content}</main>${footer}${searchOptions}</body></html>`;
+<body class="${slug==='index'?'home':slug==='pesquisa'?'internal':'internal has-header-search'}${slug==='protocolo'?' protocol-page':''}"><a class="skip" href="#conteudo">Ir para o conteúdo</a>${header(slug)}<main id="conteudo">${content}${contactSection}</main>${footer}${searchOptions}</body></html>`;
   writeFileSync(new URL(page(slug),import.meta.url),html);
   if(slug!=='pesquisa')index.push({title,url:page(slug),content:content.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()});
 }
