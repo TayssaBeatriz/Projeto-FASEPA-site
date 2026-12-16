@@ -425,7 +425,24 @@ const contents = {
     ],2) + familyHelp,{id:'familias-visitantes'}) + newsSection + partnerSection + contactSection],
   fundacao: ['A Fundação', intro('A Fundação', 'Conheça a Fundação de Atendimento Socioeducativo do Pará e os serviços que ela oferece.',link('Estrutura organizacional',page('estrutura'),'button')) +
     section('Sobre a FASEPA', `<div class="split"><div>${body('A Fundação atua no atendimento socioeducativo e na articulação de políticas públicas em todo o Pará.')}${link('Informações institucionais',official+'/a-fasepa/','button secondary')}</div><div class="emblem" aria-hidden="true"></div></div>`) +
-    section('Legislação e referências',grid([['ECA','Estatuto da Criança e do Adolescente',transparent+'legislacao-e-atos-normativos/'],['SINASE','Sistema Nacional de Atendimento Socioeducativo',transparent+'legislacao-e-atos-normativos/'],['Memória da socioeducação','Publicações e recursos da escola.',page('esepa')+'#acervo']]),{id:'legislacao-socioeducativa',soft:true}) +
+    section('Legislação e referências', `<div class="cards cols-3">
+      <article class="card">
+        <h3>ECA</h3>
+        <p>Estatuto da Criança e do Adolescente</p>
+        <div class="section-nav">
+          ${link('ECA', 'https://www.planalto.gov.br/ccivil_03/leis/l8069.htm', 'button')}
+          ${link('ECA Digital', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/lei/l15211.htm', 'button')}
+        </div>
+      </article>
+      <article class="card">
+        <h3>SINASE</h3>
+        <p>Sistema Nacional de Atendimento Socioeducativo</p>
+        <div class="section-nav">
+          ${link('Consultar a Lei do SINASE', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12594.htm', 'button')}
+        </div>
+      </article>
+      ${card(['Memória da socioeducação','Publicações e recursos da escola.',page('esepa')+'#acervo'])}
+    </div>`, {id:'legislacao-socioeducativa',soft:true}) +
     section('Unidades de Atendimento',grid([['Rede de unidades','Consulte as modalidades e a rede no Pará.',page('unidades')],['Estrutura organizacional','Conheça as áreas e setores da Fundação.',page('estrutura')]],2)) +
     section('Dicionário de siglas',`<dl class="glossary"><dt>FASEPA</dt><dd>Fundação de Atendimento Socioeducativo do Pará</dd><dt>ESEPA</dt><dd>Escola Estadual da Socioeducação</dd><dt>UASE</dt><dd>Unidade de Atendimento Socioeducativo</dd><dt>SINASE</dt><dd>Sistema Nacional de Atendimento Socioeducativo</dd><dt>PSS</dt><dd>Processo Seletivo Simplificado</dd><dt>SIC</dt><dd>Serviço de Informação ao Cidadão</dd></dl>`,{id:'siglas',soft:true}) + newsSection],
   estrutura: ['Estrutura organizacional', intro('Estrutura organizacional','Conheça as áreas, diretorias e setores da FASEPA.',link('Setores e contatos','#setores-gestores','button secondary')) +
