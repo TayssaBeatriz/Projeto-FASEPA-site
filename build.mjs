@@ -303,7 +303,6 @@ const uaseOrganogram = `<p class="org-help">Selecione uma categoria para ver um 
     <p>${esc(description)}</p>
     ${processFlow(steps)}
   </section>`).join('')}
-  <p class="uase-flow-source">Fluxo ilustrativo. Os encaminhamentos podem variar conforme o caso. ${link('Consultar informações oficiais da FASEPA', official + '/unidades-de-atendimento-socioeducativo-no-para/')}</p>
   <span class="sr-only" role="status" data-panel-status></span>
 </div>`;
 const gabineteContact = {
