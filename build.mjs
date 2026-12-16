@@ -345,14 +345,15 @@ const departmentGroups = [
     'setor-niit', 'setor-conjur', 'setor-npo', 'setor-corregedoria', 'setor-esepa', 'gestor-protocolo'
   ]],
   ['Diretoria de Desenvolvimento da Política Socioeducativa – DDPS', [
-    ['gestor-ddps', 'Diretor'], 'setor-assessoria-ddps', 'setor-secretaria-ddps', 'setor-case', 'setor-cream', 'uase-unidades-atendimento'
+    ['gestor-ddps', 'Diretor'], 'setor-assessoria-ddps', 'setor-secretaria-ddps', 'setor-case', 'setor-cream',
+    { title: 'Unidades de Atendimento', items: [['uase-unidades-atendimento', 'Visão geral'], 'uase-semiliberdade', 'uase-internacao-provisoria', 'uase-internacao'] }
   ]],
   ['Diretoria Administrativa e Financeira – DAF', [
     ['gestor-daf', 'Diretor'], 'setor-assessoria-daf', 'setor-secretaria-daf', ...dafAcronyms.map(name => 'setor-' + name.toLowerCase())
-  ]],
-  ['Unidade de Atendimento Socioeducativo – UASE', ['uase-semiliberdade', 'uase-internacao-provisoria', 'uase-internacao']]
+  ]]
 ];
 const departmentOption = item => {
+  if (item.items) return `<li><details class="department-subgroup"><summary>${esc(item.title)}</summary><ul>${item.items.map(departmentOption).join('')}</ul></details></li>`;
   const [id, label] = Array.isArray(item) ? item : [item];
   const {name} = departmentContacts.find(contact => contact.id === id);
   return `<li><a href="#${id}" data-panel-choice="${id}">${esc(label ?? name)}</a></li>`;

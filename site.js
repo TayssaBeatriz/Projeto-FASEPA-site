@@ -226,8 +226,9 @@ for (const switcher of document.querySelectorAll('[data-panel-switcher]')) {
     for (const choice of choices) {
       if (choice.dataset.panelChoice === id) {
         choice.setAttribute('aria-current', 'true');
-        const group = choice.closest('details');
-        if (group) group.open = true;
+        for (let group = choice.closest('details'); group && switcher.contains(group); group = group.parentElement.closest('details')) {
+          group.open = true;
+        }
         if (announce) status.textContent = `Exibindo: ${choice.textContent}.`;
       } else {
         choice.removeAttribute('aria-current');

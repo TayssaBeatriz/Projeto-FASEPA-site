@@ -441,7 +441,8 @@ p, address { max-width: 75ch; }
 .department-group summary::-webkit-details-marker { display: none; }
 .department-group summary::before { content: ""; flex: 0 0 .34rem; height: .34rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 .department-group[open] ul { margin-top: .45rem; border: 1px solid #d9d9d9; border-radius: .65rem; }
-.department-group[open] summary::before { transform: rotate(225deg); }
+.department-group[open] > summary::before, .department-subgroup[open] > summary::before { transform: rotate(225deg); }
+.department-group .department-subgroup > ul { margin: 0 .65rem .65rem 1rem; }
 .department-group li + li { border-top: 1px solid #e5e5e5; }
 .department-group a { display: block; padding: .6rem .9rem .6rem 1.85rem; font-size: .86rem; line-height: 1.4; text-decoration: none; }
 .department-group a:hover, .department-group a[aria-current="true"] { background: #ededed; }
