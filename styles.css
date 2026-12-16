@@ -432,7 +432,7 @@ p, address { max-width: 75ch; }
 .org-help { margin-bottom: 1rem; }
 :is(#organograma, #setores-gestores, #como-funciona-atendimento, #como-abrir-um-processo) { scroll-margin-top: 10rem; }
 .department-directory { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: 1.5rem; margin-top: 1.25rem; align-items: stretch; }
-.department-panels { display: grid; gap: .75rem; grid-column: 1; grid-row: 1; min-width: 0; }
+.department-panels { display: grid; gap: .75rem; grid-column: 1; grid-row: 1; min-width: 0; align-self: start; }
 .department-menu { grid-column: 2; grid-row: 1; padding: 1rem; border: 1px solid #d9d9d9; border-radius: var(--card-radius); background: white; }
 .department-menu ul { list-style: none; margin: 0; padding: 0; }
 .department-groups { display: grid; gap: .7rem; }
