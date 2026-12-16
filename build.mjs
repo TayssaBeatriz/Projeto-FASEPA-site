@@ -219,7 +219,7 @@ const contactSection = section('Fale conosco', grid([
 ], 4), {soft:true});
 const orgBranches = [
   ['Gabinete e apoio à Presidência', [
-    ['Chefia de Gabinete', ascom],
+    ['Chefia de Gabinete', page('gabinete')],
     ['Assessoria de Comunicação', ascom],
     ['Ouvidoria', page('ouvidoria')],
     ['Gerência de Protocolo', page('protocolo')]
@@ -306,12 +306,16 @@ const uaseOrganogram = `<p class="org-help">Selecione uma categoria para ver um 
   <p class="uase-flow-source">Fluxo ilustrativo. Os encaminhamentos podem variar conforme o caso. ${link('Consultar informações oficiais da FASEPA', official + '/unidades-de-atendimento-socioeducativo-no-para/')}</p>
   <span class="sr-only" role="status" data-panel-status></span>
 </div>`;
+const gabineteContact = {
+  id: 'gestor-gabinete', name: 'Chefia de Gabinete', manager: 'Danielle Silva de Andrade Lima Guerra',
+  role: 'Chefe de Gabinete', phone: '(91) 3210-3308', email: 'gabinete@fasepa.pa.gov.pr'
+};
 const departmentContacts = [
   { id: 'gestor-fasepa', name: 'A Fasepa', phone: '(91) 3110-1100', email: 'protocolo@fasepa.pa.gov.br', overview: true },
   { id: 'gestor-presidencia', name: 'Presidência', manager: 'Carlos Alberto de Andrade Rodrigues Junior', role: 'Presidente' },
   { id: 'gestor-daf', name: 'Diretoria Administrativa e Financeira', manager: 'Darley Antônio Martins Barros', role: 'Diretor administrativo e financeiro' },
   { id: 'gestor-atendimento', name: 'Diretoria de Atendimento Socioeducativo', manager: 'Andrei Miranda da Silva', role: 'Diretor de atendimento socioeducativo' },
-  { id: 'gestor-gabinete', name: 'Chefia de Gabinete', manager: 'Danielle Silva de Andrade Lima Guerra', role: 'Chefe de Gabinete', phone: '(91) 3210-3308', email: 'gabinete@fasepa.pa.gov.pr' },
+  gabineteContact,
   { id: 'gestor-ascom', name: 'Assessoria de Comunicação', phone: '(91) 98121-3493', email: 'ascom.fasepa@gmail.com' },
   { id: 'gestor-protocolo', name: 'Protocolo', email: 'protocolo@fasepa.pa.gov.br' },
   { id: 'gestor-ddps', name: 'Diretoria de Desenvolvimento da Política Socioeducativa (DDPS)' },
@@ -353,7 +357,7 @@ const departmentDirectory = `<p>Selecione um setor para consultar a ficha do ges
             <div><dt>Telefone</dt><dd>${phone ? link(phone, 'tel:+55' + phone.replace(/\D/g, '')) : 'Não informado'}</dd></div>
             <div><dt>E-mail</dt><dd>${email ? link(email, 'mailto:' + email) : 'Não informado'}</dd></div>
           </dl>
-          ${id === 'gestor-gabinete' ? `<p class="department-general">${link('Conhecer o Gabinete', ascom, 'button')}</p>` : ''}
+          ${id === gabineteContact.id ? `<p class="department-general">${link('Conhecer o Gabinete', page('gabinete'), 'button')}</p>` : ''}
           ${id.startsWith('uase-') ? `<p class="department-general">${link('Consultar unidades de atendimento', page('unidades'))}</p>` : phone || email ? '' : `<p class="department-general">${link('Contato geral da FASEPA', page('fale-conosco'))}</p>`}
         </div>
       </div>
@@ -398,6 +402,54 @@ const contents = {
   estrutura: ['Estrutura organizacional', intro('Estrutura organizacional','Conheça as áreas, diretorias e setores da FASEPA.',link('Setores e contatos','#setores-gestores','button secondary')) +
     section('Organograma', organogram, {id:'organograma'}) +
     section('Setores, gestores e contatos', departmentDirectory, {id:'setores-gestores',soft:true}) + contactSection],
+  gabinete: ['Gabinete da Presidência',
+    intro('Gabinete da Presidência', 'Conheça a atuação do Gabinete, as atividades de articulação institucional e os documentos relacionados à política socioeducativa.',
+      link('Voltar à Estrutura Organizacional', page('estrutura') + '#' + gabineteContact.id, 'button secondary')) +
+    section('Sobre o Gabinete', body('O Gabinete da Presidência é responsável pelo assessoramento direto ao Presidente da FASEPA e pelo apoio à coordenação institucional da Fundação. Atua na articulação com órgãos públicos, instituições parceiras e demais integrantes do Sistema de Garantia de Direitos, além de acompanhar assuntos estratégicos relacionados à política de atendimento socioeducativo no Pará.')) +
+    section('Conheça a equipe', body('Conheça os responsáveis pela condução e pelo assessoramento das atividades do Gabinete da Presidência.') + `<div class="cards">
+      <article class="card"><h3>Presidente da FASEPA</h3><p>Informações em atualização.</p></article>
+      <article class="card">
+      <h3>Chefia de Gabinete</h3>
+      ${body(gabineteContact.manager + ' — ' + gabineteContact.role)}
+      <address>
+        Telefone ${link(gabineteContact.phone, 'tel:+55' + gabineteContact.phone.replace(/\D/g, ''))}<br>
+        E-mail ${link(gabineteContact.email, 'mailto:' + gabineteContact.email)}
+      </address>
+      </article>
+      <article class="card"><h3>Assessoria da Presidência</h3><p>Informações em atualização.</p></article>
+    </div>`, {id:'contato-gabinete',soft:true}) +
+    section('O que faz o Gabinete da Presidência?', `<ul>
+      <li>Assessorar o Presidente nos assuntos relacionados à gestão institucional.</li>
+      <li>Apoiar a articulação da FASEPA com órgãos públicos e instituições parceiras.</li>
+      <li>Acompanhar pautas e ações relacionadas à política de atendimento socioeducativo.</li>
+      <li>Apoiar a articulação institucional da Comissão de Acompanhamento e Implementação do SINASE.</li>
+      <li>Acompanhar reuniões, compromissos e iniciativas institucionais.</li>
+    </ul><div class="card"><h3>Precisa falar com uma diretoria ou setor específico?</h3>
+      <p>Para encaminhar sua demanda ao setor responsável, consulte os contatos e as orientações de atendimento disponíveis no portal.</p>
+      ${link('Consultar os canais de atendimento', page('fale-conosco'), 'button')}
+    </div>`) +
+    section('Comissão SINASE',
+      body('A Comissão SINASE atua na articulação e no acompanhamento de iniciativas relacionadas à implementação do Sistema Nacional de Atendimento Socioeducativo (SINASE), reunindo diferentes áreas e instituições em torno de temas da política socioeducativa.') +
+      body('As informações sobre a atuação da Comissão, suas subcomissões e grupos de trabalho, incluindo a Central de Vagas e o atendimento pós-medida, serão publicadas após validação da coordenação.') +
+      '<ul><li>Atuação da Comissão SINASE</li><li>Subcomissões e grupos de trabalho</li><li>Documentos e registros de atividades</li></ul>', {soft:true}) +
+    section('Documentos e diretrizes da política socioeducativa', body('Consulte documentos que orientam a política de atendimento socioeducativo e as ações desenvolvidas pela FASEPA.') + esepaDocuments([
+      ['Projeto Político-Pedagógico Institucional (PPI)', 'Reúne as diretrizes pedagógicas e orientações para o atendimento socioeducativo da Fundação.'],
+      ['Resolução nº 116-CEDCA/PA', 'Dispõe sobre a prorrogação da vigência do Plano Estadual de Atendimento Socioeducativo do Pará.', 'https://www.ioepa.com.br/arquivos/2026/2026.03.18.DOE.pdf#page=86', 'Consultar a Resolução'],
+      ['Plano Estadual de Atendimento Socioeducativo', 'Apresenta as diretrizes e os compromissos da política de atendimento socioeducativo do Pará.', official + '/plano-estadual-de-atendimento-socioeducativo/', 'Consultar o Plano Estadual'],
+      ['Legislação e normas do SINASE', 'Consulte leis, resoluções e demais normas da política socioeducativa.', page('esepa') + '#normas-esepa', 'Acessar legislação e normas']
+    ])) +
+    section('Relatórios e informações institucionais', esepaDocuments([
+      ['Relatórios e documentos de gestão', 'Acesse os relatórios anuais e outros documentos institucionais da FASEPA.', page('transparencia') + '#governanca', 'Consultar relatórios e documentos de gestão'],
+      ['Termos de cooperação e parcerias', 'Consulte os instrumentos de cooperação e as parcerias institucionais.', transparent + 'convenios/', 'Consultar parcerias e instrumentos de cooperação']
+    ]), {soft:true}) +
+    section('Ações e atividades nas unidades socioeducativas',
+      body('A FASEPA desenvolve ações de escolarização, saúde, cultura e qualificação profissional nas unidades socioeducativas da capital e do interior do Pará.') +
+      link('Acompanhar notícias e ações da FASEPA', page('noticias'), 'button')) +
+    section('Indicadores do atendimento socioeducativo',
+      body('O painel reunirá dados sobre escolarização, cursos de qualificação profissional e oportunidades de estágio. As informações serão divulgadas de forma agrupada e sem identificação individual dos adolescentes, respeitando a proteção de dados e o sigilo.') +
+      body('Painel em preparação.'), {soft:true}) +
+    section('Fale com a FASEPA', body('Para dúvidas, solicitações e outras demandas, consulte os canais oficiais da Fundação.') +
+      `<div class="section-nav">${link('Fale Conosco', page('fale-conosco'), 'button')}${link('Consulte os contatos institucionais', page('estrutura') + '#setores-gestores', 'button secondary')}</div>`)],
   unidades: ['Unidades de Atendimento Socioeducativo', intro('Unidades de Atendimento Socioeducativo','Conheça a rede estadual de atendimento e encontre informações para famílias e visitantes.') +
     section('O que é uma UASE?',body('As Unidades de Atendimento Socioeducativo integram a rede estadual de atendimento socioeducativo no Pará.')+`<p>${link('Consultar o mapa oficial das unidades',structure,'button')}</p>`) +
     section('Como funciona o atendimento',uaseOrganogram,{id:'como-funciona-atendimento',soft:true}) +
