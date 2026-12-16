@@ -163,6 +163,7 @@ p, address { max-width: 75ch; }
 #familias-visitantes .cards { grid-auto-rows: 1fr; align-items: stretch; }
 .card { padding: clamp(1rem,2.5vw,1.65rem); min-height: 6.25rem; border-radius: var(--card-radius); border: 1px solid var(--line); background: #f7f7f9; }
 .soft .card { background: white; }
+#legislacao-socioeducativa .card { border: 2px solid #242424; }
 .card p { margin: 0; }
 .card h3:only-child { margin: 0; }
 .card a { text-underline-offset: .18em; text-decoration-color: #8692a5; }
