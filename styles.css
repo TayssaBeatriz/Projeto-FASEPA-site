@@ -458,6 +458,9 @@ p, address { max-width: 75ch; }
 .department-profile dt { color: #505050; font-size: .8rem; font-weight: 650; }
 .department-profile dd { margin: .1rem 0 0; overflow-wrap: anywhere; }
 .department-profile .department-general { margin: .7rem 0 0; font-size: .9rem; }
+.department-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1rem; }
+.department-actions .button { border-color: #a82729; color: #a82729; }
+.department-actions .button:disabled { cursor: default; }
 @media (max-width: 760px) {
   .department-directory { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .department-menu, .department-panels { grid-column: 1; grid-row: auto; }

@@ -316,7 +316,7 @@ const acronymContact = name => ({ id: 'setor-' + name.toLowerCase(), name });
 const departmentContacts = [
   { id: 'gestor-fasepa', name: 'A Fasepa', phone: '(91) 3110-1100', email: 'protocolo@fasepa.pa.gov.br', overview: true },
   { id: 'gestor-presidencia', name: 'Presidência', manager: 'Carlos Alberto de Andrade Rodrigues Junior', role: 'Presidente' },
-  { id: 'gestor-daf', name: 'Diretoria Administrativa e Financeira', manager: 'Darley Antônio Martins Barros', role: 'Diretor administrativo e financeiro' },
+  { id: 'gestor-daf', name: 'Diretoria Administrativa e Financeira', manager: 'Nicolas Augustus André Nazareth', role: 'Diretor administrativo e financeiro' },
   { id: 'gestor-atendimento', name: 'Diretoria de Atendimento Socioeducativo', manager: 'Andrei Miranda da Silva', role: 'Diretor de atendimento socioeducativo' },
   gabineteContact,
   { id: 'gestor-ascom', name: 'Assessoria de Comunicação', phone: '(91) 98121-3493', email: 'ascom.fasepa@gmail.com' },
@@ -383,7 +383,10 @@ const departmentDirectory = `<p>Selecione um setor para consultar a ficha do ges
             <div><dt>Telefone</dt><dd>${phone ? link(phone, 'tel:+55' + phone.replace(/\D/g, '')) : 'Não informado'}</dd></div>
             <div><dt>E-mail</dt><dd>${email ? link(email, 'mailto:' + email) : 'Não informado'}</dd></div>
           </dl>
-          ${id === gabineteContact.id ? `<p class="department-general">${link('Conhecer o Gabinete', page('gabinete'), 'button')}</p>` : ''}
+          <div class="department-actions">
+            <button class="button" type="button" disabled>Conhecer o setor (em breve)</button>
+            ${link('Veja o modelo do Gabinete', page('gabinete'), 'button')}
+          </div>
           ${id.startsWith('uase-') ? `<p class="department-general">${link('Consultar unidades de atendimento', page('unidades'))}</p>` : phone || email ? '' : `<p class="department-general">${link('Contato geral da FASEPA', page('fale-conosco'))}</p>`}
         </div>
       </div>
