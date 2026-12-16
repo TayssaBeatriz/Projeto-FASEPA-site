@@ -434,7 +434,7 @@ const contents = {
       body('As informações sobre a atuação da Comissão, suas subcomissões e grupos de trabalho, incluindo a Central de Vagas e o atendimento pós-medida, serão publicadas após validação da coordenação.') +
       '<ul><li>Atuação da Comissão SINASE</li><li>Subcomissões e grupos de trabalho</li><li>Documentos e registros de atividades</li></ul>', {soft:true}) +
     section('Documentos e diretrizes da política socioeducativa', body('Consulte documentos que orientam a política de atendimento socioeducativo e as ações desenvolvidas pela FASEPA.') + esepaDocuments([
-      ['Projeto Político-Pedagógico Institucional (PPI)', 'Reúne as diretrizes pedagógicas e orientações para o atendimento socioeducativo da Fundação.'],
+      ['Projeto Político-Pedagógico Institucional (PPI)', 'Reúne as diretrizes pedagógicas e orientações para o atendimento socioeducativo da Fundação.', official + '/ppi/', 'Acessar o PPI'],
       ['Resolução nº 116-CEDCA/PA', 'Dispõe sobre a prorrogação da vigência do Plano Estadual de Atendimento Socioeducativo do Pará.', 'https://www.ioepa.com.br/arquivos/2026/2026.03.18.DOE.pdf#page=86', 'Consultar a Resolução'],
       ['Plano Estadual de Atendimento Socioeducativo', 'Apresenta as diretrizes e os compromissos da política de atendimento socioeducativo do Pará.', official + '/plano-estadual-de-atendimento-socioeducativo/', 'Consultar o Plano Estadual'],
       ['Legislação e normas do SINASE', 'Consulte leis, resoluções e demais normas da política socioeducativa.', page('esepa') + '#normas-esepa', 'Acessar legislação e normas']
