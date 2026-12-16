@@ -9,6 +9,9 @@ const official = 'https://fasepa.pa.gov.br';
 const pae = 'https://pae-consulta-publica.sistemas.pa.gov.br/';
 const transparent = official + '/portal-da-transparencia/';
 const staff = official + '/portal-do-servidor/';
+const gdas = official + '/gdas-gratificacao-de-desempenho-de-atividade-socioeducativa/#';
+const travelManual = transparent + 'manual-de-diarias-e-suprimento-de-fundos/';
+const shiftTemplate = official + '/wp-content/uploads/2026/02/Modelo-de-Escala-VERSAO-DAF-24022026.xlsx';
 const school = official + '/escola-da-socioeducacao/';
 const structure = official + '/estrutura-organizacional/';
 const faq = transparent + 'perguntas-frequentes/';
@@ -694,19 +697,20 @@ const contents = {
     section('Sala de imprensa',link('Fale com a Assessoria de Comunicação',ascom,'button'),{id:'assessoria-comunicacao'})],
   servidor: ['Servidor',intro('Servidor','Serviços, orientações e documentos para servidores da FASEPA.') +
     section('Serviços ao servidor',grid([
-      ['Contracheque e Cédula C','Consulte seus comprovantes de rendimentos.'],
-      ['PAE','Acesse orientações sobre processos eletrônicos.'],
-      ['Webmail','Acesse os recursos de e-mail institucional.'],
+      ['Contracheque e Cédula C','Consulte seus comprovantes de rendimentos.','https://www.portaldoservidor.pa.gov.br/'],
+      ['PAE','Acesse orientações sobre processos eletrônicos.','https://www.sistemas.pa.gov.br/pae/#/'],
+      ['Webmail','Acesse os recursos de e-mail institucional.','https://webmail.fasepa.pa.gov.br/'],
       ['Formulários','Encontre modelos para solicitações internas.'],
-      ['Portarias','Consulte atos e normas de interesse do servidor.'],
+      ['Portarias','Consulte atos e normas de interesse do servidor.',transparent+'legislacao-e-atos-normativos/'],
       ['Papel timbrado e modelos','Localize modelos de documentos institucionais.'],
-      ['GDAS','Consulte orientações sobre avaliação de desempenho.'],
-      ['Remoção','Consulte orientações sobre pedidos de remoção.'],
-      ['Diárias e passagens','Veja orientações sobre deslocamentos a serviço.'],
-      ['Plantões das unidades','Consulte informações sobre escalas nas unidades.'],
-      ['Saúde e Telessaúde IASEP','Encontre canais de atendimento em saúde.']
-    ].map(([title,description])=>[title,description,staff]),4)) +
-    section('Rotina do servidor',grid([['GDAS','Consulte as regras e os processos de avaliação.',staff],['Diárias e passagens','Veja as orientações de trabalho.',staff],['Plantões','Consulte as informações das unidades.',staff]]),{id:'rotina-servidor',soft:true}) +
+      ['GDAS','Consulte orientações sobre avaliação de desempenho.',gdas],
+      ['Remoção','Consulte orientações sobre pedidos de remoção.',official+'/pedido-de-remocao-de-servidores/'],
+      ['Diárias e passagens','Veja orientações sobre deslocamentos a serviço.',travelManual],
+      ['Plantões das unidades','Acesse o modelo de escala de plantão em Excel.',shiftTemplate],
+      ['Saúde e Telessaúde IASEP','Encontre canais de atendimento em saúde.',official+'/aplicativo-telessaude-iasep/'],
+      ['Rede de Descontos','Consulte os descontos disponíveis para servidores estaduais.','https://www.seplad.pa.gov.br/rede-de-descontos/']
+    ].map(([title,description,href = staff])=>[title,description,href]),4)) +
+    section('Rotina do servidor',grid([['GDAS','Consulte as regras e os processos de avaliação.',gdas],['Diárias e passagens','Veja as orientações de trabalho.',travelManual],['Plantões','Acesse o modelo de escala de plantão em Excel.',shiftTemplate]]),{id:'rotina-servidor',soft:true}) +
     section('Documentos e normas',grid([['Documentos e normas','Consulte as publicações e orientações de trabalho.',staff],['Políticas e apoio','Acesse os recursos institucionais de apoio ao servidor.',staff]],2))],
   transparencia: ['Portal da Transparência',intro('Portal da Transparência','Consulte os dados públicos sobre governança, orçamento, contratações e gestão de pessoas.') +
     section('Prestação de contas, gestão e governança',grid([
