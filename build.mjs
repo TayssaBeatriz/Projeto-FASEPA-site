@@ -310,6 +310,9 @@ const gabineteContact = {
   id: 'gestor-gabinete', name: 'Chefia de Gabinete', manager: 'Danielle Silva de Andrade Lima Guerra',
   role: 'Chefe de Gabinete', phone: '(91) 3210-3308', email: 'gabinete@fasepa.pa.gov.pr'
 };
+const presidentAcronyms = ['GEDOC', 'NCI', 'NPL', 'NPP', 'NIIT', 'CONJUR', 'NPO', 'ESEPA'];
+const dafAcronyms = ['COAD', 'GALMOX', 'GEREM', 'GINFO', 'GELOT', 'GEMAP', 'GENUTRI', 'GEPAT', 'GESERV', 'CEOF', 'GEPC', 'GEOF', 'COFIN', 'COGEP', 'GEAP', 'GEPP', 'GESO'];
+const acronymContact = name => ({ id: 'setor-' + name.toLowerCase(), name });
 const departmentContacts = [
   { id: 'gestor-fasepa', name: 'A Fasepa', phone: '(91) 3110-1100', email: 'protocolo@fasepa.pa.gov.br', overview: true },
   { id: 'gestor-presidencia', name: 'Presidência', manager: 'Carlos Alberto de Andrade Rodrigues Junior', role: 'Presidente' },
@@ -319,19 +322,41 @@ const departmentContacts = [
   { id: 'gestor-ascom', name: 'Assessoria de Comunicação', phone: '(91) 98121-3493', email: 'ascom.fasepa@gmail.com' },
   { id: 'gestor-protocolo', name: 'Protocolo', email: 'protocolo@fasepa.pa.gov.br' },
   { id: 'gestor-ddps', name: 'Diretoria de Desenvolvimento da Política Socioeducativa (DDPS)' },
+  { id: 'setor-assessoria-presidencia', name: 'Assessoria da Presidência' },
+  { id: 'setor-secretaria-gabinete', name: 'Secretaria do Gabinete' },
+  { id: 'setor-ouvidoria', name: 'Ouvidoria' },
+  { id: 'setor-corregedoria', name: 'Corregedoria' },
+  ...presidentAcronyms.map(acronymContact),
+  { id: 'setor-assessoria-ddps', name: 'Assessoria da Diretoria', sector: 'Assessoria da Diretoria – DDPS' },
+  { id: 'setor-secretaria-ddps', name: 'Secretaria', sector: 'Secretaria – DDPS' },
+  ...['CASE', 'CREAM'].map(acronymContact),
+  { id: 'uase-unidades-atendimento', name: 'Unidades de Atendimento', overview: true },
+  { id: 'setor-assessoria-daf', name: 'Assessoria da Diretoria', sector: 'Assessoria da Diretoria – DAF' },
+  { id: 'setor-secretaria-daf', name: 'Secretaria', sector: 'Secretaria – DAF' },
+  ...dafAcronyms.map(acronymContact),
   { id: 'uase-semiliberdade', name: 'Semiliberdade', overview: true },
   { id: 'uase-internacao-provisoria', name: 'Internação Provisória', overview: true },
   { id: 'uase-internacao', name: 'Internação', overview: true }
 ];
 const departmentGroups = [
-  ['Presidência', ['gestor-presidencia', 'gestor-gabinete', 'gestor-ascom', 'gestor-protocolo']],
-  ['Diretoria Administrativa e Financeira – DAF', ['gestor-daf']],
-  ['Diretoria de Desenvolvimento da Política Socioeducativa – DDPS', ['gestor-ddps']],
+  ['Presidência', [
+    ['gestor-presidencia', 'Presidente'], ['gestor-gabinete', 'Chefe de Gabinete'],
+    'setor-assessoria-presidencia', 'setor-secretaria-gabinete', 'setor-gedoc', 'setor-ouvidoria',
+    'setor-nci', 'setor-npl', 'setor-npp', ['gestor-ascom', 'Assessoria de Comunicação (ASCOM)'],
+    'setor-niit', 'setor-conjur', 'setor-npo', 'setor-corregedoria', 'setor-esepa', 'gestor-protocolo'
+  ]],
+  ['Diretoria de Desenvolvimento da Política Socioeducativa – DDPS', [
+    ['gestor-ddps', 'Diretor'], 'setor-assessoria-ddps', 'setor-secretaria-ddps', 'setor-case', 'setor-cream', 'uase-unidades-atendimento'
+  ]],
+  ['Diretoria Administrativa e Financeira – DAF', [
+    ['gestor-daf', 'Diretor'], 'setor-assessoria-daf', 'setor-secretaria-daf', ...dafAcronyms.map(name => 'setor-' + name.toLowerCase())
+  ]],
   ['Unidade de Atendimento Socioeducativo – UASE', ['uase-semiliberdade', 'uase-internacao-provisoria', 'uase-internacao', 'gestor-atendimento']]
 ];
-const departmentOption = id => {
+const departmentOption = item => {
+  const [id, label] = Array.isArray(item) ? item : [item];
   const {name} = departmentContacts.find(contact => contact.id === id);
-  return `<li><a href="#${id}" data-panel-choice="${id}">${esc(name)}</a></li>`;
+  return `<li><a href="#${id}" data-panel-choice="${id}">${esc(label ?? name)}</a></li>`;
 };
 const departmentDirectory = `<p>Selecione um setor para consultar a ficha do gestor e os canais de atendimento.</p>
 <div class="department-directory" data-panel-switcher>
@@ -346,7 +371,7 @@ const departmentDirectory = `<p>Selecione um setor para consultar a ficha do ges
     </li>`).join('')}</ul>
   </nav>
   <div class="department-panels">
-    ${departmentContacts.map(({id, name, manager, role, phone, email, photo, overview}) => `<section class="card department-profile" id="${id}" aria-labelledby="${id}-titulo" data-switch-panel>
+    ${departmentContacts.map(({id, name, sector = name, manager, role, phone, email, photo, overview}) => `<section class="card department-profile" id="${id}" aria-labelledby="${id}-titulo" data-switch-panel>
       <h3 id="${id}-titulo">${esc(name)}</h3>
       <div class="department-profile-body">
         <div class="department-photo">${photo ? `<img src="${esc(photo)}" alt="${esc(manager ? 'Retrato de ' + manager : 'Foto do gestor')}">` : `<span>${icon('user')}Foto do gestor</span>`}</div>
@@ -354,7 +379,7 @@ const departmentDirectory = `<p>Selecione um setor para consultar a ficha do ges
           <dl>
             <div><dt>Nome</dt><dd>${esc(manager ?? (overview ? '—' : 'A confirmar'))}</dd></div>
             <div><dt>Cargo</dt><dd>${esc(role ?? (overview ? '—' : 'A confirmar'))}</dd></div>
-            <div><dt>Setor</dt><dd>${esc(name)}</dd></div>
+            <div><dt>Setor</dt><dd>${esc(sector)}</dd></div>
             <div><dt>Telefone</dt><dd>${phone ? link(phone, 'tel:+55' + phone.replace(/\D/g, '')) : 'Não informado'}</dd></div>
             <div><dt>E-mail</dt><dd>${email ? link(email, 'mailto:' + email) : 'Não informado'}</dd></div>
           </dl>
