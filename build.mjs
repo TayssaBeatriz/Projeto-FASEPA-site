@@ -686,7 +686,7 @@ const contents = {
     ],true) +
     section('Termos em linguagem simples',`<dl class="glossary"><dt>Receita</dt><dd>Recursos que ingressam nos cofres públicos.</dd><dt>Despesa</dt><dd>Gasto público registrado para manter serviços ou executar ações.</dd><dt>Licitação</dt><dd>Processo de seleção para compras e contratações públicas.</dd></dl><p>${link('Consultar perguntas frequentes da Transparência',faq,'button secondary')}</p>`,{id:'termos-transparencia',className:'resource-section'})],
   'carta-de-servicos': ['Carta de Serviços',
-    intro('Carta de Serviços','Encontre o canal adequado para consultar processos, registrar manifestações ou solicitar informações públicas.',link('Abrir Carta de Serviços oficial em PDF',carta,'button secondary')) +
+    intro('Carta de Serviços','Encontre o canal adequado para consultar processos, registrar manifestações ou solicitar informações públicas.',link('Abrir Carta de Serviços ao Usuário (PDF)',carta,'button secondary')) +
     resourceSection('servicos-ao-cidadao','Serviços ao cidadão',[
       ['Protocolo','Veja como encaminhar documentos e acompanhar seu processo.',page('protocolo')],
       ['Ouvidoria','Saiba como registrar sugestões, reclamações, denúncias ou elogios.',page('ouvidoria')],
