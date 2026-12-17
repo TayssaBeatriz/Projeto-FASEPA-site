@@ -711,7 +711,7 @@ const contents = {
       ['Rede de Descontos','Consulte os descontos disponíveis para servidores estaduais.','https://www.seplad.pa.gov.br/rede-de-descontos/']
     ].map(([title,description,href = staff])=>[title,description,href]),4)) +
     section('Rotina do servidor',grid([['GDAS - Gratificação de desempenho de atividade socioeducativa','Consulte as regras e os processos de avaliação.',gdas],['Diárias e passagens','Veja as orientações de trabalho.',travelManual],['Plantão das unidades','Acesse o modelo de escala de plantão em Excel.',shiftTemplate]]),{id:'rotina-servidor',soft:true}) +
-    section('Documentos e normas',grid([['Documentos e normas','Consulte as publicações e orientações de trabalho.',staff]],2)) +
+    section('Documentos e normas',grid([['RJU - Regime Jurídico Único','Consulte o Regime Jurídico Único no Diário Oficial do Estado.','https://ioepa.com.br/arquivos/1994/1994.01.24.DOE.pdf']],2)) +
     section('Políticas e apoio', `<div class="cards cols-2">
       <article class="card">
         <h3>Política de Estímulo à Comunicação Não Violenta (CNV)</h3>
