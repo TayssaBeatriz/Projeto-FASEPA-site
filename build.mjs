@@ -400,8 +400,16 @@ const esepaActions = [
   'Inscrever-se em Curso', 'Submeter Pesquisa Científica', 'Solicitar Estágio Curricular ou Extensão', 'Cadastrar-se como Facilitador'
 ];
 const esepaPending = label => `<button class="button esepa-pending" type="button" disabled>${esc(label)} — Em breve</button>`;
-const esepaFlow = ([id, title, description, instructions, steps, action]) => `<article class="card esepa-flow" id="${id}">
-  <h3>${esc(title)}</h3>${body(description)}<h4>${esc(instructions)}</h4>${processFlow(steps)}${esepaPending(action)}
+const esepaFlow = ([id, title, description, instructions, steps]) => `<article class="card esepa-flow" id="${id}">
+  <h3>${esc(title)}</h3>${body(description)}
+  <div class="esepa-flow-actions">
+    <details>
+      <summary class="button">Como participar</summary>
+      <h4>${esc(instructions)}</h4>
+      ${processFlow(steps, 'h5')}
+    </details>
+    ${esepaPending('Inscreva-se')}
+  </div>
 </article>`;
 const esepaDocuments = items => `<div class="cards cols-2">${items.map(([title, description, href, action]) => `<article class="card esepa-document">
   <h4>${esc(title)}</h4>${description ? body(description) : ''}
@@ -532,29 +540,29 @@ const contents = {
       body('Além da sede em Belém, o Regimento Interno prevê a futura descentralização da escola, com a implantação progressiva de Subdireções Regionais e Núcleos Regionais Estratégicos (NREs) nas regiões de integração Guajará, Carajás e Baixo Amazonas.') +
       '<p><em>Em fase de planejamento e implantação gradual pela FASEPA.</em></p>',
       {id:'escola',soft:true}) +
-    section('Serviços e Fluxos', [
+    section('Serviços e Fluxos', `<div class="cards cols-2">${[
       ['formacao', 'Formação Continuada (NUFOP)', 'Planeja e oferta cursos, oficinas, seminários, fóruns e trilhas de formação inicial e continuada para os operadores do sistema socioeducativo.', 'Como participar', [
         ['Escolha o curso', 'Veja as turmas abertas, as datas e quem pode participar.'],
         ['Faça sua inscrição', 'Preencha o formulário on-line dentro do prazo.'],
         ['Conclua e receba seu certificado', 'Após cumprir a frequência e as atividades, sua participação é validada pela ESEPA para emissão do certificado e registro funcional.']
-      ], esepaActions[0]],
+      ]],
       ['pesquisa', 'Pesquisa Científica (NPE)', 'Acompanha e orienta pesquisas sobre medidas socioeducativas em meio fechado e meio aberto, incluindo articulação com o SUAS, em diálogo com universidades e instituições de ensino e pesquisa.', 'Como solicitar autorização de pesquisa', [
         ['Separe os documentos', 'Reúna o projeto de pesquisa, o formulário de requisição, o documento pessoal, o comprovante de residência e a declaração da instituição de ensino. Se a pesquisa envolver adolescentes ou dados sigilosos, inclua a carta dirigida ao juiz da comarca.'],
         ['Envie o pedido', 'Confirme com a ESEPA o canal de envio da documentação para análise técnica e autorização judicial, quando necessária.'],
         ['Realize a pesquisa', 'Após a aprovação, você recebe a carta de apresentação para iniciar o estudo na unidade ou no serviço indicado.'],
         ['Entregue o resultado', 'Ao concluir, envie uma cópia do trabalho para o acervo da escola e agende a devolutiva institucional.']
-      ], 'Solicitar Autorização'],
+      ]],
       ['estagio-esepa', 'Estágio Curricular e Extensão (NPE)', 'Gerencia o ingresso, o acompanhamento e as visitas de estagiários, bolsistas e estudantes de extensão em articulação com instituições de ensino, convênios ou termos de cooperação.', 'Como solicitar estágio ou extensão', [
         ['Formalize o vínculo', 'A instituição de ensino e a ESEPA alinham o plano de atividades, os requisitos legais e o Termo de Compromisso, com autorização judicial quando houver convivência com adolescentes.'],
         ['Agende a ida à unidade', 'Combine com antecedência o dia e o horário das visitas e atividades, de acordo com a rotina do serviço.'],
         ['Cumpra o acompanhamento', 'Realize as atividades com acompanhamento técnico e respeito às regras de proteção de adolescentes.']
-      ], 'Solicitar Estágio'],
+      ]],
       ['facilitadores-esepa', 'Banco de Talentos / Facilitadores (NUFOP)', 'Espaço para mapeamento de servidores e profissionais qualificados interessados em atuar como facilitadores, docentes ou instrutores nas formações da ESEPA.', 'Como funciona o cadastro de facilitadores', [
         ['Manifeste seu interesse', 'Preencha o cadastro informando sua área de atuação, experiência e formação.'],
         ['Envie seus comprovantes', 'Apresente a documentação exigida, como Currículo Lattes, ORCID e diplomas.'],
         ['Aguarde a validação', 'O NUFOP avalia o perfil conforme os critérios da escola, as regras de parcerias e convênios e eventuais exigências de credenciamento.']
-      ], esepaActions[3]]
-    ].map(esepaFlow).join(''), {id:'servicos-esepa'}) +
+      ]]
+    ].map(esepaFlow).join('')}</div>`, {id:'servicos-esepa'}) +
     section('Estrutura Técnico-Operativa', body('Núcleos e Secretaria responsáveis pela gestão pedagógica, científica, documental e administrativa.') + grid([
       ['NUFOP — Núcleo de Formação e Pluridiversidade', 'Organiza e executa a formação continuada, os planos de curso, a seleção e o banco de docentes e a avaliação das ações formativas. Atua com o GAEP nas temáticas de sexo, raça, credo, anticapacitismo e identidade de gênero na socioeducação amazônica.'],
       ['NPE — Núcleo de Estudos, Pesquisa e Estágios', 'Coordena a autorização e o acompanhamento de pesquisas, estágios e extensão. Apoia a articulação editorial e a proposição de Comitê de Ética em Pesquisa (CEP/CONEP).'],
