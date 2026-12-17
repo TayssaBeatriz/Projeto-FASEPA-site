@@ -711,7 +711,24 @@ const contents = {
       ['Rede de Descontos','Consulte os descontos disponíveis para servidores estaduais.','https://www.seplad.pa.gov.br/rede-de-descontos/']
     ].map(([title,description,href = staff])=>[title,description,href]),4)) +
     section('Rotina do servidor',grid([['GDAS - Gratificação de desempenho de atividade socioeducativa','Consulte as regras e os processos de avaliação.',gdas],['Diárias e passagens','Veja as orientações de trabalho.',travelManual],['Plantão das unidades','Acesse o modelo de escala de plantão em Excel.',shiftTemplate]]),{id:'rotina-servidor',soft:true}) +
-    section('Documentos e normas',grid([['Documentos e normas','Consulte as publicações e orientações de trabalho.',staff],['Políticas e apoio','Acesse os recursos institucionais de apoio ao servidor.',staff]],2))],
+    section('Documentos e normas',grid([['Documentos e normas','Consulte as publicações e orientações de trabalho.',staff]],2)) +
+    section('Políticas e apoio', `<div class="cards cols-2">
+      <article class="card">
+        <h3>Política de Estímulo à Comunicação Não Violenta (CNV)</h3>
+        <p>Portaria nº 1.152/GAB/FASEPA (em breve)</p>
+        <div class="section-nav">
+          ${link('Cartilha de CNV (PDF)', official + '/wp-content/uploads/2025/12/Cartilha-CNV-NGP_20251211_172434_0000.pdf', 'button')}
+        </div>
+      </article>
+      <article class="card">
+        <h3>Política de Prevenção e Enfrentamento ao Assédio Moral e Sexual no Ambiente de Trabalho</h3>
+        <p>Portaria nº 1.153/2025/GAB/FASEPA (em breve)</p>
+        <div class="section-nav">
+          ${link('Cartilha de prevenção ao assédio (PDF)', official + '/wp-content/uploads/2026/06/Cartilha-Prevencao-Assedio-Sexual.pdf', 'button')}
+          ${link('Fazer denúncia', 'https://docs.google.com/forms/d/e/1FAIpQLSfjylleXUHQ8F3lSkEAWGP-lEGEOnY_QMhOrvIMfVm8UuILyg/viewform', 'button')}
+        </div>
+      </article>
+    </div>`, {id:'politicas-apoio',soft:true})],
   transparencia: ['Portal da Transparência',intro('Portal da Transparência','Consulte os dados públicos sobre governança, orçamento, contratações e gestão de pessoas.') +
     section('Prestação de contas, gestão e governança',grid([
       ['Relatório de desempenho de gestão','Consulte os relatórios institucionais.',transparent],['Prestação de contas','Prestações anuais e auditorias externas.',transparent+'prestacao-de-contas-anuais-e-auditorias-externas/'],['Balanço geral','Demonstrações contábeis.',transparent],['Estrutura organizacional','Áreas e setores da Fundação.',page('estrutura')],['Gestão de pessoas','Informações sobre pessoal.',transparent]
