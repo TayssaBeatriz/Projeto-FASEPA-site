@@ -805,6 +805,7 @@ const utilityBar = slug => `<div class="utility-bar"><div class="wrap utility-in
     ${link('GDAS', page('servidor') + '#rotina-servidor', 'button')}
     ${link('Contatos', page('fale-conosco'), 'button')}
     ${link('PAE', pae, 'button')}
+    <button class="button" type="button" disabled>Mapa do site (em breve)</button>
   </div>
 </div></div>`;
 const header = slug => `<header class="site-header">${utilityBar(slug)}<div class="wrap header-inner"><a class="brand" href="index.html" aria-label="FASEPA, início"><img src="assets/fasepa.png" alt="FASEPA"></a>

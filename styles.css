@@ -32,7 +32,8 @@ button, summary { cursor: pointer; }
   backdrop-filter: blur(4px);
   box-shadow: none;
 }
-.utility-bar .utility-actions .button:hover { background: rgb(255 255 255 / 16%); }
+.utility-bar .utility-actions .button:hover:not(:disabled) { background: rgb(255 255 255 / 16%); }
+.utility-bar .utility-actions .button:disabled { cursor: default; }
 .utility-bar .utility-actions .button:focus-visible { outline-color: white; }
 .floating-search {
   position: absolute;
