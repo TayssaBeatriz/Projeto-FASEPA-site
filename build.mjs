@@ -508,11 +508,7 @@ const contents = {
       body('Painel em preparação.'), {soft:true})],
   'politica-socioeducativa': ['Política Socioeducativa',
     intro('Política Socioeducativa', 'Conheça as diretrizes que orientam o atendimento socioeducativo no Pará e consulte os documentos de referência da FASEPA.') +
-    socioeducationalPolicyDocuments +
-    section('Rede de atendimento socioeducativo', grid([
-      ['Unidades de Atendimento Socioeducativo', 'Conheça a rede estadual e as modalidades de atendimento.', page('unidades')],
-      ['Indicadores e experiências', 'Consulte informações sobre ações e resultados do atendimento.', page('indicadores-experiencias')]
-    ],2), {soft:true})],
+    socioeducationalPolicyDocuments],
   unidades: ['Unidades de Atendimento Socioeducativo', intro('Unidades de Atendimento Socioeducativo','Conheça a rede estadual de atendimento e encontre informações para famílias e visitantes.') +
     section('O que é uma UASE?',body('As Unidades de Atendimento Socioeducativo integram a rede estadual de atendimento socioeducativo no Pará.')+`<p>${link('Consultar o mapa oficial das unidades',official+'/unidades-de-atendimento-socioeducativo-no-para/','button')}</p>`) +
     section('Como funciona o atendimento',uaseOrganogram,{id:'como-funciona-atendimento',soft:true}) +
