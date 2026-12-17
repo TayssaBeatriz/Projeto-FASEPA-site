@@ -397,6 +397,11 @@ p, address { max-width: 75ch; }
 .esepa-document :is(.button, .esepa-status) { margin-top: auto; }
 .esepa-status { color: var(--muted); font-weight: 600; }
 .esepa-subheading { margin-top: 1.6rem; }
+.card.esepa-structure { padding: 0; border: 2px solid #242424; box-shadow: 4px 5px 0 #242424; }
+.esepa-structure summary { padding: 1.6rem; }
+.esepa-structure summary h2 { display: inline; margin: 0; }
+.esepa-structure-subtitle { display: block; margin-top: .5rem; color: var(--muted); }
+.esepa-structure > .cards { margin-inline: 1.6rem; }
 .esepa-flow .process-flow { grid-template-columns: minmax(0,1fr); }
 .esepa-flow .process-flow li:not(:last-child)::after { content: "↓"; left: calc(50% - .8rem); top: calc(100% + 2px); transform: none; }
 .glossary { display: grid; grid-template-columns: max-content 1fr; gap: .55rem 1.25rem; }

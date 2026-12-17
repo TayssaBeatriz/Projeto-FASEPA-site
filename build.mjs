@@ -529,11 +529,7 @@ const contents = {
     'ESEPA — Escola Estadual da Socioeducação do Estado do Pará',
     'A ESEPA realiza a formação continuada de trabalhadores do atendimento socioeducativo, coordena pesquisas científicas e estágios e preserva a memória e o acervo da socioeducação no Pará, em consonância com o SINASE, o CONANDA e a ENDICA.',
     `<div class="esepa-actions">${esepaActions.map(esepaPending).join('')}</div>`
-  ) + sectionLinks('Seções da ESEPA', [
-    ['Quem Somos', 'escola'], ['Serviços e Fluxos', 'servicos-esepa'], ['Estrutura Técnico-Operativa', 'nucleos-esepa'],
-    ['Oportunidades', 'oportunidades-esepa'], ['Legislação', 'legislacao-esepa'], ['Requerimentos', 'requerimentos-esepa'],
-    ['Normas de Referência', 'normas-esepa'], ['Acervo', 'acervo'], ['Plataformas', 'plataformas-esepa'], ['Contatos', 'contatos-esepa']
-  ]) +
+  ) +
     section('Quem Somos',
       body('A Escola Estadual da Socioeducação do Estado do Pará (ESEPA) tem como atividade-fim a qualificação permanente de servidores, gestores e parceiros que atuam na socioeducação paraense, nas modalidades presencial, semipresencial, on-line e a distância.') +
       body('Nossa atuação é guiada pelos direitos humanos, pela proteção integral, pela abordagem interseccional e intercultural voltada às especificidades da Amazônia paraense e pelo respeito à Lei Geral de Proteção de Dados Pessoais (LGPD — Lei nº 13.709/2018).') +
@@ -563,12 +559,6 @@ const contents = {
         ['Aguarde a validação', 'O NUFOP avalia o perfil conforme os critérios da escola, as regras de parcerias e convênios e eventuais exigências de credenciamento.']
       ]]
     ].map(esepaFlow).join('')}</div>`, {id:'servicos-esepa'}) +
-    section('Estrutura Técnico-Operativa', body('Núcleos e Secretaria responsáveis pela gestão pedagógica, científica, documental e administrativa.') + grid([
-      ['NUFOP — Núcleo de Formação e Pluridiversidade', 'Organiza e executa a formação continuada, os planos de curso, a seleção e o banco de docentes e a avaliação das ações formativas. Atua com o GAEP nas temáticas de sexo, raça, credo, anticapacitismo e identidade de gênero na socioeducação amazônica.'],
-      ['NPE — Núcleo de Estudos, Pesquisa e Estágios', 'Coordena a autorização e o acompanhamento de pesquisas, estágios e extensão. Apoia a articulação editorial e a proposição de Comitê de Ética em Pesquisa (CEP/CONEP).'],
-      ['NUPDAM — Núcleo de Publicação, Documentação, Acervos e Memória', 'Cuida de publicações conforme as normas ABNT, do acervo, da hemeroteca digital e da memória institucional. Atua com a SECAD na certificação, nos históricos e na validação de comprovantes de capacitação.'],
-      ['SECAD — Secretaria Administrativa', 'Presta apoio técnico, operacional e logístico, organiza o atendimento, controla documentos e processos internos, recebe requerimentos e acompanha a certificação e a diplomação com o NUPDAM.']
-    ], 2), {id:'nucleos-esepa',soft:true}) +
     section('Oportunidades e Destaques Institucionais',
       '<h3>Seja Nosso Parceiro</h3>' +
       body('Universidades, escolas de governo, centros de pesquisa, órgãos do Sistema de Garantia de Direitos e organizações da sociedade civil podem propor termos de cooperação técnica, convênios, cursos e pesquisas conjuntas com a ESEPA.') +
@@ -577,6 +567,20 @@ const contents = {
         ['Projeto Político-Pedagógico (PPP)', 'Construção coletiva com participação dos setores e da comunidade socioeducativa.'],
         ['Cooperação Técnica com o TJPA', 'Articulação formativa voltada a práticas restaurativas e à resolução pacífica de conflitos. Consulte o extrato do Acordo nº 057/2024-TJPA.', 'https://www.ioepa.com.br/arquivos/2024/2024.10.04.DOE.pdf#page=112', 'Ver extrato em PDF']
       ]), {id:'oportunidades-esepa'}) +
+    `<section class="section soft" id="nucleos-esepa"><div class="wrap">
+      <details class="card esepa-structure">
+        <summary>
+          <h2>Estrutura Técnico-Operativa</h2>
+          <span class="esepa-structure-subtitle">Núcleos e Secretaria responsáveis pela gestão pedagógica, científica, documental e administrativa.</span>
+        </summary>
+        ${grid([
+          ['NUFOP — Núcleo de Formação e Pluridiversidade', 'Organiza e executa a formação continuada, os planos de curso, a seleção e o banco de docentes e a avaliação das ações formativas. Atua com o GAEP nas temáticas de sexo, raça, credo, anticapacitismo e identidade de gênero na socioeducação amazônica.'],
+          ['NPE — Núcleo de Estudos, Pesquisa e Estágios', 'Coordena a autorização e o acompanhamento de pesquisas, estágios e extensão. Apoia a articulação editorial e a proposição de Comitê de Ética em Pesquisa (CEP/CONEP).'],
+          ['NUPDAM — Núcleo de Publicação, Documentação, Acervos e Memória', 'Cuida de publicações conforme as normas ABNT, do acervo, da hemeroteca digital e da memória institucional. Atua com a SECAD na certificação, nos históricos e na validação de comprovantes de capacitação.'],
+          ['SECAD — Secretaria Administrativa', 'Presta apoio técnico, operacional e logístico, organiza o atendimento, controla documentos e processos internos, recebe requerimentos e acompanha a certificação e a diplomação com o NUPDAM.']
+        ], 2)}
+      </details>
+    </div></section>` +
     section('Legislação e Regimento Interno', body('Consulte e baixe os marcos normativos que fundamentam a ESEPA.') + esepaDocuments([
       ['Regimento Interno da ESEPA (Resolução nº 001/2026)', 'Organização interna, competências dos núcleos e funcionamento da escola.', official+'/wp-content/uploads/2026/02/Regimento-Interno-Escola-da-Socioeducacao.pdf', 'Baixar PDF'],
       ['Decreto Estadual nº 4.421/2025', 'Institui a ESEPA no âmbito da FASEPA.', 'https://bancodeleis.alepa.pa.gov.br/arquivos/lei4421_2025_39685.pdf', 'Baixar PDF'],
