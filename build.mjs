@@ -571,15 +571,14 @@ const contents = {
         ['Projeto Político-Pedagógico (PPP)', 'Construção coletiva com participação dos setores e da comunidade socioeducativa.'],
         ['Cooperação Técnica com o TJPA', 'Articulação formativa voltada a práticas restaurativas e à resolução pacífica de conflitos. Consulte o extrato do Acordo nº 057/2024-TJPA.', 'https://www.ioepa.com.br/arquivos/2024/2024.10.04.DOE.pdf#page=112', 'Ver extrato em PDF']
       ]), {id:'oportunidades-esepa'}) +
-    '<section class="section soft" aria-label="Estrutura Técnico-Operativa"><div class="wrap">' +
+    '<section class="section soft" aria-label="Estrutura, documentos e normas da ESEPA"><div class="wrap esepa-expandable-group">' +
     esepaExpandable('nucleos-esepa', 'Estrutura Técnico-Operativa',
       'Núcleos e Secretaria responsáveis pela gestão pedagógica, científica, documental e administrativa.', grid([
           ['NUFOP — Núcleo de Formação e Pluridiversidade', 'Organiza e executa a formação continuada, os planos de curso, a seleção e o banco de docentes e a avaliação das ações formativas. Atua com o GAEP nas temáticas de sexo, raça, credo, anticapacitismo e identidade de gênero na socioeducação amazônica.'],
           ['NPE — Núcleo de Estudos, Pesquisa e Estágios', 'Coordena a autorização e o acompanhamento de pesquisas, estágios e extensão. Apoia a articulação editorial e a proposição de Comitê de Ética em Pesquisa (CEP/CONEP).'],
           ['NUPDAM — Núcleo de Publicação, Documentação, Acervos e Memória', 'Cuida de publicações conforme as normas ABNT, do acervo, da hemeroteca digital e da memória institucional. Atua com a SECAD na certificação, nos históricos e na validação de comprovantes de capacitação.'],
           ['SECAD — Secretaria Administrativa', 'Presta apoio técnico, operacional e logístico, organiza o atendimento, controla documentos e processos internos, recebe requerimentos e acompanha a certificação e a diplomação com o NUPDAM.']
-        ], 2)) + '</div></section>' +
-    '<section class="section soft" aria-label="Documentos e normas da ESEPA"><div class="wrap esepa-expandable-group">' +
+        ], 2)) +
     esepaExpandable('legislacao-esepa', 'Legislação e Regimento Interno', 'Consulte e baixe os marcos normativos que fundamentam a ESEPA.', esepaDocuments([
       ['Regimento Interno da ESEPA (Resolução nº 001/2026)', 'Organização interna, competências dos núcleos e funcionamento da escola.', official+'/wp-content/uploads/2026/02/Regimento-Interno-Escola-da-Socioeducacao.pdf', 'Baixar PDF'],
       ['Decreto Estadual nº 4.421/2025', 'Institui a ESEPA no âmbito da FASEPA.', 'https://bancodeleis.alepa.pa.gov.br/arquivos/lei4421_2025_39685.pdf', 'Baixar PDF'],
