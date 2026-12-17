@@ -686,9 +686,9 @@ const contents = {
     ],true) +
     section('Termos em linguagem simples',`<dl class="glossary"><dt>Receita</dt><dd>Recursos que ingressam nos cofres públicos.</dd><dt>Despesa</dt><dd>Gasto público registrado para manter serviços ou executar ações.</dd><dt>Licitação</dt><dd>Processo de seleção para compras e contratações públicas.</dd></dl><p>${link('Consultar perguntas frequentes da Transparência',faq,'button secondary')}</p>`,{id:'termos-transparencia',className:'resource-section'})],
   'carta-de-servicos': ['Serviços',
-    intro('Serviços','Encontre o canal adequado para consultar processos, registrar manifestações ou solicitar informações públicas.',link('Abrir Carta de Serviços ao Usuário (PDF)',carta,'button secondary')) +
+    intro('Serviços','Encontre o canal adequado para consultar processos, registrar manifestações ou solicitar informações públicas.') +
     resourceSection('servicos-ao-cidadao','Serviços ao cidadão',[
-      ['Carta de Serviços ao Usuário','Consulte a carta oficial de serviços da FASEPA em PDF.',carta],
+      ['Carta de Serviços ao Usuário','Consulte a Carta de Serviços ao Usuário no Portal da Transparência.',transparent],
       ['Apoio às Atividades Acadêmicas','Consulte os serviços e orientações da Escola da Socioeducação.',page('esepa')],
       ['Famílias e Visitantes','Encontre orientações para familiares e visitantes das unidades.',page('unidades')+'#familias'],
       ['Concursos Públicos e Processos Seletivos','Consulte editais, resultados e orientações de ingresso.',page('concursos-pss')],
