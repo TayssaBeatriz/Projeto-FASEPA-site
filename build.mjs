@@ -710,7 +710,7 @@ const contents = {
       ['Saúde e Telessaúde IASEP','Encontre canais de atendimento em saúde.',official+'/aplicativo-telessaude-iasep/'],
       ['Rede de Descontos','Consulte os descontos disponíveis para servidores estaduais.','https://www.seplad.pa.gov.br/rede-de-descontos/']
     ].map(([title,description,href = staff])=>[title,description,href]),4)) +
-    section('Rotina do servidor',grid([['GDAS','Consulte as regras e os processos de avaliação.',gdas],['Diárias e passagens','Veja as orientações de trabalho.',travelManual],['Plantões','Acesse o modelo de escala de plantão em Excel.',shiftTemplate]]),{id:'rotina-servidor',soft:true}) +
+    section('Rotina do servidor',grid([['GDAS','Consulte as regras e os processos de avaliação.',gdas],['Diárias e passagens','Veja as orientações de trabalho.',travelManual],['Plantão das unidades','Acesse o modelo de escala de plantão em Excel.',shiftTemplate]]),{id:'rotina-servidor',soft:true}) +
     section('Documentos e normas',grid([['Documentos e normas','Consulte as publicações e orientações de trabalho.',staff],['Políticas e apoio','Acesse os recursos institucionais de apoio ao servidor.',staff]],2))],
   transparencia: ['Portal da Transparência',intro('Portal da Transparência','Consulte os dados públicos sobre governança, orçamento, contratações e gestão de pessoas.') +
     section('Prestação de contas, gestão e governança',grid([
