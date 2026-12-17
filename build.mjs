@@ -696,11 +696,11 @@ const contents = {
     ],2), {id:'comunicados-oficiais',soft:true}) +
     section('Sala de imprensa',link('Fale com a Assessoria de Comunicação',ascom,'button'),{id:'assessoria-comunicacao'})],
   servidor: ['Servidor',intro('Servidor','Serviços, orientações e documentos para servidores da FASEPA.') +
-    section('Serviços ao servidor',grid([
+    section('Acesso rápido',grid([
       ['Contracheque e Cédula C','Consulte seus comprovantes de rendimentos.','https://www.portaldoservidor.pa.gov.br/'],
       ['PAE','Acesse orientações sobre processos eletrônicos.','https://www.sistemas.pa.gov.br/pae/#/'],
       ['Webmail','Acesse os recursos de e-mail institucional.','https://webmail.fasepa.pa.gov.br/'],
-      ['Formulários','Encontre modelos para solicitações internas.',transparent+'legislacao-e-atos-normativos/'],
+      ['Formulários','Encontre modelos para solicitações internas.','https://tayssabeatriz.github.io/Projeto-FASEPA-site/documentos-servidor.html#formularios'],
       ['Portarias','Consulte atos e normas de interesse do servidor.',transparent+'legislacao-e-atos-normativos/'],
       ['Papel timbrado e modelos','Localize modelos de documentos institucionais.'],
       ['GDAS - Gratificação de desempenho de atividade socioeducativa','Consulte orientações sobre avaliação de desempenho.',gdas],
@@ -773,14 +773,7 @@ const menuGroups = [
     ['Legislação Socioeducativa', page('fundacao') + '#legislacao-socioeducativa'],
     ['Dicionário de siglas', page('fundacao') + '#siglas']
   ]],
-  ['Servidor', 'servidor', [
-    ['Portal do Servidor', page('servidor')],
-    ['Rotina do Servidor', page('servidor') + '#rotina-servidor'],
-    ['Formulários', page('documentos-servidor') + '#formularios'],
-    ['Portarias', page('documentos-servidor') + '#portarias'],
-    ['Legislação e Normas', page('documentos-servidor') + '#legislacao-normas'],
-    ['Webmail', null, 'button']
-  ]],
+  ['Servidor', 'servidor'],
   ['Serviços', 'carta-de-servicos'],
   ['Escola da Socioeducação', 'esepa'],
   ['Transparência Pública', 'transparencia', [
