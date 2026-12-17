@@ -700,7 +700,7 @@ const contents = {
       ['Contracheque e Cédula C','Consulte seus comprovantes de rendimentos.','https://www.portaldoservidor.pa.gov.br/'],
       ['PAE','Acesse orientações sobre processos eletrônicos.','https://www.sistemas.pa.gov.br/pae/#/'],
       ['Webmail','Acesse os recursos de e-mail institucional.','https://webmail.fasepa.pa.gov.br/'],
-      ['Formulários','Encontre modelos para solicitações internas.'],
+      ['Formulários','Encontre modelos para solicitações internas.',transparent+'legislacao-e-atos-normativos/'],
       ['Portarias','Consulte atos e normas de interesse do servidor.',transparent+'legislacao-e-atos-normativos/'],
       ['Papel timbrado e modelos','Localize modelos de documentos institucionais.'],
       ['GDAS - Gratificação de desempenho de atividade socioeducativa','Consulte orientações sobre avaliação de desempenho.',gdas],
