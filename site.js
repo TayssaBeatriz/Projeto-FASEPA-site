@@ -176,6 +176,31 @@ for (const carousel of document.querySelectorAll('.carousel')) {
   const progress = carousel.querySelector('.carousel-progress');
   const [previous, next] = controls.querySelectorAll('[data-direction]');
   const [first, second] = viewport.children;
+  const centeredLayout = viewport.id === 'esepa-servicos-carrossel';
+  const originalCards = centeredLayout ? Array.from(viewport.children) : [];
+  const loopCopies = new Map();
+  if (centeredLayout) {
+    const copyCard = card => {
+      const copy = card.cloneNode(true);
+      copy.removeAttribute('id');
+      for (const element of copy.querySelectorAll('[id]')) element.removeAttribute('id');
+      copy.inert = true;
+      copy.setAttribute('aria-hidden', 'true');
+      loopCopies.set(copy, card);
+      return copy;
+    };
+    viewport.prepend(...originalCards.slice(-2).map(copyCard));
+    viewport.append(...originalCards.slice(0, 2).map(copyCard));
+  }
+  const nearestCard = () => {
+    const center = viewport.scrollLeft + viewport.clientWidth / 2;
+    const distance = card => Math.abs(card.offsetLeft + card.offsetWidth / 2 - center);
+    return Array.from(viewport.children).reduce((nearest, card) => distance(card) < distance(nearest) ? card : nearest);
+  };
+  const centerCard = card => viewport.scrollTo({
+    left: card.offsetLeft + (card.offsetWidth - viewport.clientWidth) / 2,
+    behavior: 'instant'
+  });
   const updateControls = () => {
     const maxScroll = viewport.scrollWidth - viewport.clientWidth;
     controls.hidden = maxScroll <= 1;
@@ -186,15 +211,32 @@ for (const carousel of document.querySelectorAll('.carousel')) {
       progress.style.setProperty('--progress-width', `${ratio * 100}%`);
       progress.style.setProperty('--progress-offset', `${position * (1 / ratio - 1) * 100}%`);
     }
-    previous.disabled = viewport.scrollLeft <= 1;
-    next.disabled = viewport.scrollLeft >= maxScroll - 1;
+    previous.disabled = !centeredLayout && viewport.scrollLeft <= 1;
+    next.disabled = !centeredLayout && viewport.scrollLeft >= maxScroll - 1;
+    if (centeredLayout) {
+      const active = nearestCard();
+      for (const card of viewport.children) card.classList.toggle('is-centered', card === active);
+    }
   };
   const move = direction => {
-    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    const step = centeredLayout ? second.offsetLeft - first.offsetLeft : second.getBoundingClientRect().left - first.getBoundingClientRect().left;
     viewport.scrollBy({left: step * direction});
   };
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
+  if (centeredLayout) {
+    const linkedCard = document.getElementById(location.hash.slice(1));
+    const middleCard = originalCards[Math.floor(originalCards.length / 2)];
+    centerCard(originalCards.includes(linkedCard) ? linkedCard : middleCard);
+    viewport.addEventListener('scrollend', () => {
+      const original = loopCopies.get(nearestCard());
+      if (!original) return;
+      viewport.classList.add('is-repositioning');
+      centerCard(original);
+      updateControls();
+      requestAnimationFrame(() => requestAnimationFrame(() => viewport.classList.remove('is-repositioning')));
+    });
+  }
   viewport.addEventListener('scroll', updateControls, {passive: true});
   window.addEventListener('resize', updateControls);
   updateControls();

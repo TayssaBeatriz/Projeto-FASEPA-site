@@ -540,7 +540,7 @@ const contents = {
       body('Além da sede em Belém, o Regimento Interno prevê a futura descentralização da escola, com a implantação progressiva de Subdireções Regionais e Núcleos Regionais Estratégicos (NREs) nas regiões de integração Guajará, Carajás e Baixo Amazonas.') +
       '<p><em>Em fase de planejamento e implantação gradual pela FASEPA.</em></p>',
       {id:'escola',soft:true}) +
-    section('Serviços e Fluxos', `<div class="cards cols-2">${[
+    section('Serviços e Fluxos', carousel('esepa-servicos-carrossel', 'Serviços da ESEPA', [
       ['formacao', 'Formação Continuada (NUFOP)', 'Planeja e oferta cursos, oficinas, seminários, fóruns e trilhas de formação inicial e continuada para os operadores do sistema socioeducativo.', 'Como participar', [
         ['Escolha o curso', 'Veja as turmas abertas, as datas e quem pode participar.'],
         ['Faça sua inscrição', 'Preencha o formulário on-line dentro do prazo.'],
@@ -562,7 +562,12 @@ const contents = {
         ['Envie seus comprovantes', 'Apresente a documentação exigida, como Currículo Lattes, ORCID e diplomas.'],
         ['Aguarde a validação', 'O NUFOP avalia o perfil conforme os critérios da escola, as regras de parcerias e convênios e eventuais exigências de credenciamento.']
       ]]
-    ].map(esepaFlow).join('')}</div>`, {id:'servicos-esepa'}) +
+    ].map(esepaFlow).concat(`<article class="card esepa-flow" id="acervo">
+      <h3>Acervo Digital e Memória</h3>
+      ${body('Espaço destinado a estudos, artigos científicos, relatórios de pesquisas concluídas e registros da memória da socioeducação no Pará.')}
+      ${body('Acervo em organização pelo NUPDAM.')}
+      ${esepaPending('Acessar acervo')}
+    </article>`), 'Serviço anterior', 'Próximo serviço'), {id:'servicos-esepa'}) +
     section('Oportunidades e Destaques Institucionais',
       '<h3>Seja Nosso Parceiro</h3>' +
       body('Universidades, escolas de governo, centros de pesquisa, órgãos do Sistema de Garantia de Direitos e organizações da sociedade civil podem propor termos de cooperação técnica, convênios, cursos e pesquisas conjuntas com a ESEPA.') +
@@ -608,9 +613,6 @@ const contents = {
       ['Decreto nº 3.186/2023', ''],
       ['Lei do SINASE (Lei nº 12.594/2012)', '', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12594.htm', 'Ver texto oficial']
     ])) + '</div></section>' +
-    section('Acervo Digital e Memória',
-      body('Espaço destinado a estudos, artigos científicos, relatórios de pesquisas concluídas e registros da memória da socioeducação no Pará.') +
-      body('Acervo em organização pelo NUPDAM.') + esepaPending('Acessar acervo'), {id:'acervo'}) +
     section('Plataformas Externas', body('Atalhos para ambientes formativos e normativos de referência. Os links abrem em uma nova aba.') + grid([
       ['Plataforma Indica / ENDICA', '', 'https://mooc.endica.unb.br/'],
       ['Escola Nacional de Socioeducação (ENS)', '', 'https://ens.cursos.endica.unb.br/'],
