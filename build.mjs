@@ -408,6 +408,12 @@ const esepaDocuments = items => `<div class="cards cols-2">${items.map(([title, 
   ${href ? link(action, href, 'button secondary') : '<span class="esepa-status">Em breve</span>'}
 </article>`).join('')}</div>`;
 
+const socioeducationalPolicyDocuments = section('Documentos e diretrizes da política socioeducativa', body('Consulte documentos que orientam a política de atendimento socioeducativo e as ações desenvolvidas pela FASEPA.') + esepaDocuments([
+  ['Projeto Político-Pedagógico Institucional (PPI)', 'Reúne as diretrizes pedagógicas e orientações para o atendimento socioeducativo da Fundação.', official + '/ppi/', 'Acessar o PPI'],
+  ['Plano Estadual de Atendimento Socioeducativo', 'Apresenta as diretrizes e os compromissos da política de atendimento socioeducativo do Pará.', official + '/plano-estadual-de-atendimento-socioeducativo/', 'Consultar o Plano Estadual'],
+  ['Legislação e normas do SINASE', 'Consulte leis, resoluções e demais normas da política socioeducativa.', page('esepa') + '#normas-esepa', 'Acessar legislação e normas']
+]), {id:'documentos-politica-socioeducativa'});
+
 const contents = {
   index: ['Início', `<section class="hero"><div class="wrap hero-inner"><p class="hero-prototype">Protótipo para validação</p><h1><img src="assets/fasepa.png" alt="FASEPA — Fundação de Atendimento Socioeducativo do Pará"></h1>${searchForm()}</div></section>` +
     section('Sobre a FASEPA', `<div class="split"><div>${body('A FASEPA coordena as ações de socioeducação no Pará, promovendo direitos, escolarização e acompanhamento para adolescentes, jovens e suas famílias. Saiba como atuamos, conheça nossa equipe gestora e veja como funciona a rede de atendimento no estado.')}${link('Conhecer a Fundação', page('fundacao'), 'button secondary')}</div><div class="emblem" aria-hidden="true"></div></div>`) +
@@ -489,11 +495,7 @@ const contents = {
       body('A Comissão SINASE atua na articulação e no acompanhamento de iniciativas relacionadas à implementação do Sistema Nacional de Atendimento Socioeducativo (SINASE), reunindo diferentes áreas e instituições em torno de temas da política socioeducativa.') +
       body('As informações sobre a atuação da Comissão, suas subcomissões e grupos de trabalho, incluindo a Central de Vagas e o atendimento pós-medida, serão publicadas após validação da coordenação.') +
       '<ul><li>Atuação da Comissão SINASE</li><li>Subcomissões e grupos de trabalho</li><li>Documentos e registros de atividades</li></ul>', {soft:true}) +
-    section('Documentos e diretrizes da política socioeducativa', body('Consulte documentos que orientam a política de atendimento socioeducativo e as ações desenvolvidas pela FASEPA.') + esepaDocuments([
-      ['Projeto Político-Pedagógico Institucional (PPI)', 'Reúne as diretrizes pedagógicas e orientações para o atendimento socioeducativo da Fundação.', official + '/ppi/', 'Acessar o PPI'],
-      ['Plano Estadual de Atendimento Socioeducativo', 'Apresenta as diretrizes e os compromissos da política de atendimento socioeducativo do Pará.', official + '/plano-estadual-de-atendimento-socioeducativo/', 'Consultar o Plano Estadual'],
-      ['Legislação e normas do SINASE', 'Consulte leis, resoluções e demais normas da política socioeducativa.', page('esepa') + '#normas-esepa', 'Acessar legislação e normas']
-    ]), {id:'documentos-politica-socioeducativa'}) +
+    socioeducationalPolicyDocuments +
     section('Relatórios e informações institucionais', esepaDocuments([
       ['Relatórios e documentos de gestão', 'Acesse os relatórios anuais e outros documentos institucionais da FASEPA.', page('transparencia') + '#governanca', 'Consultar relatórios e documentos de gestão'],
       ['Termos de cooperação e parcerias', 'Consulte os instrumentos de cooperação e as parcerias institucionais.', transparent + 'convenios/', 'Consultar parcerias e instrumentos de cooperação']
@@ -504,6 +506,13 @@ const contents = {
     section('Indicadores do atendimento socioeducativo',
       body('O painel reunirá dados sobre escolarização, cursos de qualificação profissional e oportunidades de estágio. As informações serão divulgadas de forma agrupada e sem identificação individual dos adolescentes, respeitando a proteção de dados e o sigilo.') +
       body('Painel em preparação.'), {soft:true})],
+  'politica-socioeducativa': ['Política Socioeducativa',
+    intro('Política Socioeducativa', 'Conheça as diretrizes que orientam o atendimento socioeducativo no Pará e consulte os documentos de referência da FASEPA.') +
+    socioeducationalPolicyDocuments +
+    section('Rede de atendimento socioeducativo', grid([
+      ['Unidades de Atendimento Socioeducativo', 'Conheça a rede estadual e as modalidades de atendimento.', page('unidades')],
+      ['Indicadores e experiências', 'Consulte informações sobre ações e resultados do atendimento.', page('indicadores-experiencias')]
+    ],2), {soft:true})],
   unidades: ['Unidades de Atendimento Socioeducativo', intro('Unidades de Atendimento Socioeducativo','Conheça a rede estadual de atendimento e encontre informações para famílias e visitantes.') +
     section('O que é uma UASE?',body('As Unidades de Atendimento Socioeducativo integram a rede estadual de atendimento socioeducativo no Pará.')+`<p>${link('Consultar o mapa oficial das unidades',official+'/unidades-de-atendimento-socioeducativo-no-para/','button')}</p>`) +
     section('Como funciona o atendimento',uaseOrganogram,{id:'como-funciona-atendimento',soft:true}) +
@@ -767,7 +776,7 @@ const menuGroups = [
     ['Quem Somos', page('fundacao')],
     ['Estrutura Organizacional', page('estrutura')],
     ['Unidades de Atendimento Socioeducativo (UASE)', page('unidades')],
-    ['Política Socioeducativa', page('gabinete') + '#documentos-politica-socioeducativa'],
+    ['Política Socioeducativa', page('politica-socioeducativa')],
     ['Acervo Técnico', page('esepa') + '#acervo'],
     ['Indicadores e Experiências', page('indicadores-experiencias')],
     ['Legislação Socioeducativa', page('fundacao') + '#legislacao-socioeducativa'],
