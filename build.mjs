@@ -493,7 +493,7 @@ const contents = {
       ['Projeto Político-Pedagógico Institucional (PPI)', 'Reúne as diretrizes pedagógicas e orientações para o atendimento socioeducativo da Fundação.', official + '/ppi/', 'Acessar o PPI'],
       ['Plano Estadual de Atendimento Socioeducativo', 'Apresenta as diretrizes e os compromissos da política de atendimento socioeducativo do Pará.', official + '/plano-estadual-de-atendimento-socioeducativo/', 'Consultar o Plano Estadual'],
       ['Legislação e normas do SINASE', 'Consulte leis, resoluções e demais normas da política socioeducativa.', page('esepa') + '#normas-esepa', 'Acessar legislação e normas']
-    ])) +
+    ]), {id:'documentos-politica-socioeducativa'}) +
     section('Relatórios e informações institucionais', esepaDocuments([
       ['Relatórios e documentos de gestão', 'Acesse os relatórios anuais e outros documentos institucionais da FASEPA.', page('transparencia') + '#governanca', 'Consultar relatórios e documentos de gestão'],
       ['Termos de cooperação e parcerias', 'Consulte os instrumentos de cooperação e as parcerias institucionais.', transparent + 'convenios/', 'Consultar parcerias e instrumentos de cooperação']
@@ -767,7 +767,7 @@ const menuGroups = [
     ['Quem Somos', page('fundacao')],
     ['Estrutura Organizacional', page('estrutura')],
     ['Unidades de Atendimento Socioeducativo (UASE)', page('unidades')],
-    ['Política Socioeducativa', page('unidades') + '#como-funciona-atendimento'],
+    ['Política Socioeducativa', page('gabinete') + '#documentos-politica-socioeducativa'],
     ['Acervo Técnico', page('esepa') + '#acervo'],
     ['Indicadores e Experiências', page('indicadores-experiencias')],
     ['Legislação Socioeducativa', page('fundacao') + '#legislacao-socioeducativa'],
