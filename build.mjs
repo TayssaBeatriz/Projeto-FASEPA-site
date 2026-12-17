@@ -400,6 +400,12 @@ const esepaActions = [
   'Inscrever-se em Curso', 'Submeter Pesquisa Científica', 'Solicitar Estágio Curricular ou Extensão', 'Cadastrar-se como Facilitador'
 ];
 const esepaPending = label => `<button class="button esepa-pending" type="button" disabled>${esc(label)} — Em breve</button>`;
+const esepaExpandable = (id, title, subtitle, content, soft = false) => `<section class="section${soft ? ' soft' : ''}" id="${id}"><div class="wrap">
+  <details class="card esepa-structure">
+    <summary><h2>${esc(title)}</h2><span class="esepa-structure-subtitle">${esc(subtitle)}</span></summary>
+    <div class="esepa-structure-content">${content}</div>
+  </details>
+</div></section>`;
 const esepaFlow = ([id, title, description, instructions, steps]) => `<article class="card esepa-flow" id="${id}">
   <h3>${esc(title)}</h3>${body(description)}
   <div class="esepa-flow-actions">
@@ -567,26 +573,20 @@ const contents = {
         ['Projeto Político-Pedagógico (PPP)', 'Construção coletiva com participação dos setores e da comunidade socioeducativa.'],
         ['Cooperação Técnica com o TJPA', 'Articulação formativa voltada a práticas restaurativas e à resolução pacífica de conflitos. Consulte o extrato do Acordo nº 057/2024-TJPA.', 'https://www.ioepa.com.br/arquivos/2024/2024.10.04.DOE.pdf#page=112', 'Ver extrato em PDF']
       ]), {id:'oportunidades-esepa'}) +
-    `<section class="section soft" id="nucleos-esepa"><div class="wrap">
-      <details class="card esepa-structure">
-        <summary>
-          <h2>Estrutura Técnico-Operativa</h2>
-          <span class="esepa-structure-subtitle">Núcleos e Secretaria responsáveis pela gestão pedagógica, científica, documental e administrativa.</span>
-        </summary>
-        ${grid([
+    esepaExpandable('nucleos-esepa', 'Estrutura Técnico-Operativa',
+      'Núcleos e Secretaria responsáveis pela gestão pedagógica, científica, documental e administrativa.', grid([
           ['NUFOP — Núcleo de Formação e Pluridiversidade', 'Organiza e executa a formação continuada, os planos de curso, a seleção e o banco de docentes e a avaliação das ações formativas. Atua com o GAEP nas temáticas de sexo, raça, credo, anticapacitismo e identidade de gênero na socioeducação amazônica.'],
           ['NPE — Núcleo de Estudos, Pesquisa e Estágios', 'Coordena a autorização e o acompanhamento de pesquisas, estágios e extensão. Apoia a articulação editorial e a proposição de Comitê de Ética em Pesquisa (CEP/CONEP).'],
           ['NUPDAM — Núcleo de Publicação, Documentação, Acervos e Memória', 'Cuida de publicações conforme as normas ABNT, do acervo, da hemeroteca digital e da memória institucional. Atua com a SECAD na certificação, nos históricos e na validação de comprovantes de capacitação.'],
           ['SECAD — Secretaria Administrativa', 'Presta apoio técnico, operacional e logístico, organiza o atendimento, controla documentos e processos internos, recebe requerimentos e acompanha a certificação e a diplomação com o NUPDAM.']
-        ], 2)}
-      </details>
-    </div></section>` +
-    section('Legislação e Regimento Interno', body('Consulte e baixe os marcos normativos que fundamentam a ESEPA.') + esepaDocuments([
+        ], 2), true) +
+    esepaExpandable('legislacao-esepa', 'Legislação e Regimento Interno', 'Consulte e baixe os marcos normativos que fundamentam a ESEPA.', esepaDocuments([
       ['Regimento Interno da ESEPA (Resolução nº 001/2026)', 'Organização interna, competências dos núcleos e funcionamento da escola.', official+'/wp-content/uploads/2026/02/Regimento-Interno-Escola-da-Socioeducacao.pdf', 'Baixar PDF'],
       ['Decreto Estadual nº 4.421/2025', 'Institui a ESEPA no âmbito da FASEPA.', 'https://bancodeleis.alepa.pa.gov.br/arquivos/lei4421_2025_39685.pdf', 'Baixar PDF'],
       ['Decreto do Comitê Gestor da ESEPA', 'Consulte o ato de nomeação dos integrantes do Comitê Gestor no Diário Oficial.', 'https://www.ioepa.com.br/pages/2025/2025.03.18.DOE.pdf#page=4', 'Baixar PDF']
-    ]), {id:'legislacao-esepa',soft:true}) +
-    section('Modelos de Requerimentos em PDF para Protocolo',
+    ]), true) +
+    esepaExpandable('requerimentos-esepa', 'Modelos de Requerimentos em PDF para Protocolo',
+      'Encontre modelos para solicitações, parcerias e entrega de resultados de pesquisa.',
       '<h3>Requerimentos e solicitações do público externo e servidores</h3>' + esepaDocuments([
         ['Requerimento de Autorização de Pesquisa Científica (NPE)', 'Modelo para solicitar autorização de pesquisa em meio fechado ou aberto, reunindo dados do pesquisador, do projeto e da instituição de ensino.'],
         ['Modelo de Carta ao Juiz da Comarca (NPE)', 'Minuta para pesquisas com adolescentes como público-alvo ou que envolvam acesso a dados sigilosos.'],
@@ -600,14 +600,15 @@ const contents = {
       ]) +
       '<h3 class="esepa-subheading">Entrega de resultado e devolutiva de pesquisa</h3>' + esepaDocuments([
         ['Termo de Entrega de Pesquisa e Devolutiva (NPE / SECAD / NUPDAM)', 'Registro para enviar a versão final do estudo ao acervo e agendar a devolutiva institucional.']
-      ]), {id:'requerimentos-esepa'}) +
-    section('Normas de Referência do Sistema Socioeducativo', esepaDocuments([
+      ])) +
+    esepaExpandable('normas-esepa', 'Normas de Referência do Sistema Socioeducativo',
+      'Consulte leis, resoluções e outros atos de referência para o atendimento socioeducativo.', esepaDocuments([
       ['Resolução do CONANDA (nº 244/2024)', '', 'https://www.in.gov.br/en/web/dou/-/resolucao-n-244-de-26-de-fevereiro-de-2024-546835277', 'Ver texto oficial'],
       ['Resolução do CONANDA (nº 119/2006)', '', 'https://portal.angra.rj.gov.br/downloads/SAS/sinase/resolucao_conanda_n119_2006_sinase.pdf', 'Ver texto oficial'],
       ['Portaria nº 549/2023', ''],
       ['Decreto nº 3.186/2023', ''],
       ['Lei do SINASE (Lei nº 12.594/2012)', '', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12594.htm', 'Ver texto oficial']
-    ]), {id:'normas-esepa',soft:true}) +
+    ]), true) +
     section('Acervo Digital e Memória',
       body('Espaço destinado a estudos, artigos científicos, relatórios de pesquisas concluídas e registros da memória da socioeducação no Pará.') +
       body('Acervo em organização pelo NUPDAM.') + esepaPending('Acessar acervo'), {id:'acervo'}) +

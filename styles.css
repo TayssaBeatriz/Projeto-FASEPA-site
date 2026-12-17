@@ -401,7 +401,7 @@ p, address { max-width: 75ch; }
 .esepa-structure summary { padding: 1.6rem; }
 .esepa-structure summary h2 { display: inline; margin: 0; }
 .esepa-structure-subtitle { display: block; margin-top: .5rem; color: var(--muted); }
-.esepa-structure > .cards { margin-inline: 1.6rem; }
+.esepa-structure-content { padding: 0 1.6rem .6rem; }
 .esepa-flow .process-flow { grid-template-columns: minmax(0,1fr); }
 .esepa-flow .process-flow li:not(:last-child)::after { content: "↓"; left: calc(50% - .8rem); top: calc(100% + 2px); transform: none; }
 .glossary { display: grid; grid-template-columns: max-content 1fr; gap: .55rem 1.25rem; }
