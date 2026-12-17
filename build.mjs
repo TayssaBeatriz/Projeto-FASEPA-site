@@ -685,14 +685,15 @@ const contents = {
       ['Pedidos de informação','Se o dado não estiver publicado, consulte o Serviço de Informação ao Cidadão.',official+'/sic/']
     ],true) +
     section('Termos em linguagem simples',`<dl class="glossary"><dt>Receita</dt><dd>Recursos que ingressam nos cofres públicos.</dd><dt>Despesa</dt><dd>Gasto público registrado para manter serviços ou executar ações.</dd><dt>Licitação</dt><dd>Processo de seleção para compras e contratações públicas.</dd></dl><p>${link('Consultar perguntas frequentes da Transparência',faq,'button secondary')}</p>`,{id:'termos-transparencia',className:'resource-section'})],
-  'carta-de-servicos': ['Carta de Serviços',
-    intro('Carta de Serviços','Encontre o canal adequado para consultar processos, registrar manifestações ou solicitar informações públicas.',link('Abrir Carta de Serviços ao Usuário (PDF)',carta,'button secondary')) +
+  'carta-de-servicos': ['Serviços',
+    intro('Serviços','Encontre o canal adequado para consultar processos, registrar manifestações ou solicitar informações públicas.',link('Abrir Carta de Serviços ao Usuário (PDF)',carta,'button secondary')) +
     resourceSection('servicos-ao-cidadao','Serviços ao cidadão',[
-      ['Protocolo','Veja como encaminhar documentos e acompanhar seu processo.',page('protocolo')],
+      ['Carta de Serviços ao Usuário','Consulte a carta oficial de serviços da FASEPA em PDF.',carta],
+      ['Apoio às Atividades Acadêmicas','Consulte os serviços e orientações da Escola da Socioeducação.',page('esepa')],
+      ['Famílias e Visitantes','Encontre orientações para familiares e visitantes das unidades.',page('unidades')+'#familias'],
+      ['Concursos Públicos e Processos Seletivos','Consulte editais, resultados e orientações de ingresso.',page('concursos-pss')],
       ['Ouvidoria','Saiba como registrar sugestões, reclamações, denúncias ou elogios.',page('ouvidoria')],
-      ['Acesso à informação','Consulte as orientações do Serviço de Informação ao Cidadão.',official+'/sic/'],
-      ['Atendimento socioeducativo','Encontre informações sobre unidades, modalidades e visitas.',page('unidades')],
-      ['Formação e pesquisa','Consulte os serviços e orientações da Escola da Socioeducação.',page('esepa')]
+      ['Protocolo','Veja como encaminhar documentos e acompanhar seu processo.',page('protocolo')]
     ],true)],
   noticias: ['Notícias',newsDesk +
     section('Comunicados oficiais', body('Consulte os canais de publicação de atos e orientações da FASEPA.') + grid([
