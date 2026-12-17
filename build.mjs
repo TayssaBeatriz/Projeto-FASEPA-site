@@ -703,14 +703,14 @@ const contents = {
       ['Formulários','Encontre modelos para solicitações internas.'],
       ['Portarias','Consulte atos e normas de interesse do servidor.',transparent+'legislacao-e-atos-normativos/'],
       ['Papel timbrado e modelos','Localize modelos de documentos institucionais.'],
-      ['GDAS','Consulte orientações sobre avaliação de desempenho.',gdas],
+      ['GDAS - Gratificação de desempenho de atividade socioeducativa','Consulte orientações sobre avaliação de desempenho.',gdas],
       ['Remoção','Consulte orientações sobre pedidos de remoção.',official+'/pedido-de-remocao-de-servidores/'],
       ['Diárias e passagens','Veja orientações sobre deslocamentos a serviço.',travelManual],
       ['Plantões das unidades','Acesse o modelo de escala de plantão em Excel.',shiftTemplate],
       ['Saúde e Telessaúde IASEP','Encontre canais de atendimento em saúde.',official+'/aplicativo-telessaude-iasep/'],
       ['Rede de Descontos','Consulte os descontos disponíveis para servidores estaduais.','https://www.seplad.pa.gov.br/rede-de-descontos/']
     ].map(([title,description,href = staff])=>[title,description,href]),4)) +
-    section('Rotina do servidor',grid([['GDAS','Consulte as regras e os processos de avaliação.',gdas],['Diárias e passagens','Veja as orientações de trabalho.',travelManual],['Plantão das unidades','Acesse o modelo de escala de plantão em Excel.',shiftTemplate]]),{id:'rotina-servidor',soft:true}) +
+    section('Rotina do servidor',grid([['GDAS - Gratificação de desempenho de atividade socioeducativa','Consulte as regras e os processos de avaliação.',gdas],['Diárias e passagens','Veja as orientações de trabalho.',travelManual],['Plantão das unidades','Acesse o modelo de escala de plantão em Excel.',shiftTemplate]]),{id:'rotina-servidor',soft:true}) +
     section('Documentos e normas',grid([['Documentos e normas','Consulte as publicações e orientações de trabalho.',staff],['Políticas e apoio','Acesse os recursos institucionais de apoio ao servidor.',staff]],2))],
   transparencia: ['Portal da Transparência',intro('Portal da Transparência','Consulte os dados públicos sobre governança, orçamento, contratações e gestão de pessoas.') +
     section('Prestação de contas, gestão e governança',grid([
