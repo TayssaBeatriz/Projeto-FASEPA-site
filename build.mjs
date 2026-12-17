@@ -646,7 +646,7 @@ const contents = {
     sectionLinks('Seções de documentos do servidor',[['Formulários','formularios'],['Portarias','portarias'],['Legislação e normas','legislacao-normas']]) +
     resourceSection('formularios','Formulários',[
       ['Requerimentos e documentos','Filtre as orientações e os canais de Protocolo pelo seu perfil.',page('protocolo')+'#requerimentos-protocolo'],
-      ['Movimentação de servidores','Consulte os formulários e orientações oficiais sobre movimentação.',official+'/pedido-de-remocao-de-servidores/'],
+      ['Remoção de servidor','Consulte os formulários e orientações oficiais sobre movimentação.',official+'/pedido-de-remocao-de-servidores/'],
       ['Diárias e passagens','Acesse os recursos de orientação para deslocamentos a serviço.',staff]
     ],true) +
     resourceSection('portarias','Portarias',[
