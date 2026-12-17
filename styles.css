@@ -398,6 +398,8 @@ p, address { max-width: 75ch; }
 .esepa-status { color: var(--muted); font-weight: 600; }
 .esepa-subheading { margin-top: 1.6rem; }
 .card.esepa-structure { padding: 0; border: 2px solid #242424; box-shadow: 4px 5px 0 #242424; }
+.esepa-structure[id] { scroll-margin-top: 10rem; }
+.esepa-expandable-group { display: grid; gap: 1rem; }
 .esepa-structure summary { padding: 1.6rem; }
 .esepa-structure summary h2 { display: inline; margin: 0; }
 .esepa-structure-subtitle { display: block; margin-top: .5rem; color: var(--muted); }
