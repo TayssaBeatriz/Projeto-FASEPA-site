@@ -717,7 +717,7 @@ const contents = {
         <h3>Política de Estímulo à Comunicação Não Violenta (CNV)</h3>
         <p>Portaria nº 1.152/GAB/FASEPA (em breve)</p>
         <div class="section-nav">
-          ${link('Cartilha de CNV (PDF)', official + '/wp-content/uploads/2025/12/Cartilha-CNV-NGP_20251211_172434_0000.pdf', 'button')}
+          ${link('Cartilha de CNV (PDF) (em breve)', official + '/wp-content/uploads/2025/12/Cartilha-CNV-NGP_20251211_172434_0000.pdf', 'button')}
         </div>
       </article>
       <article class="card">
