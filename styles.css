@@ -178,8 +178,9 @@ p, address { max-width: 75ch; }
 }
 #licitacoes-contratos { scroll-margin-top: 10rem; }
 @media (min-width: 761px) {
-  #licitacoes-contratos .finance-group { grid-column: span 3; }
-  #licitacoes-contratos .finance-group h3 { min-height: 0; }
+  :is(#licitacoes-contratos, #governanca, #acesso-informacao) .finance-group { grid-column: span 3; }
+  :is(#licitacoes-contratos, #governanca, #acesso-informacao) .finance-group h3 { min-height: 0; }
+  #governanca .finance-group:nth-child(2) .finance-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; }
 }
 #familias-visitantes .cards { grid-auto-rows: 1fr; align-items: stretch; }
 #servicos-ao-cidadao .cards { grid-template-columns: repeat(12, minmax(0, 1fr)); }
@@ -281,7 +282,7 @@ p, address { max-width: 75ch; }
 .process { display: flex; align-items: start; gap: 1rem 2rem; justify-content: space-between; flex-wrap: wrap; }
 #consulte-seu-processo { text-align: center; }
 #assessoria-comunicacao { text-align: center; }
-:is(#comunicados-oficiais, #assessoria-comunicacao) { scroll-margin-top: 10rem; }
+:is(#comunicados-oficiais, #notas-de-pesar, #assessoria-comunicacao) { scroll-margin-top: 10rem; }
 #consulte-seu-processo .process { flex-direction: column; align-items: center; }
 #consulte-seu-processo .process p { margin-bottom: 0; }
 .protocol-page main { --soft: #f2f2f2; --muted: #505050; --line: #d6d6d6; color: #242424; }
@@ -584,9 +585,21 @@ address { font-style: normal; }
 .results li { padding-block: .75rem; border-bottom: 1px solid var(--line); }
 .uase-privacy-note { padding: 1.5rem 0; background: #fff; color: var(--muted); font-size: .85rem; }
 .uase-privacy-note p { max-width: none; margin-block: 0; }
-.site-footer { padding: 3rem 0; background: #34363c; color: white; text-align: center; }
-.site-footer img { width: 8rem; margin: 0 auto 1rem; }
-.site-footer p { margin-inline: auto; }
+.site-footer { padding: 3rem 0; background: #34363c; color: white; }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .8fr) minmax(0, 1.1fr); gap: 2rem; align-items: start; }
+.site-footer img { width: 10rem; margin: 0 0 1rem; }
+.site-footer h2 { margin: 0 0 .9rem; font-size: 1rem; line-height: 1.35; }
+.site-footer p, .site-footer address { font-size: .9rem; margin: 0 0 .65rem; font-style: normal; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+.site-footer nav a { font-size: .9rem; text-decoration: none; }
+.site-footer nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.footer-social { display: flex; gap: .7rem; align-items: center; margin-top: 1.15rem; }
+.footer-social > :is(a, span) { display: grid; place-items: center; width: 2.35rem; height: 2.35rem; border: 1px solid #fff; border-radius: 50%; color: #fff; }
+.footer-social > a:hover { background: #ffffff1f; }
+.footer-social > span { opacity: .55; }
+.footer-social svg { width: 1.3rem; height: 1.3rem; }
+@media (max-width: 900px) { .footer-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 540px) { .footer-grid { grid-template-columns: minmax(0,1fr); gap: 1.5rem; } }
 @media (max-width: 880px) {
   html.drawer-open { overflow: hidden; }
   .site-header.has-drawer .header-inner { min-height: 4.4rem; flex-wrap: nowrap; }

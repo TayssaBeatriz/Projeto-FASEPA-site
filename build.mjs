@@ -124,16 +124,16 @@ const editorialStory = (index, variant = 'brief') => {
   </article>`;
 };
 const newsDesk = `<div class="news-portal">
-  <div class="news-masthead"><div class="wrap"><h1>Notícias da FASEPA</h1><p>Publicações sobre socioeducação, formação e serviços.</p></div></div>
+  <div class="news-masthead"><div class="wrap"><h1>Notícias e Imprensa</h1><p>Publicações sobre socioeducação, formação e serviços.</p></div></div>
   <nav class="news-nav" aria-label="Seções do portal de notícias"><div class="wrap">
-    ${[['Destaques','#manchetes'],['Mais notícias','#destaques-noticias'],['Educação e formação','#educacao-formacao'],['Servidores e socioeducação','#servidores-socioeducacao']].map(([title, href])=>link(title, href)).join('')}
+    ${[['Notícias','#manchetes'],['Notas e Comunicados Oficiais','#comunicados-oficiais'],['Notas de Pesar','#notas-de-pesar'],['Sala de Imprensa','#assessoria-comunicacao']].map(([title, href])=>link(title, href)).join('')}
   </div></nav>
-  <section class="section news-front" id="manchetes"><div class="wrap editorial-grid">
+  <section class="section news-front" id="manchetes"><div class="wrap"><h2>Notícias</h2></div><div class="wrap editorial-grid">
     <section class="editorial-main"><h2>Manchete</h2>${editorialStory(0, 'lead')}</section>
     <section class="editorial-side"><h2>Em destaque</h2>${editorialStory(2, 'spotlight')}${editorialStory(3)}</section>
     <section class="editorial-recent"><h2>Últimas publicações</h2>${[1,2,3,4,5].map(i=>editorialStory(i)).join('')}</section>
   </div></section>
-  ${section('Mais notícias',newsCarousel + `<p class="section-end">${link('Abrir arquivo de notícias',newsPortal,'button secondary')}</p>`,{className:'news-strip',id:'destaques-noticias'})}
+  ${section('Mais notícias',newsCarousel + `<p class="section-end">${link('Ver todas as notícias',newsPortal,'button secondary')}</p>`,{className:'news-strip',id:'destaques-noticias'})}
   <div class="wrap editorial-topics">
     <section id="educacao-formacao"><h2>Educação e formação</h2>${[1,3,5].map(i=>editorialStory(i)).join('')}</section>
     <section id="servidores-socioeducacao"><h2>Servidores e socioeducação</h2>${[0,2,4].map(i=>editorialStory(i)).join('')}</section>
@@ -169,12 +169,13 @@ const protocolLookup = `<form class="protocol-lookup" action="${pae}" target="_b
 const protocolRequests = [
   ['servidores', 'Requerimento RH', 'Solicitações e formulários para servidores da Fundação.', ['Consultar formulários', staff], ['Documentos', official + '/pedido-de-remocao-de-servidores/']],
   ['ex-servidores', 'Certidão de tempo de serviço', 'Confirme com o Protocolo como solicitar a certidão e quais documentos apresentar.', ['Solicitar orientação', 'mailto:protocolo@fasepa.pa.gov.br'], ['Documentos', '#atendimento-protocolo']],
+  ['estagiarios', 'Requerimento para estagiários', 'Consulte as orientações para estágio curricular ou extensão e os documentos necessários.', ['Consultar orientações', page('esepa') + '#estagio-esepa'], ['Documentos', page('esepa') + '#requerimentos-esepa']],
   ['cidadaos', 'Requerimento para cidadãos e familiares', 'Saiba como encaminhar uma solicitação ou pedir acesso a informações.', ['Abrir canal de solicitação', official + '/sic/'], ['Documentos', carta]],
   ['empresas', 'Requerimento para empresas e fornecedores', 'Use o contato do Protocolo para confirmar o encaminhamento do pedido.', ['Consultar o Protocolo', 'mailto:protocolo@fasepa.pa.gov.br'], ['Documentos', page('transparencia') + '#orcamento']]
 ];
 const protocolRequestPanel = `<div class="request-panel" data-request-panel>
   <div class="request-filters" role="group" aria-label="Filtrar requerimentos por público" hidden>
-    ${[['todos','Todos'],['servidores','Servidores'],['ex-servidores','Ex-servidores'],['cidadaos','Cidadãos e familiares'],['empresas','Empresas e fornecedores']].map(([key,label])=>`<button class="button" type="button" data-request-filter="${key}" aria-pressed="${key==='todos'}">${label}</button>`).join('')}
+    ${[['todos','Todos'],['servidores','Servidores'],['ex-servidores','Ex-servidores'],['estagiarios','Estagiários'],['cidadaos','Cidadãos e familiares'],['empresas','Empresas e fornecedores']].map(([key,label])=>`<button class="button" type="button" data-request-filter="${key}" aria-pressed="${key==='todos'}">${label}</button>`).join('')}
   </div>
   <div class="cards cols-2">
     ${protocolRequests.map(([key,title,description,primary,documents])=>`<article class="card request-card" data-request-type="${key}">
@@ -744,12 +745,15 @@ const contents = {
       ['Protocolo','Veja como encaminhar documentos e acompanhar seu processo.',page('protocolo')],
       ['Perguntas Frequentes','Encontre respostas para as dúvidas mais comuns sobre os serviços da FASEPA.',faq]
     ],true)],
-  noticias: ['Notícias',newsDesk +
-    section('Comunicados oficiais', body('Consulte os canais de publicação de atos e orientações da FASEPA.') + grid([
-      ['Atos administrativos', 'Consulte portarias e outros atos publicados pela Fundação.', transparent+'atos-administrativos/'],
-      ['Comunicados do servidor', 'Consulte as publicações e orientações do Portal do Servidor.', staff]
-    ],2), {id:'comunicados-oficiais',soft:true}) +
-    section('Sala de imprensa',link('Fale com a Assessoria de Comunicação',ascom,'button'),{id:'assessoria-comunicacao'})],
+  noticias: ['Notícias e Imprensa',newsDesk +
+    section('Notas e Comunicados Oficiais', body('Esclarecimentos, notas oficiais da Presidência, avisos à sociedade e comunicados institucionais.') +
+      link('Ver publicações da FASEPA', newsPortal, 'button'), {id:'comunicados-oficiais',soft:true}) +
+    section('Notas de Pesar', body('Publicação respeitosa de notas de falecimento.'), {id:'notas-de-pesar'}) +
+    section('Sala de Imprensa', financeGroups([
+      ['Fale com a Assessoria de Comunicação', 'Acesse o canal institucional da ASCOM.', [['Fale com a ASCOM', official + '/fale-com-a-ascom/']]],
+      ['Releases e Press Kit para Download', 'Materiais de imprensa para consulta e download.', [['Em breve', null]]],
+      ['Dicionário de Siglas', 'Siglas usadas pela Fundação e pela rede de atendimento socioeducativo.', [['Consultar dicionário', page('fundacao')+'#siglas']]]
+    ]), {id:'assessoria-comunicacao',soft:true})],
   servidor: ['Servidor',intro('Servidor','Serviços, orientações e documentos para servidores da FASEPA.') +
     section('Acesso rápido',grid([
       ['Contracheque e Cédula C','Consulte seus comprovantes de rendimentos.','https://www.portaldoservidor.pa.gov.br/'],
@@ -785,10 +789,7 @@ const contents = {
       </article>
     </div>`, {id:'politicas-apoio',soft:true})],
   transparencia: ['Portal da Transparência',intro('Portal da Transparência','Consulte os dados públicos sobre governança, orçamento, contratações e gestão de pessoas.') +
-    section('Prestação de contas, gestão e governança',grid([
-      ['Relatório de desempenho de gestão','Consulte os relatórios institucionais.',transparent],['Prestação de contas','Prestações anuais e auditorias externas.',transparent+'prestacao-de-contas-anuais-e-auditorias-externas/'],['Balanço geral','Demonstrações contábeis.',transparent],['Estrutura organizacional','Áreas e setores da Fundação.',page('estrutura')],['Gestão de pessoas','Informações sobre pessoal.',transparent]
-    ],3),{id:'governanca'}) +
-    '<section class="section soft" aria-label="Informações financeiras e contratações"><div class="wrap esepa-expandable-group">' +
+    '<section class="section soft" aria-label="Informações financeiras, contratações e gestão"><div class="wrap esepa-expandable-group">' +
     esepaExpandable('orcamento', 'Receita, Despesa e Orçamento', 'Consulte receitas, despesas, remuneração e instrumentos de planejamento orçamentário.', financeGroups([
       ['Receitas Públicas', 'Consulte as receitas públicas da Fundação.', [['Consultar receitas', transparent + 'receitas/']]],
       ['Execução Orçamentária e Financeira', 'Empenhos, liquidações e pagamentos.', [['Consultar despesas', 'https://www.sistemas.pa.gov.br/portaltransparencia/despesas/publicas']]],
@@ -801,13 +802,26 @@ const contents = {
       ['PAC - Plano de Contratações Anuais', 'Consulte o planejamento anual de contratações.', [['Consultar PAC', transparent]]],
       ['Contratos', 'Contratos, termos aditivos e portarias de fiscais.', [['Consultar contratos', official + '/contratos/'], ['Portal de fiscal de contrato (em breve)', null]]],
       ['Convênios', 'Consulte os convênios da Fundação.', [['Consultar convênios', transparent + 'convenios/']]]
-    ])) + '</div></section>' +
-    section('Relatórios fiscais e patrimônio', grid([
-      ['Relatório de Gestão Fiscal','Consulte os demonstrativos de gestão fiscal.'],
-      ['RREO','Acesse o relatório resumido da execução orçamentária.'],
-      ['Patrimônio','Consulte as informações sobre bens públicos.']
-    ].map(([title,description])=>[title,description,transparent]),3)) +
-    section('Acesso à informação',grid([['Perguntas frequentes','Entenda como consultar dados públicos.',faq],['SIC','Conheça os canais para solicitar informações.',transparent]],2),{id:'acesso-informacao'})],
+    ])) +
+    esepaExpandable('governanca', 'Gestão, Contas e Patrimônio', 'Consulte relatórios de gestão, demonstrativos fiscais, bens públicos e auditorias externas.', financeGroups([
+      ['Relatório de Desempenho de Gestão e Prestação de Contas', 'Acompanhe os relatórios institucionais e os resultados da gestão.', [['Consultar relatórios de gestão', transparent + 'relatorio-de-desempenho-de-gestao/']]],
+      ['Demonstrativos Fiscais', 'Consulte os documentos de gestão fiscal e execução orçamentária.', [
+        ['RGF - Relatório de Gestão Fiscal', transparent + 'relatorio-de-gestao-fiscal-rgf/'],
+        ['RREO - Relatório Resumido de Execução Orçamentária', transparent + 'relatorio-resumido-de-execucao-orcamentaria-rreo/'],
+        ['Balancete Financeiro Mensal', transparent + 'balancete-financeiro/'],
+        ['Balanço Geral', transparent + 'balanco-geral/']
+      ]],
+      ['Patrimônio', 'Consulte as relações de bens públicos da Fundação.', [
+        ['Bens Móveis', transparent + 'relacao-do-patrimonio-publico-moveis/'],
+        ['Bens Imóveis', transparent + 'relacao-do-patrimonio-publico-imoveis/'],
+        ['Frota Oficial (pendente)', null]
+      ]],
+      ['Auditorias Externas', 'Acesse as prestações de contas anuais e auditorias externas.', [['Consultar auditorias externas', transparent + 'prestacao-de-contas-anuais-e-auditorias-externas/']]]
+    ])) +
+    esepaExpandable('acesso-informacao', 'Acesso à Informação', 'Consulte a regulamentação da Lei de Acesso à Informação e os canais de atendimento do SIC.', financeGroups([
+      ['Regulamentação da LAI', 'Normas federais e estaduais aplicáveis.', [['Consultar regulamentação', official + '/regulamentacao-da-lei-de-acesso-a-informacao/']]],
+      ['SIC - Serviço de Informação ao Cidadão', 'Solicite informações públicas e acompanhe pedidos.', [['Acessar SIC', official + '/sic/']]]
+    ])) + '</div></section>'],
   ouvidoria: ['Ouvidoria',intro('Ouvidoria','Envie manifestações sobre os serviços da FASEPA ou consulte os canais de atendimento.') +
     section('Como podemos ajudar?',grid([['Reclamação, denúncia, elogio ou sugestão','Consulte o canal de manifestação do Estado.',staff],['Informação pública','Solicite acesso a informações públicas da Fundação.',transparent],['Contatos da FASEPA','Encontre os canais institucionais.',page('fale-conosco')]])) +
     section('Passo a passo', ombudsmanFlow + link('Acessar orientações sobre o SIGO',staff,'button'), {id:'passo-a-passo-ouvidoria',soft:true}) +
@@ -848,8 +862,9 @@ const menuGroups = [
   ]],
   ['Notícias e imprensa', 'noticias', [
     ['Notícias', page('noticias')],
-    ['Comunicados oficiais', page('noticias') + '#comunicados-oficiais'],
-    ['Sala de imprensa', page('noticias') + '#assessoria-comunicacao']
+    ['Notas e Comunicados Oficiais', page('noticias') + '#comunicados-oficiais'],
+    ['Notas de Pesar', page('noticias') + '#notas-de-pesar'],
+    ['Sala de Imprensa', page('noticias') + '#assessoria-comunicacao']
   ]]
 ];
 const dropdown = ([title,key,items], slug) => `<li><details class="nav-dropdown"><summary${key===slug?' class="nav-current"':''}>${esc(title)}</summary><ul>${items.map(([label,href,style])=>`<li>${!href ? `<button class="${style}" type="button" disabled>${esc(label)}</button>` : href===page(slug) ? navLink(label,slug,slug) : link(label,href,style)}</li>`).join('')}</ul></details></li>`;
@@ -876,7 +891,32 @@ ${menuGroups.map(([title,key,items])=>items ? dropdown([title,key,items],slug) :
 function navLink(title, key, slug) {
   return `<a href="${page(key)}"${key===slug?' aria-current="page"':''}>${esc(title)}</a>`;
 }
-const footer = `<footer class="site-footer"><div class="wrap"><a href="index.html"><img src="assets/fasepa.png" alt="FASEPA, início"></a><p>Fundação de Atendimento Socioeducativo do Pará</p><p>${link('Fale conosco', page('fale-conosco'))}</p></div></footer>`;
+const footerLinks = (items) => `<ul>${items.map(([label,href])=>`<li>${link(label,href)}</li>`).join('')}</ul>`;
+const socialIcons = {
+  Instagram: '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.7" r="1.1" fill="currentColor"/>',
+  Facebook: '<path fill="currentColor" d="M14 21v-8h3l.5-3H14V8c0-1 .4-1.5 1.7-1.5H18V3.8c-.8-.2-1.8-.3-2.7-.3-2.9 0-4.8 1.8-4.8 5V10H8v3h2.5v8z"/>',
+  YouTube: '<rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m10 9 6 3-6 3z" fill="currentColor"/>'
+};
+const socialIcon = name => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${socialIcons[name]}</svg>`;
+const footer = `<footer class="site-footer"><div class="wrap footer-grid">
+  <div class="footer-institution">
+    <a class="footer-brand" href="${official}/" aria-label="Site oficial da FASEPA"><img src="assets/fasepa.png" alt="FASEPA"></a>
+    <p><strong>Fundação de Atendimento Socioeducativo do Pará</strong></p>
+    <address>Rua dos Tamoios, nº 1592 – Batista Campos<br>CEP: 66030-373</address>
+    <p>Segunda a Sexta-feira das 8h às 16h</p>
+  </div>
+  <nav aria-label="Atendimento ao Cidadão"><h2>Atendimento ao Cidadão</h2>${footerLinks([
+    ['Fale Conosco', page('fale-conosco')], ['Protocolo', page('protocolo')], ['Ouvidoria', page('ouvidoria')], ['e-SIC', official + '/sic/'], ['Perguntas Frequentes', faq]
+  ])}</nav>
+  <nav aria-label="Transparência Pública"><h2>${link('Transparência Pública',page('transparencia'))}</h2></nav>
+  <nav aria-label="Sistemas e Redes"><h2>Sistemas e Redes</h2>${footerLinks([
+    ['Portal do Servidor','https://www.portaldoservidor.pa.gov.br/'], ['PAE - Processo Administrativo Eletrônico','https://www.sistemas.pa.gov.br/pae/#/'], ['Diário Oficial','https://www.ioepa.com.br/portal/']
+  ])}<div class="footer-social" aria-label="Redes sociais">
+    <a href="https://www.instagram.com/fasepaoficial?knvt=MWloejN4MXNpajU4Yw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${socialIcon('Instagram')}</a>
+    <span aria-label="Facebook — link a confirmar" title="Facebook — link a confirmar">${socialIcon('Facebook')}</span>
+    <span aria-label="YouTube — link a confirmar" title="YouTube — link a confirmar">${socialIcon('YouTube')}</span>
+  </div></nav>
+</div></footer>`;
 const uasePrivacyNote = `<aside class="uase-privacy-note" aria-label="Nota de rodapé"><p class="wrap">As informações institucionais e de contato apresentadas nesta página observam o resguardo de sigilo de localização física sensível nos termos do Estatuto da Criança e do Adolescente (ECA) e do Sistema Nacional de Atendimento Socioeducativo (SINASE).</p></aside>`;
 const index = [];
 for (const [slug,[title,content]] of Object.entries(contents)) {
