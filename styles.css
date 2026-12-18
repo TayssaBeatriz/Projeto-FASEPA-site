@@ -198,6 +198,8 @@ p, address { max-width: 75ch; }
 .card { padding: clamp(1rem,2.5vw,1.65rem); min-height: 6.25rem; border-radius: var(--card-radius); border: 1px solid #74777b; background: #f7f7f9; }
 .soft .card { background: white; }
 .card p { margin: 0; }
+.identity-card ul { margin: .7rem 0 0; padding-left: 1.2rem; }
+.identity-card li + li { margin-top: .4rem; }
 .card h3:only-child { margin: 0; }
 .card a { text-underline-offset: .18em; text-decoration-color: #8692a5; }
 .card a:hover { text-decoration-color: currentColor; }
@@ -494,6 +496,23 @@ p, address { max-width: 75ch; }
 .glossary dt { font-weight: 700; }
 .glossary dd { margin: 0; }
 #siglas .glossary { margin: 0; }
+#siglas .button { margin-top: .8rem; }
+.glossary-directory { max-width: 65rem; margin-inline: auto; }
+.glossary-search-box { display: grid; gap: .85rem; background: #fff; }
+.glossary-search-box label { font-weight: 700; }
+.glossary-search-box input { width: 100%; min-height: 3rem; padding: .75rem 1rem; border: 1px solid #74777b; border-radius: var(--button-radius); background: #fff; color: #171717; }
+.glossary-alphabet { display: flex; flex-wrap: wrap; gap: .55rem; }
+.glossary-alphabet .button { min-width: 2.3rem; padding: .4rem .65rem; }
+.glossary-alphabet .button[aria-pressed="true"] { background: #242424; color: #fff; box-shadow: none; }
+.glossary-count { font-size: .85rem; color: var(--muted); }
+.glossary-letter { margin-top: 1.75rem; }
+.glossary-letter h2 { font-size: 1.5rem; margin-bottom: .6rem; }
+.glossary-letter dl { margin: 0; border: 1px solid #74777b; border-radius: var(--card-radius); overflow: hidden; background: #fff; }
+.glossary-entry:not([hidden]) { display: grid; grid-template-columns: minmax(4.5rem, 9rem) minmax(0, 1fr); gap: 1rem; padding: .85rem 1.1rem; }
+.glossary-entry:not([hidden]) + .glossary-entry:not([hidden]) { border-top: 1px solid var(--line); }
+.glossary-entry dt { font-weight: 750; }
+.glossary-entry dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 570px) { .glossary-entry:not([hidden]) { grid-template-columns: minmax(0,1fr); gap: .2rem; } }
 :is(#siglas, #rotina-servidor, #governanca, #orcamento, #acervo, #documentos-politica-socioeducativa) { scroll-margin-top: 10rem; }
 .organogram { --org-line: #818181; background: #f4f4f4; border: 1px solid #d9d9d9; border-radius: var(--card-radius); padding: clamp(1rem, 3vw, 2.5rem); color: #171717; }
 .org-root { position: relative; width: fit-content; margin-inline: auto; }
@@ -527,7 +546,7 @@ p, address { max-width: 75ch; }
 .org-branch ul { padding: .75rem 1rem .95rem 2rem; margin: 0; }
 .org-branch li + li { margin-top: .4rem; }
 .org-help { margin-bottom: 1rem; }
-:is(#organograma, #setores-gestores, #como-funciona-atendimento, #como-abrir-um-processo) { scroll-margin-top: 10rem; }
+:is(#organograma, #setores-gestores, #comissoes, #comissao-sinase, #como-funciona-atendimento, #como-abrir-um-processo) { scroll-margin-top: 10rem; }
 .department-directory { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: 1.5rem; margin-top: 1.25rem; align-items: stretch; }
 .department-panels { display: grid; gap: .75rem; grid-column: 1; grid-row: 1; min-width: 0; align-self: start; }
 .department-menu { grid-column: 2; grid-row: 1; padding: 1rem; border: 1px solid #d9d9d9; border-radius: var(--card-radius); background: white; }

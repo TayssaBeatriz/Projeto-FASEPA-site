@@ -429,6 +429,22 @@ const socioeducationalPolicyDocuments = `<section class="section" id="documentos
   ['FASEPA em Números', 'Consulte indicadores e experiências do atendimento socioeducativo no Pará.', 'https://tayssabeatriz.github.io/Projeto-FASEPA-site/indicadores-experiencias.html', 'Acessar indicadores']
 ])}</div></section>`;
 const financeGroups = items => `<div class="finance-sections">${items.map(([title, description, actions]) => `<section class="finance-group"><h3>${esc(title)}</h3>${body(description)}<div class="finance-actions">${actions.map(([label,href])=>href ? link(label,href,'button') : `<button class="button" type="button" disabled>${esc(label)}</button>`).join('')}</div></section>`).join('')}</div>`;
+const glossaryEntries = [
+  // Adicione cada sigla como ['SIGLA', 'Significado'].
+];
+const glossaryLetters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const glossaryDirectory = `<div class="glossary-directory" data-glossary>
+  <div class="card glossary-search-box">
+    <label for="glossary-query">Pesquisar sigla ou significado</label>
+    <input type="search" id="glossary-query" placeholder="Ex.: ECA, FASEPA, atendimento" autocomplete="off">
+    <div class="glossary-alphabet" role="group" aria-label="Filtrar por letra">
+      <button class="button" type="button" data-glossary-letter="" aria-pressed="true">Todas</button>
+      ${glossaryLetters.map(letter=>`<button class="button" type="button" data-glossary-letter="${letter}" aria-pressed="false">${letter}</button>`).join('')}
+    </div>
+    <p class="glossary-count" role="status" data-glossary-status>${glossaryEntries.length ? `${glossaryEntries.length} siglas disponíveis.` : 'Nenhuma sigla cadastrada.'}</p>
+  </div>
+  ${glossaryLetters.filter(letter => glossaryEntries.some(([acronym]) => acronym.startsWith(letter))).map(letter => `<section class="glossary-letter" data-glossary-group><h2>${letter}</h2><dl>${glossaryEntries.filter(([acronym])=>acronym.startsWith(letter)).sort(([a],[b])=>a.localeCompare(b,'pt-BR')).map(([acronym,meaning])=>`<div class="glossary-entry" data-glossary-entry><dt>${esc(acronym)}</dt><dd>${esc(meaning)}</dd></div>`).join('')}</dl></section>`).join('')}
+</div>`;
 
 const contents = {
   index: ['Início', `<section class="hero"><div class="wrap hero-inner"><p class="hero-prototype">Protótipo para validação</p><h1><img src="assets/fasepa.png" alt="FASEPA — Fundação de Atendimento Socioeducativo do Pará"></h1>${searchForm()}</div></section>` +
@@ -477,7 +493,11 @@ const contents = {
     `<section class="section soft" id="siglas"><div class="wrap"><div class="card">
       <h2>Dicionário de siglas</h2>
       <p>siglas usadas pela Fundação e pela rede de atendimento socioeducativo.</p>
+      ${link('Consultar dicionário', page('dicionario-de-siglas'), 'button')}
     </div></div></section>` + newsSection],
+  'dicionario-de-siglas': ['Dicionário de Siglas',
+    intro('Dicionário de Siglas', 'Consulte o significado das siglas usadas pela Fundação e pela rede de atendimento socioeducativo.') +
+    `<section class="section soft"><div class="wrap">${glossaryDirectory}</div></section>`],
   'sobre-fasepa': ['Sobre a FASEPA',
     intro('Sobre a FASEPA', 'Conheça a trajetória, os princípios institucionais e as áreas de atuação da Fundação de Atendimento Socioeducativo do Pará.') +
     section('História e Evolução Institucional', `<div class="cards cols-4">${[
@@ -489,11 +509,11 @@ const contents = {
       <p>Avanços na organização da Fundação e na integração da socioeducação às políticas públicas, conforme relatório de gestão.</p>
       <div class="section-nav">${link('Consultar lei', 'https://ioepa.com.br/pages/2025/10/21/2025.10.21.DOE_4.pdf', 'button')}</div>
     </article></div>`) +
-    section('Identidade Institucional', grid([
-      ['Missão', 'Coordenar a política estadual da socioeducação e executar as medidas socioeducativas de privação e restrição de liberdade para a integração social do adolescente.'],
-      ['Visão', 'Ser referência pela qualidade da gestão e do atendimento socioeducativo no Pará.'],
-      ['Valores', 'Respeito, compromisso, eficiência, integração, transparência, ética, justiça, humanidade e inovação.']
-    ]) + link('Consultar a Carta de Serviços', carta, 'button secondary'), {soft:true}) +
+    section('Identidade Institucional', `<div class="cards">${[
+      ['Missão', ['Coordenar a política estadual de atendimento socioeducativo.', 'Executar as medidas de privação e restrição de liberdade para integração social do adolescente.']],
+      ['Visão', ['Ser reconhecida como uma instituição de excelência na coordenação da política de atendimento socioeducativo.', 'Ser reconhecida pela excelência na execução das medidas de privação e restrição de liberdade a adolescentes.']],
+      ['Valores', ['Respeito', 'Compromisso', 'Eficiência', 'Integração', 'Transparência', 'Ética', 'Justiça', 'Humanidade', 'Inovação']]
+    ].map(([title, items]) => `<article class="card identity-card"><h3>${esc(title)}</h3><ul>${items.map(item => `<li>${esc(item)}</li>`).join('')}</ul></article>`).join('')}</div>` + link('Consultar a Carta de Serviços', carta, 'button secondary'), {soft:true}) +
     section('Eixos do SINASE', grid([
       ['Suporte institucional e pedagógico', 'Orientação das práticas socioeducativas e apoio à atuação das equipes.'],
       ['Diversidade étnico-racial e orientação sexual', 'Respeito à diversidade e enfrentamento da discriminação.'],
@@ -510,7 +530,10 @@ const contents = {
       link('Conhecer a Medalha da Socioeducação', official + '/medalha-de-honra-ao-merito-na-socioeducacao/', 'button'), {id:'medalha-socioeducacao'})],
   estrutura: ['Estrutura organizacional', intro('Estrutura organizacional','Conheça as áreas, diretorias e setores da FASEPA.',link('Setores e contatos','#setores-gestores','button secondary')) +
     section('Organograma', organogram, {id:'organograma'}) +
-    section('Setores, gestores e contatos', departmentDirectory, {id:'setores-gestores',soft:true})],
+    section('Setores, gestores e contatos', departmentDirectory, {id:'setores-gestores',soft:true}) +
+    section('Comissões', grid([
+      ['Comissão SINASE', 'Consulte informações sobre a Comissão de Acompanhamento e Implementação do SINASE.', page('gabinete') + '#comissao-sinase']
+    ],3), {id:'comissoes'})],
   gabinete: ['Gabinete da Presidência',
     intro('Gabinete da Presidência', 'Conheça a atuação do Gabinete, as atividades de articulação institucional e os documentos relacionados à política socioeducativa.',
       link('Voltar à Estrutura Organizacional', page('estrutura') + '#' + gabineteContact.id, 'button secondary')) +
@@ -540,7 +563,7 @@ const contents = {
     section('Comissão SINASE',
       body('A Comissão SINASE atua na articulação e no acompanhamento de iniciativas relacionadas à implementação do Sistema Nacional de Atendimento Socioeducativo (SINASE), reunindo diferentes áreas e instituições em torno de temas da política socioeducativa.') +
       body('As informações sobre a atuação da Comissão, suas subcomissões e grupos de trabalho, incluindo a Central de Vagas e o atendimento pós-medida, serão publicadas após validação da coordenação.') +
-      '<ul><li>Atuação da Comissão SINASE</li><li>Subcomissões e grupos de trabalho</li><li>Documentos e registros de atividades</li></ul>', {soft:true}) +
+      '<ul><li>Atuação da Comissão SINASE</li><li>Subcomissões e grupos de trabalho</li><li>Documentos e registros de atividades</li></ul>', {id:'comissao-sinase',soft:true}) +
     socioeducationalPolicyDocuments +
     section('Relatórios e informações institucionais', esepaDocuments([
       ['Relatórios e documentos de gestão', 'Acesse os relatórios anuais e outros documentos institucionais da FASEPA.', page('transparencia') + '#governanca', 'Consultar relatórios e documentos de gestão'],
@@ -752,12 +775,12 @@ const contents = {
     section('Sala de Imprensa', financeGroups([
       ['Fale com a Assessoria de Comunicação', 'Acesse o canal institucional da ASCOM.', [['Fale com a ASCOM', official + '/fale-com-a-ascom/']]],
       ['Releases e Press Kit para Download', 'Materiais de imprensa para consulta e download.', [['Em breve', null]]],
-      ['Dicionário de Siglas', 'Siglas usadas pela Fundação e pela rede de atendimento socioeducativo.', [['Consultar dicionário', page('fundacao')+'#siglas']]]
+      ['Dicionário de Siglas', 'Siglas usadas pela Fundação e pela rede de atendimento socioeducativo.', [['Consultar dicionário', page('dicionario-de-siglas')]]]
     ]), {id:'assessoria-comunicacao',soft:true})],
   servidor: ['Servidor',intro('Servidor','Serviços, orientações e documentos para servidores da FASEPA.') +
     section('Acesso rápido',grid([
       ['Contracheque e Cédula C','Consulte seus comprovantes de rendimentos.','https://www.portaldoservidor.pa.gov.br/'],
-      ['PAE','Acesse orientações sobre processos eletrônicos.','https://www.sistemas.pa.gov.br/pae/#/'],
+      ['SISPATRI','Acesse o Sistema de Registro de Bens dos Agentes Públicos.','https://sispatri.sistemas.pa.gov.br/'],
       ['Webmail','Acesse os recursos de e-mail institucional.','https://webmail.fasepa.pa.gov.br/'],
       ['Formulários','Encontre modelos para solicitações internas.','https://tayssabeatriz.github.io/Projeto-FASEPA-site/documentos-servidor.html#formularios'],
       ['Portarias','Consulte atos e normas de interesse do servidor.',transparent+'legislacao-e-atos-normativos/'],
@@ -848,7 +871,7 @@ const menuGroups = [
     ['Acervo Técnico', page('esepa') + '#acervo'],
     ['Indicadores e Experiências', page('indicadores-experiencias')],
     ['Legislação Socioeducativa', page('fundacao') + '#legislacao-socioeducativa'],
-    ['Dicionário de siglas', page('fundacao') + '#siglas']
+    ['Dicionário de siglas', page('dicionario-de-siglas')]
   ]],
   ['Servidor', 'servidor'],
   ['Serviços', 'carta-de-servicos'],

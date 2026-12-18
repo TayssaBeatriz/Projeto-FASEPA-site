@@ -341,6 +341,40 @@ if (requestPanel) {
   }
 }
 
+const glossary = document.querySelector('[data-glossary]');
+if (glossary) {
+  const input = glossary.querySelector('#glossary-query');
+  const letters = glossary.querySelectorAll('[data-glossary-letter]');
+  const groups = glossary.querySelectorAll('[data-glossary-group]');
+  const status = glossary.querySelector('[data-glossary-status]');
+  const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  let selectedLetter = '';
+  const filterGlossary = () => {
+    const terms = normalize(input.value.trim()).split(/\s+/).filter(Boolean);
+    let count = 0;
+    for (const group of groups) {
+      let groupCount = 0;
+      for (const entry of group.querySelectorAll('[data-glossary-entry]')) {
+        const acronym = entry.querySelector('dt').textContent;
+        const searchable = normalize(entry.textContent);
+        entry.hidden = (selectedLetter && !acronym.startsWith(selectedLetter)) || !terms.every(term => searchable.includes(term));
+        if (!entry.hidden) groupCount++;
+      }
+      group.hidden = groupCount === 0;
+      count += groupCount;
+    }
+    status.textContent = count === 0 ? 'Nenhuma sigla encontrada.' : `${count} ${count === 1 ? 'sigla encontrada' : 'siglas encontradas'}.`;
+  };
+  input.addEventListener('input', filterGlossary);
+  for (const button of letters) {
+    button.addEventListener('click', () => {
+      selectedLetter = button.dataset.glossaryLetter;
+      for (const letter of letters) letter.setAttribute('aria-pressed', String(letter === button));
+      filterGlossary();
+    });
+  }
+}
+
 const results = document.querySelector('#search-results');
 if (results) {
   const input = document.querySelector('#consulta');
