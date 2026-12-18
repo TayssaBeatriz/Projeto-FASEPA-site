@@ -446,7 +446,7 @@ const contents = {
       ['Unidades Socioeducativas (UASEs)','Conheça informações institucionais sobre as Unidades da FASEPA no Pará e sua organização.',page('unidades'),null,unitGallery,'Ver informações das unidades']
     ],2) + familyHelp,{id:'familias-visitantes'}) + newsSection + partnerSection],
   fundacao: ['A Fundação', intro('A Fundação', 'Conheça a Fundação de Atendimento Socioeducativo do Pará e os serviços que ela oferece.',link('Estrutura organizacional',page('estrutura'),'button')) +
-    section('Sobre a FASEPA', `<div class="split"><div>${body('A Fundação atua no atendimento socioeducativo e na articulação de políticas públicas em todo o Pará.')}${link('Informações institucionais',official+'/a-fasepa/','button secondary')}</div><div class="emblem" aria-hidden="true"></div></div>`) +
+    section('Sobre a FASEPA', `<div class="split"><div>${body('A Fundação atua no atendimento socioeducativo e na articulação de políticas públicas em todo o Pará.')}${link('Informações institucionais',page('sobre-fasepa'),'button secondary')}</div><div class="emblem" aria-hidden="true"></div></div>`) +
     section('Legislação e referências', `<div class="cards cols-4">
       <article class="card">
         <h3>ECA</h3>
@@ -476,6 +476,33 @@ const contents = {
       <h2>Dicionário de siglas</h2>
       <p>siglas usadas pela Fundação e pela rede de atendimento socioeducativo.</p>
     </div></div></section>` + newsSection],
+  'sobre-fasepa': ['Sobre a FASEPA',
+    intro('Sobre a FASEPA', 'Conheça a trajetória, os princípios institucionais e as áreas de atuação da Fundação de Atendimento Socioeducativo do Pará.') +
+    section('História e Evolução Institucional', grid([
+      ['1967 — FBESP', 'Criação da Fundação do Bem-Estar Social do Pará, voltada à assistência social.'],
+      ['1993 — FUNCAP', 'Instituição da Fundação da Criança e do Adolescente do Pará, dedicada à proteção de crianças, adolescentes e suas famílias.'],
+      ['2011 — FASEPA', 'A Fundação passa a atuar com a denominação atual, com foco na política estadual de socioeducação.'],
+      ['2025 — Reestruturação institucional', 'Avanços na organização da Fundação e na integração da socioeducação às políticas públicas, conforme relatório de gestão.']
+    ],4) + link('Consultar histórico institucional', carta, 'button secondary')) +
+    section('Identidade Institucional', grid([
+      ['Missão', 'Coordenar a política estadual da socioeducação e executar as medidas socioeducativas de privação e restrição de liberdade para a integração social do adolescente.'],
+      ['Visão', 'Ser referência pela qualidade da gestão e do atendimento socioeducativo no Pará.'],
+      ['Valores', 'Respeito, compromisso, eficiência, integração, transparência, ética, justiça, humanidade e inovação.']
+    ]) + link('Consultar a Carta de Serviços', carta, 'button secondary'), {soft:true}) +
+    section('Eixos do SINASE', body('Conheça as áreas de atuação apresentadas no Relatório de Gestão da FASEPA.') + grid([
+      ['Suporte institucional e pedagógico', 'Orientação das práticas socioeducativas e apoio à atuação das equipes.'],
+      ['Diversidade étnico-racial e orientação sexual', 'Respeito à diversidade e enfrentamento da discriminação.'],
+      ['Educação', 'Acesso à escolarização e continuidade da trajetória educacional.'],
+      ['Esporte, cultura e lazer', 'Acesso a atividades culturais, recreativas e esportivas.'],
+      ['Saúde', 'Articulação dos cuidados com a rede pública de saúde.'],
+      ['Abordagem familiar e comunitária', 'Fortalecimento dos vínculos familiares e comunitários.'],
+      ['Profissionalização', 'Formação profissional e oportunidades de preparação para o trabalho.'],
+      ['Segurança', 'Ações para promover condições seguras no atendimento.']
+    ],4) + link('Consultar o Relatório de Gestão', managementReport, 'button secondary')) +
+    section('Apoio aos Municípios', body('A FASEPA oferece apoio técnico aos municípios paraenses no planejamento e acompanhamento do atendimento socioeducativo.') +
+      link('Conhecer o Apoio aos Municípios', official + '/apoio-aos-municipios/', 'button'), {id:'apoio-municipios',soft:true}) +
+    section('Medalha da Socioeducação', body('Conheça a honraria que reconhece as contribuições de profissionais e instituições parceiras para a socioeducação no Pará.') +
+      link('Conhecer a Medalha da Socioeducação', official + '/medalha-de-honra-ao-merito-na-socioeducacao/', 'button'), {id:'medalha-socioeducacao'})],
   estrutura: ['Estrutura organizacional', intro('Estrutura organizacional','Conheça as áreas, diretorias e setores da FASEPA.',link('Setores e contatos','#setores-gestores','button secondary')) +
     section('Organograma', organogram, {id:'organograma'}) +
     section('Setores, gestores e contatos', departmentDirectory, {id:'setores-gestores',soft:true})],
@@ -683,7 +710,7 @@ const contents = {
     intro('Concursos e PSS','Encontre editais, resultados e orientações para concursos públicos e processos seletivos simplificados da FASEPA.') +
     sectionLinks('Seções de concursos e PSS',[['Editais','editais'],['Resultados','resultados'],['Orientações de ingresso','orientacoes-ingresso']]) +
     resourceSection('editais','Editais em andamento',[
-      ['Consultar publicações oficiais','Confira as datas, a situação do processo e eventuais retificações diretamente na publicação do edital.',concursos]
+      ['Consultar publicações oficiais','Confira as datas, a situação do processo e eventuais retificações diretamente na publicação do edital.']
     ],true) +
     resourceSection('resultados','Histórico de Concurso e PSS',[
       ['Concursos públicos (encerrados)','Consulte o resultado final disponível na página oficial, incluindo o concurso C-219/FASEPA de 2023.',concursos],
@@ -789,6 +816,7 @@ const contents = {
 const menuGroups = [
   ['A Fundação', 'fundacao', [
     ['Quem Somos', page('fundacao')],
+    ['Sobre a FASEPA', page('sobre-fasepa')],
     ['Estrutura Organizacional', page('estrutura')],
     ['Unidades de Atendimento Socioeducativo (UASE)', page('unidades')],
     ['Política Socioeducativa', page('politica-socioeducativa')],

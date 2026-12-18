@@ -189,6 +189,7 @@ p, address { max-width: 75ch; }
   box-shadow: 4px 5px 0 #242424;
 }
 .card.action-card:nth-child(even), .card.esepa-flow:nth-child(even) { background: #fff; }
+#editais .card { border: 2px solid #242424; box-shadow: 4px 5px 0 #242424; opacity: .45; cursor: default; }
 .shortcut-card h3 { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; }
 .shortcut-icon {
   width: 2.45rem;
