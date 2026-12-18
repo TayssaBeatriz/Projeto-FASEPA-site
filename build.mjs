@@ -532,8 +532,20 @@ const contents = {
     section('Organograma', organogram, {id:'organograma'}) +
     section('Setores, gestores e contatos', departmentDirectory, {id:'setores-gestores',soft:true}) +
     section('Comissões', grid([
-      ['Comissão SINASE', 'Consulte informações sobre a Comissão de Acompanhamento e Implementação do SINASE.', page('gabinete') + '#comissao-sinase']
+      ['Comissão Interinstitucional do SINASE', 'Consulte informações sobre a atuação da Comissão Interinstitucional do SINASE.', page('comissao-sinase')]
     ],3), {id:'comissoes'})],
+  'comissao-sinase': ['Comissão Interinstitucional do SINASE',
+    intro('Comissão Interinstitucional do SINASE', 'A Comissão SINASE atua na articulação e no acompanhamento de iniciativas relacionadas à implementação do Sistema Nacional de Atendimento Socioeducativo (SINASE), reunindo diferentes áreas e instituições em torno de temas da política socioeducativa.') +
+    section('Atuação da Comissão', body('As informações sobre a atuação da Comissão, suas subcomissões e grupos de trabalho, incluindo a Central de Vagas e o atendimento pós-medida, serão publicadas após validação da coordenação.') +
+      grid([
+        ['Atuação da Comissão SINASE', 'Acompanhe as iniciativas de implementação do sistema socioeducativo.'],
+        ['Subcomissões e grupos de trabalho', 'Informações sobre as frentes de trabalho da Comissão.'],
+        ['Documentos e registros de atividades', 'Consulte as informações disponibilizadas no portal oficial.']
+      ]) + link('Consultar a Comissão Interinstitucional do SINASE', transparent + 'comissao-interinstitucional-do-sinase/', 'button'), {id:'comissao-sinase',soft:true}) +
+    section('Política Socioeducativa', grid([
+      ['Documentos e diretrizes', 'Consulte o Plano Estadual, o PPI e as normas da socioeducação.', page('politica-socioeducativa')],
+      ['Estrutura Organizacional', 'Consulte as comissões da Fundação.', page('estrutura') + '#comissoes']
+    ],2))],
   gabinete: ['Gabinete da Presidência',
     intro('Gabinete da Presidência', 'Conheça a atuação do Gabinete, as atividades de articulação institucional e os documentos relacionados à política socioeducativa.',
       link('Voltar à Estrutura Organizacional', page('estrutura') + '#' + gabineteContact.id, 'button secondary')) +
@@ -560,10 +572,6 @@ const contents = {
       <p>Para encaminhar sua demanda ao setor responsável, consulte os contatos e as orientações de atendimento disponíveis no portal.</p>
       ${link('Consultar os canais de atendimento', page('fale-conosco'), 'button')}
     </div>`) +
-    section('Comissão SINASE',
-      body('A Comissão SINASE atua na articulação e no acompanhamento de iniciativas relacionadas à implementação do Sistema Nacional de Atendimento Socioeducativo (SINASE), reunindo diferentes áreas e instituições em torno de temas da política socioeducativa.') +
-      body('As informações sobre a atuação da Comissão, suas subcomissões e grupos de trabalho, incluindo a Central de Vagas e o atendimento pós-medida, serão publicadas após validação da coordenação.') +
-      '<ul><li>Atuação da Comissão SINASE</li><li>Subcomissões e grupos de trabalho</li><li>Documentos e registros de atividades</li></ul>', {id:'comissao-sinase',soft:true}) +
     socioeducationalPolicyDocuments +
     section('Relatórios e informações institucionais', esepaDocuments([
       ['Relatórios e documentos de gestão', 'Acesse os relatórios anuais e outros documentos institucionais da FASEPA.', page('transparencia') + '#governanca', 'Consultar relatórios e documentos de gestão'],
