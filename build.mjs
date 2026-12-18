@@ -415,7 +415,8 @@ const esepaFlow = ([id, title, description, instructions, steps]) => `<article c
     ${esepaPending('Inscreva-se')}
   </div>
 </article>`;
-const esepaDocuments = items => `<div class="cards cols-2">${items.map(([title, description, href, action]) => `<article class="card esepa-document">
+const esepaDocuments = (items, folderStyle = false) => `<div class="cards cols-2${folderStyle ? ' document-folders' : ''}">${items.map(([title, description, href, action]) => `<article class="card esepa-document${folderStyle ? ' document-folder' : ''}">
+  ${folderStyle ? `<div class="document-folder-top"><span class="document-folder-icon">${icon('protocol')}</span></div>` : ''}
   <h4>${esc(title)}</h4>${description ? body(description) : ''}
   ${href ? link(action, href, 'button secondary') : '<span class="esepa-status">Em breve</span>'}
 </article>`).join('')}</div>`;
@@ -569,13 +570,14 @@ const contents = {
       ${esepaPending('Acessar acervo')}
     </article>`).map(card => `<div class="esepa-carousel-item">${card}</div>`), 'Serviço anterior', 'Próximo serviço'), {id:'servicos-esepa'}) +
     section('Oportunidades e Destaques Institucionais',
-      '<h3>Seja Nosso Parceiro</h3>' +
+      '<div class="esepa-opportunities-layout"><div><h3>Seja Nosso Parceiro</h3>' +
       body('Universidades, escolas de governo, centros de pesquisa, órgãos do Sistema de Garantia de Direitos e organizações da sociedade civil podem propor termos de cooperação técnica, convênios, cursos e pesquisas conjuntas com a ESEPA.') +
+      '<img class="esepa-partnership-illustration" src="assets/esepa-aperto-de-maos.png" alt="" loading="lazy" decoding="async">' +
       link('Entrar em contato', '#contatos-esepa', 'button') +
-      '<h3 class="esepa-subheading">Documentos Estratégicos</h3>' + esepaDocuments([
+      '</div><div><h3>Documentos Estratégicos</h3>' + esepaDocuments([
         ['Projeto Político-Pedagógico (PPP)', 'Construção coletiva com participação dos setores e da comunidade socioeducativa.'],
         ['Cooperação Técnica com o TJPA', 'Articulação formativa voltada a práticas restaurativas e à resolução pacífica de conflitos. Consulte o extrato do Acordo nº 057/2024-TJPA.', 'https://www.ioepa.com.br/arquivos/2024/2024.10.04.DOE.pdf#page=112', 'Ver extrato em PDF']
-      ]), {id:'oportunidades-esepa'}) +
+      ], true) + '</div></div>', {id:'oportunidades-esepa'}) +
     '<section class="section soft" aria-label="Estrutura, documentos e normas da ESEPA"><div class="wrap esepa-expandable-group">' +
     esepaExpandable('nucleos-esepa', 'Estrutura Técnico-Operativa',
       'Núcleos e Secretaria responsáveis pela gestão pedagógica, científica, documental e administrativa.', grid([
@@ -588,7 +590,7 @@ const contents = {
       ['Regimento Interno da ESEPA (Resolução nº 001/2026)', 'Organização interna, competências dos núcleos e funcionamento da escola.', official+'/wp-content/uploads/2026/02/Regimento-Interno-Escola-da-Socioeducacao.pdf', 'Baixar PDF'],
       ['Decreto Estadual nº 4.421/2025', 'Institui a ESEPA no âmbito da FASEPA.', 'https://bancodeleis.alepa.pa.gov.br/arquivos/lei4421_2025_39685.pdf', 'Baixar PDF'],
       ['Decreto do Comitê Gestor da ESEPA', 'Consulte o ato de nomeação dos integrantes do Comitê Gestor no Diário Oficial.', 'https://www.ioepa.com.br/pages/2025/2025.03.18.DOE.pdf#page=4', 'Baixar PDF']
-    ])) +
+    ], true)) +
     esepaExpandable('requerimentos-esepa', 'Modelos de Requerimentos em PDF para Protocolo',
       'Encontre modelos para solicitações, parcerias e entrega de resultados de pesquisa.',
       '<h3>Requerimentos e solicitações do público externo e servidores</h3>' + esepaDocuments([
@@ -597,14 +599,14 @@ const contents = {
         ['Requerimento de Estágio Curricular ou Extensão / Termo de Compromisso (NPE)', 'Base documental para formalizar parcerias acadêmicas, alinhar o plano de atividades e combinar visitas técnicas.'],
         ['Requerimento de Certificação, Declaração, Histórico ou Validação de Capacitação (SECAD)', 'Modelo para solicitar comprovantes e históricos ou submeter certificados externos para análise e validação.'],
         ['Requerimento Geral à Secretaria Administrativa / Direção (SECAD)', 'Modelo para encaminhar solicitações, documentos ou processos administrativos à ESEPA.']
-      ]) +
+      ], true) +
       '<h3 class="esepa-subheading">Modelos de apoio a parcerias, cursos e docentes/facilitadores</h3>' + esepaDocuments([
         ['Proposta de Parceria ou Cooperação Técnica', 'Roteiro inicial para instituições apresentarem propostas de cooperação com a ESEPA.'],
         ['Ficha de Cadastro Docente ou Facilitador (NUFOP)', 'Registro de dados de perfil e comprovações, como Currículo Lattes, ORCID e diplomas.']
-      ]) +
+      ], true) +
       '<h3 class="esepa-subheading">Entrega de resultado e devolutiva de pesquisa</h3>' + esepaDocuments([
         ['Termo de Entrega de Pesquisa e Devolutiva (NPE / SECAD / NUPDAM)', 'Registro para enviar a versão final do estudo ao acervo e agendar a devolutiva institucional.']
-      ])) +
+      ], true)) +
     esepaExpandable('normas-esepa', 'Normas de Referência do Sistema Socioeducativo',
       'Consulte leis, resoluções e outros atos de referência para o atendimento socioeducativo.', esepaDocuments([
       ['Resolução do CONANDA (nº 244/2024)', '', 'https://www.in.gov.br/en/web/dou/-/resolucao-n-244-de-26-de-fevereiro-de-2024-546835277', 'Ver texto oficial'],
@@ -612,7 +614,7 @@ const contents = {
       ['Portaria nº 549/2023', ''],
       ['Decreto nº 3.186/2023', ''],
       ['Lei do SINASE (Lei nº 12.594/2012)', '', 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12594.htm', 'Ver texto oficial']
-    ])) + '</div></section>' +
+    ], true)) + '</div></section>' +
     section('Plataformas Externas', body('Atalhos para ambientes formativos e normativos de referência. Os links abrem em uma nova aba.') + grid([
       ['Plataforma Indica / ENDICA', '', 'https://mooc.endica.unb.br/'],
       ['Escola Nacional de Socioeducação (ENS)', '', 'https://ens.cursos.endica.unb.br/'],
@@ -707,7 +709,8 @@ const contents = {
       ['Famílias e Visitantes','Encontre orientações para familiares e visitantes das unidades.',page('unidades')+'#familias'],
       ['Concursos Públicos e Processos Seletivos','Consulte editais, resultados e orientações de ingresso.',page('concursos-pss')],
       ['Ouvidoria','Saiba como registrar sugestões, reclamações, denúncias ou elogios.',page('ouvidoria')],
-      ['Protocolo','Veja como encaminhar documentos e acompanhar seu processo.',page('protocolo')]
+      ['Protocolo','Veja como encaminhar documentos e acompanhar seu processo.',page('protocolo')],
+      ['Perguntas Frequentes','Encontre respostas para as dúvidas mais comuns sobre os serviços da FASEPA.',faq]
     ],true)],
   noticias: ['Notícias',newsDesk +
     section('Comunicados oficiais', body('Consulte os canais de publicação de atos e orientações da FASEPA.') + grid([
