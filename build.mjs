@@ -421,11 +421,12 @@ const esepaDocuments = (items, folderStyle = false) => `<div class="cards cols-2
   ${href ? link(action, href, 'button secondary') : '<span class="esepa-status">Em breve</span>'}
 </article>`).join('')}</div>`;
 
-const socioeducationalPolicyDocuments = section('Documentos e diretrizes da política socioeducativa', body('Consulte documentos que orientam a política de atendimento socioeducativo e as ações desenvolvidas pela FASEPA.') + esepaDocuments([
+const socioeducationalPolicyDocuments = `<section class="section" id="documentos-politica-socioeducativa" aria-label="Documentos e diretrizes da política socioeducativa"><div class="wrap">${esepaDocuments([
   ['Projeto Político-Pedagógico Institucional (PPI)', 'Reúne as diretrizes pedagógicas e orientações para o atendimento socioeducativo da Fundação.', official + '/ppi/', 'Acessar o PPI'],
   ['Plano Estadual de Atendimento Socioeducativo', 'Apresenta as diretrizes e os compromissos da política de atendimento socioeducativo do Pará.', official + '/plano-estadual-de-atendimento-socioeducativo/', 'Consultar o Plano Estadual'],
-  ['Legislação e normas do SINASE', 'Consulte leis, resoluções e demais normas da política socioeducativa.', page('esepa') + '#normas-esepa', 'Acessar legislação e normas']
-]), {id:'documentos-politica-socioeducativa'});
+  ['Legislação e normas do SINASE', 'Consulte leis, resoluções e demais normas da política socioeducativa.', page('esepa') + '#normas-esepa', 'Acessar legislação e normas'],
+  ['FASEPA em Números', 'Consulte indicadores e experiências do atendimento socioeducativo no Pará.', 'https://tayssabeatriz.github.io/Projeto-FASEPA-site/indicadores-experiencias.html', 'Acessar indicadores']
+])}</div></section>`;
 
 const contents = {
   index: ['Início', `<section class="hero"><div class="wrap hero-inner"><p class="hero-prototype">Protótipo para validação</p><h1><img src="assets/fasepa.png" alt="FASEPA — Fundação de Atendimento Socioeducativo do Pará"></h1>${searchForm()}</div></section>` +
