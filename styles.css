@@ -389,6 +389,7 @@ p, address { max-width: 75ch; }
 .esepa-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 .button.esepa-pending { cursor: default; color: #494949; background: #e8e8e8; box-shadow: none; }
 .esepa-flow-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .75rem; margin-top: 1rem; }
+#servicos-esepa .carousel { isolation: isolate; }
 #esepa-servicos-carrossel {
   --peek: clamp(2.4rem, 17vw, 15rem);
   --card-gap: .85rem;
@@ -399,14 +400,9 @@ p, address { max-width: 75ch; }
   background: var(--soft);
 }
 #esepa-servicos-carrossel::before, #esepa-servicos-carrossel::after { content: ""; flex: 0 0 calc(var(--peek) - var(--card-gap)); }
-#esepa-servicos-carrossel .esepa-flow { flex: 0 0 calc(100% - 2 * var(--peek)); min-width: 0; scroll-snap-align: center; }
-#esepa-servicos-carrossel .esepa-flow:not(.is-centered, :focus-within) { opacity: .7; transform: scale(.82); }
-#esepa-servicos-carrossel .esepa-flow:has(+ .is-centered):not(:focus-within) { transform: translateX(calc(14% + var(--card-gap))) scale(.82); }
-#esepa-servicos-carrossel .is-centered + .esepa-flow:not(:focus-within) { transform: translateX(calc(-14% - var(--card-gap))) scale(.82); }
-#esepa-servicos-carrossel .esepa-flow:is(.is-centered, :focus-within) { z-index: 1; }
-@media (prefers-reduced-motion: no-preference) {
-  #esepa-servicos-carrossel:not(.is-repositioning) .esepa-flow { transition: transform 380ms ease, opacity 380ms ease; }
-}
+#esepa-servicos-carrossel .esepa-carousel-item { position: relative; flex: 0 0 calc(100% - 2 * var(--peek)); min-width: 0; scroll-snap-align: center; }
+#esepa-servicos-carrossel .esepa-flow { opacity: var(--card-opacity, 1); transform: translateX(var(--card-shift, 0px)) scale(var(--card-scale, 1)); }
+#esepa-servicos-carrossel .esepa-carousel-item.is-centered { z-index: 1; }
 #servicos-esepa .carousel-controls:not([hidden]) { inset: 5.5rem .3rem auto; z-index: 2; justify-content: space-between; pointer-events: none; }
 #servicos-esepa .carousel-controls button { pointer-events: auto; }
 @media (max-width: 680px) {

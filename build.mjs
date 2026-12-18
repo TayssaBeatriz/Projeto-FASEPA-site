@@ -567,7 +567,7 @@ const contents = {
       ${body('Espaço destinado a estudos, artigos científicos, relatórios de pesquisas concluídas e registros da memória da socioeducação no Pará.')}
       ${body('Acervo em organização pelo NUPDAM.')}
       ${esepaPending('Acessar acervo')}
-    </article>`), 'Serviço anterior', 'Próximo serviço'), {id:'servicos-esepa'}) +
+    </article>`).map(card => `<div class="esepa-carousel-item">${card}</div>`), 'Serviço anterior', 'Próximo serviço'), {id:'servicos-esepa'}) +
     section('Oportunidades e Destaques Institucionais',
       '<h3>Seja Nosso Parceiro</h3>' +
       body('Universidades, escolas de governo, centros de pesquisa, órgãos do Sistema de Garantia de Direitos e organizações da sociedade civil podem propor termos de cooperação técnica, convênios, cursos e pesquisas conjuntas com a ESEPA.') +

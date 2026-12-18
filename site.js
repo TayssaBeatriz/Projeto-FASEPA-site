@@ -215,7 +215,18 @@ for (const carousel of document.querySelectorAll('.carousel')) {
     next.disabled = !centeredLayout && viewport.scrollLeft >= maxScroll - 1;
     if (centeredLayout) {
       const active = nearestCard();
-      for (const card of viewport.children) card.classList.toggle('is-centered', card === active);
+      const center = viewport.scrollLeft + viewport.clientWidth / 2;
+      const step = second.offsetLeft - first.offsetLeft;
+      const positions = Array.from(viewport.children, card => ({ card, distance: (card.offsetLeft + card.offsetWidth / 2 - center) / step, width: card.offsetWidth }));
+      for (const {card, distance, width} of positions) {
+        const side = Math.min(1, Math.abs(distance));
+        const easing = side * side * (3 - 2 * side);
+        const overlap = width * .14 + (step - width);
+        card.style.setProperty('--card-scale', 1 - .18 * easing);
+        card.style.setProperty('--card-opacity', 1 - .3 * easing);
+        card.style.setProperty('--card-shift', `${-Math.sign(distance) * overlap * easing}px`);
+        card.classList.toggle('is-centered', card === active);
+      }
     }
   };
   const move = direction => {
@@ -225,16 +236,14 @@ for (const carousel of document.querySelectorAll('.carousel')) {
   previous.addEventListener('click', () => move(-1));
   next.addEventListener('click', () => move(1));
   if (centeredLayout) {
-    const linkedCard = document.getElementById(location.hash.slice(1));
+    const linkedCard = document.getElementById(location.hash.slice(1))?.closest('.esepa-carousel-item');
     const middleCard = originalCards[Math.floor(originalCards.length / 2)];
     centerCard(originalCards.includes(linkedCard) ? linkedCard : middleCard);
     viewport.addEventListener('scrollend', () => {
       const original = loopCopies.get(nearestCard());
       if (!original) return;
-      viewport.classList.add('is-repositioning');
       centerCard(original);
       updateControls();
-      requestAnimationFrame(() => requestAnimationFrame(() => viewport.classList.remove('is-repositioning')));
     });
   }
   viewport.addEventListener('scroll', updateControls, {passive: true});
