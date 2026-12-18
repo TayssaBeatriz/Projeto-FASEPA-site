@@ -427,6 +427,7 @@ const socioeducationalPolicyDocuments = `<section class="section" id="documentos
   ['Marco Regulatório e Legislação Socioeducativa', 'Consulte leis, resoluções e demais normas da política socioeducativa.', page('esepa') + '#normas-esepa', 'Acessar legislação e normas'],
   ['FASEPA em Números', 'Consulte indicadores e experiências do atendimento socioeducativo no Pará.', 'https://tayssabeatriz.github.io/Projeto-FASEPA-site/indicadores-experiencias.html', 'Acessar indicadores']
 ])}</div></section>`;
+const financeGroups = items => `<div class="finance-sections">${items.map(([title, description, actions]) => `<section class="finance-group"><h3>${esc(title)}</h3>${body(description)}<div class="finance-actions">${actions.map(([label,href])=>href ? link(label,href,'button') : `<button class="button" type="button" disabled>${esc(label)}</button>`).join('')}</div></section>`).join('')}</div>`;
 
 const contents = {
   index: ['Início', `<section class="hero"><div class="wrap hero-inner"><p class="hero-prototype">Protótipo para validação</p><h1><img src="assets/fasepa.png" alt="FASEPA — Fundação de Atendimento Socioeducativo do Pará"></h1>${searchForm()}</div></section>` +
@@ -787,18 +788,25 @@ const contents = {
     section('Prestação de contas, gestão e governança',grid([
       ['Relatório de desempenho de gestão','Consulte os relatórios institucionais.',transparent],['Prestação de contas','Prestações anuais e auditorias externas.',transparent+'prestacao-de-contas-anuais-e-auditorias-externas/'],['Balanço geral','Demonstrações contábeis.',transparent],['Estrutura organizacional','Áreas e setores da Fundação.',page('estrutura')],['Gestão de pessoas','Informações sobre pessoal.',transparent]
     ],3),{id:'governanca'}) +
-    section('Orçamento, finanças, licitações e patrimônio',grid([
-      ['Receitas','Consulte os registros das receitas públicas.'],
-      ['LOA, LDO e PPA','Acesse as leis e os planos do orçamento público.'],
-      ['Despesas','Acompanhe os gastos e a execução da despesa.'],
+    '<section class="section soft" aria-label="Informações financeiras e contratações"><div class="wrap esepa-expandable-group">' +
+    esepaExpandable('orcamento', 'Receita, Despesa e Orçamento', 'Consulte receitas, despesas, remuneração e instrumentos de planejamento orçamentário.', financeGroups([
+      ['Receitas Públicas', 'Consulte as receitas públicas da Fundação.', [['Consultar receitas', transparent + 'receitas/']]],
+      ['Execução Orçamentária e Financeira', 'Empenhos, liquidações e pagamentos.', [['Consultar despesas', 'https://www.sistemas.pa.gov.br/portaltransparencia/despesas/publicas']]],
+      ['Diárias e Passagens Concedidas', 'Consulte as despesas com diárias e passagens concedidas.', [['Consultar diárias e passagens', transparent + 'despesas-com-diarias-e-passagens/']]],
+      ['Remuneração e Folha de Pagamento', 'Acesse informações sobre gratificação e despesas com pessoal.', [['GDAS', gdas], ['Folha de Pagamento', transparent + 'despesas-com-pessoal/']]],
+      ['Orçamento Planejado', 'Consulte os instrumentos de planejamento orçamentário.', [['PPA', transparent + 'plano-plurianual-ppa/'], ['LDO', transparent + 'lei-de-diretrizes-orcamentarias-ldo/'], ['LOA', official + '/lei-orcamentaria-anual-loa/']]]
+    ])) +
+    esepaExpandable('licitacoes-contratos', 'Licitação, Contratos e Convênios', 'Consulte licitações, contratações, contratos e convênios da Fundação.', financeGroups([
+      ['Licitações, Dispensas e Inexigibilidade', 'Editais, atas e homologações.', [['Consultar licitações', transparent + 'licitacoes/']]],
+      ['PAC - Plano de Contratações Anuais', 'Consulte o planejamento anual de contratações.', [['Consultar PAC', transparent]]],
+      ['Contratos', 'Contratos, termos aditivos e portarias de fiscais.', [['Consultar contratos', official + '/contratos/'], ['Portal de fiscal de contrato (em breve)', null]]],
+      ['Convênios', 'Consulte os convênios da Fundação.', [['Consultar convênios', transparent + 'convenios/']]]
+    ])) + '</div></section>' +
+    section('Relatórios fiscais e patrimônio', grid([
       ['Relatório de Gestão Fiscal','Consulte os demonstrativos de gestão fiscal.'],
       ['RREO','Acesse o relatório resumido da execução orçamentária.'],
-      ['Licitações','Consulte informações sobre processos de licitação.'],
-      ['Contratos','Acesse os contratos publicados.',transparent+'contratos/'],
-      ['Convênios','Consulte os acordos e convênios da Fundação.',transparent+'convenios/'],
-      ['Plano Anual de Contratações','Veja o planejamento de compras e serviços.'],
       ['Patrimônio','Consulte as informações sobre bens públicos.']
-    ].map(([title,description,href=transparent])=>[title,description,href]),4),{id:'orcamento',soft:true}) +
+    ].map(([title,description])=>[title,description,transparent]),3)) +
     section('Acesso à informação',grid([['Perguntas frequentes','Entenda como consultar dados públicos.',faq],['SIC','Conheça os canais para solicitar informações.',transparent]],2),{id:'acesso-informacao'})],
   ouvidoria: ['Ouvidoria',intro('Ouvidoria','Envie manifestações sobre os serviços da FASEPA ou consulte os canais de atendimento.') +
     section('Como podemos ajudar?',grid([['Reclamação, denúncia, elogio ou sugestão','Consulte o canal de manifestação do Estado.',staff],['Informação pública','Solicite acesso a informações públicas da Fundação.',transparent],['Contatos da FASEPA','Encontre os canais institucionais.',page('fale-conosco')]])) +
@@ -832,8 +840,8 @@ const menuGroups = [
   ['Serviços', 'carta-de-servicos'],
   ['Escola da Socioeducação', 'esepa'],
   ['Transparência Pública', 'transparencia', [
-    ['Receitas, Despesas e Orçamento', page('transparencia') + '#orcamento'],
-    ['Licitações, Contratos e Convênios', page('transparencia') + '#orcamento'],
+    ['Receita, Despesa e Orçamento', page('transparencia') + '#orcamento'],
+    ['Licitações, Contratos e Convênios', page('transparencia') + '#licitacoes-contratos'],
     ['Gestão, Contas e Patrimônio', page('transparencia') + '#governanca'],
     ['Lei de Acesso à Informação (LAI)', page('transparencia') + '#acesso-informacao'],
     ['Histórico de Concursos e PSS', page('concursos-pss') + '#resultados']

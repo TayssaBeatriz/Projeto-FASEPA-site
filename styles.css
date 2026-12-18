@@ -161,6 +161,26 @@ p, address { max-width: 75ch; }
 .emblem { min-height: 15rem; border-radius: .45rem; background: #dedfe3 url("assets/marca.png") center / auto 85% no-repeat; }
 .cards { display: grid; gap: 1rem; grid-template-columns: repeat(var(--cols, 3), minmax(0,1fr)); margin-block: 1rem; }
 .cols-1 { --cols: 1; } .cols-2 { --cols: 2; } .cols-4 { --cols: 4; }
+.finance-sections { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 2rem 1.5rem; margin-top: 2rem; }
+.finance-group { grid-column: span 2; min-width: 0; display: flex; flex-direction: column; border: 1px solid #74777b; border-radius: var(--card-radius); padding: 1.2rem; background: #fff; }
+.finance-group:nth-child(n+4) { grid-column: span 3; }
+.finance-group h3 { font-size: 1.15rem; margin: 0 0 .65rem; }
+.finance-group p { color: var(--muted); font-size: .92rem; margin: 0 0 1.15rem; }
+.finance-actions { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 8.5rem),1fr)); gap: .65rem; margin-top: auto; padding: 0 3px 4px 0; }
+.finance-actions .button { min-height: 3.5rem; height: 100%; text-align: center; }
+.finance-actions .button:disabled { cursor: default; opacity: .6; box-shadow: none; }
+@media (min-width: 761px) {
+  .finance-group:nth-child(-n+3) h3 { min-height: 2.65em; }
+}
+@media (max-width: 760px) {
+  .finance-sections { grid-template-columns: minmax(0,1fr); gap: 1.4rem; }
+  .finance-group, .finance-group:nth-child(n+4) { grid-column: auto; }
+}
+#licitacoes-contratos { scroll-margin-top: 10rem; }
+@media (min-width: 761px) {
+  #licitacoes-contratos .finance-group { grid-column: span 3; }
+  #licitacoes-contratos .finance-group h3 { min-height: 0; }
+}
 #familias-visitantes .cards { grid-auto-rows: 1fr; align-items: stretch; }
 #servicos-ao-cidadao .cards { grid-template-columns: repeat(12, minmax(0, 1fr)); }
 #servicos-ao-cidadao .cards > .card { grid-column: span 3; }
