@@ -478,18 +478,21 @@ const contents = {
     </div></div></section>` + newsSection],
   'sobre-fasepa': ['Sobre a FASEPA',
     intro('Sobre a FASEPA', 'Conheça a trajetória, os princípios institucionais e as áreas de atuação da Fundação de Atendimento Socioeducativo do Pará.') +
-    section('História e Evolução Institucional', grid([
+    section('História e Evolução Institucional', `<div class="cards cols-4">${[
       ['1967 — FBESP', 'Criação da Fundação do Bem-Estar Social do Pará, voltada à assistência social.'],
       ['1993 — FUNCAP', 'Instituição da Fundação da Criança e do Adolescente do Pará, dedicada à proteção de crianças, adolescentes e suas famílias.'],
-      ['2011 — FASEPA', 'A Fundação passa a atuar com a denominação atual, com foco na política estadual de socioeducação.'],
-      ['2025 — Reestruturação institucional', 'Avanços na organização da Fundação e na integração da socioeducação às políticas públicas, conforme relatório de gestão.']
-    ],4) + link('Consultar histórico institucional', carta, 'button secondary')) +
+      ['2011 — FASEPA', 'A Fundação passa a atuar com a denominação atual, com foco na política estadual de socioeducação.']
+    ].map(card).join('')}<article class="card">
+      <h3>2025 — Reestruturação institucional</h3>
+      <p>Avanços na organização da Fundação e na integração da socioeducação às políticas públicas, conforme relatório de gestão.</p>
+      <div class="section-nav">${link('Consultar lei', 'https://ioepa.com.br/pages/2025/10/21/2025.10.21.DOE_4.pdf', 'button')}</div>
+    </article></div>`) +
     section('Identidade Institucional', grid([
       ['Missão', 'Coordenar a política estadual da socioeducação e executar as medidas socioeducativas de privação e restrição de liberdade para a integração social do adolescente.'],
       ['Visão', 'Ser referência pela qualidade da gestão e do atendimento socioeducativo no Pará.'],
       ['Valores', 'Respeito, compromisso, eficiência, integração, transparência, ética, justiça, humanidade e inovação.']
     ]) + link('Consultar a Carta de Serviços', carta, 'button secondary'), {soft:true}) +
-    section('Eixos do SINASE', body('Conheça as áreas de atuação apresentadas no Relatório de Gestão da FASEPA.') + grid([
+    section('Eixos do SINASE', grid([
       ['Suporte institucional e pedagógico', 'Orientação das práticas socioeducativas e apoio à atuação das equipes.'],
       ['Diversidade étnico-racial e orientação sexual', 'Respeito à diversidade e enfrentamento da discriminação.'],
       ['Educação', 'Acesso à escolarização e continuidade da trajetória educacional.'],
