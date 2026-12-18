@@ -424,7 +424,7 @@ const esepaDocuments = (items, folderStyle = false) => `<div class="cards cols-2
 const socioeducationalPolicyDocuments = `<section class="section" id="documentos-politica-socioeducativa" aria-label="Documentos e diretrizes da política socioeducativa"><div class="wrap">${esepaDocuments([
   ['Plano Estadual de Atendimento Socioeducativo', 'Apresenta as diretrizes e os compromissos da política de atendimento socioeducativo do Pará.', official + '/plano-estadual-de-atendimento-socioeducativo/', 'Consultar o Plano Estadual'],
   ['Projeto Político-Pedagógico Institucional (PPI)', 'Reúne as diretrizes pedagógicas e orientações para o atendimento socioeducativo da Fundação.', official + '/ppi/', 'Acessar o PPI'],
-  ['Legislação e normas do SINASE', 'Consulte leis, resoluções e demais normas da política socioeducativa.', page('esepa') + '#normas-esepa', 'Acessar legislação e normas'],
+  ['Marco Regulatório e Legislação Socioeducativa', 'Consulte leis, resoluções e demais normas da política socioeducativa.', page('esepa') + '#normas-esepa', 'Acessar legislação e normas'],
   ['FASEPA em Números', 'Consulte indicadores e experiências do atendimento socioeducativo no Pará.', 'https://tayssabeatriz.github.io/Projeto-FASEPA-site/indicadores-experiencias.html', 'Acessar indicadores']
 ])}</div></section>`;
 
@@ -685,9 +685,9 @@ const contents = {
     resourceSection('editais','Editais em andamento',[
       ['Consultar publicações oficiais','Confira as datas, a situação do processo e eventuais retificações diretamente na publicação do edital.',concursos]
     ],true) +
-    resourceSection('resultados','Resultados por ano e categoria',[
-      ['Concursos públicos','Consulte o resultado final disponível na página oficial, incluindo o concurso C-219/FASEPA de 2023.',concursos],
-      ['Processos seletivos simplificados','Use a tabela oficial para localizar o processo pelo número, ano ou descrição.',concursos]
+    resourceSection('resultados','Histórico de Concurso e PSS',[
+      ['Concursos públicos (encerrados)','Consulte o resultado final disponível na página oficial, incluindo o concurso C-219/FASEPA de 2023.',concursos],
+      ['Processos seletivos simplificados (encerrados)','Use a tabela oficial para localizar o processo pelo número, ano ou descrição.',concursos]
     ]) +
     resourceSection('orientacoes-ingresso','Requisitos e Orientações de ingresso',[
       ['Leia o edital do processo','Confira os requisitos, os prazos e os documentos exigidos no edital da seleção.',concursos],
