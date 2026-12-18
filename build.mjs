@@ -837,11 +837,12 @@ function navLink(title, key, slug) {
   return `<a href="${page(key)}"${key===slug?' aria-current="page"':''}>${esc(title)}</a>`;
 }
 const footer = `<footer class="site-footer"><div class="wrap"><a href="index.html"><img src="assets/fasepa.png" alt="FASEPA, início"></a><p>Fundação de Atendimento Socioeducativo do Pará</p><p>${link('Fale conosco', page('fale-conosco'))}</p></div></footer>`;
+const uasePrivacyNote = `<aside class="uase-privacy-note" aria-label="Nota de rodapé"><p class="wrap">As informações institucionais e de contato apresentadas nesta página observam o resguardo de sigilo de localização física sensível nos termos do Estatuto da Criança e do Adolescente (ECA) e do Sistema Nacional de Atendimento Socioeducativo (SINASE).</p></aside>`;
 const index = [];
 for (const [slug,[title,content]] of Object.entries(contents)) {
   const html = `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} | FASEPA</title><link rel="stylesheet" href="${stylesheet}"><script src="search-index.js" defer></script><script src="${siteScript}" defer></script></head>
-<body class="${slug==='index'?'home':slug==='pesquisa'?'internal':'internal has-header-search'}${slug==='protocolo'?' protocol-page':''}"><a class="skip" href="#conteudo">Ir para o conteúdo</a>${header(slug)}<main id="conteudo">${content}${contactSection}</main>${footer}${searchOptions}</body></html>`;
+<body class="${slug==='index'?'home':slug==='pesquisa'?'internal':'internal has-header-search'}${slug==='protocolo'?' protocol-page':''}"><a class="skip" href="#conteudo">Ir para o conteúdo</a>${header(slug)}<main id="conteudo">${content}${contactSection}${slug==='unidades' ? uasePrivacyNote : ''}</main>${footer}${searchOptions}</body></html>`;
   writeFileSync(new URL(page(slug),import.meta.url),html);
   if(slug!=='pesquisa')index.push({title,url:page(slug),content:content.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()});
 }

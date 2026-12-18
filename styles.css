@@ -562,6 +562,8 @@ p, address { max-width: 75ch; }
 address { font-style: normal; }
 .results { list-style: none; padding: 0; }
 .results li { padding-block: .75rem; border-bottom: 1px solid var(--line); }
+.uase-privacy-note { padding: 1.5rem 0; background: #fff; color: var(--muted); font-size: .85rem; }
+.uase-privacy-note p { max-width: none; margin-block: 0; }
 .site-footer { padding: 3rem 0; background: #34363c; color: white; text-align: center; }
 .site-footer img { width: 8rem; margin: 0 auto 1rem; }
 .site-footer p { margin-inline: auto; }
